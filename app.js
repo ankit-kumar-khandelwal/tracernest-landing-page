@@ -427,13 +427,13 @@
   // Dynamically Fetch Version from NPM Registry
   async function fetchDynamicVersion() {
     const pkgName = 'tracernest-logger';
-    const fallbackVersion = 'v1.9.6';
+    const fallbackVersion = 'v1.9.7';
 
     try {
       const res = await fetch(`https://registry.npmjs.org/${pkgName}/latest`);
       if (res.ok) {
         const data = await res.json();
-        const ver = 'v' + (data.version || '1.9.6');
+        const ver = 'v' + (data.version || '1.9.7');
         if (navVersion) navVersion.textContent = ver;
         if (npmVersion) npmVersion.textContent = ver;
         return;
@@ -446,7 +446,7 @@
       const res = await fetch(`https://registry.npmjs.org/${pkgName}`);
       if (res.ok) {
         const data = await res.json();
-        const ver = 'v' + ((data['dist-tags'] && data['dist-tags'].latest) || '1.9.6');
+        const ver = 'v' + ((data['dist-tags'] && data['dist-tags'].latest) || '1.9.7');
         if (navVersion) navVersion.textContent = ver;
         if (npmVersion) npmVersion.textContent = ver;
         return;
@@ -1172,7 +1172,7 @@
       "Telemetry"
     ],
     "summary": "How to architect high-throughput correlation IDs across multi-container Docker and Kubernetes deployments while replacing high Datadog and Sentry SaaS per-gigabyte ingestion fees.",
-    "content": "The Hidden Cost of SaaS Observability\n      As microservice architectures scale, SaaS APM providers (Datadog, New Relic, Dynatrace) charge aggressive per-host and per-gigabyte ingestion fees. A microservices cluster generating 20GB of logs per day can easily rack up $1,000+ monthly in SaaS bills alone.\n\n      Correlation ID Propagation\n      In TracerNest v1.9.6, developers propagate correlation IDs across microservice boundaries by forwarding x-request-id headers between service hops. Full automated W3C traceparent and baggage context propagation is actively on the v2.0.0 Architecture Roadmap. When service A calls service B, the trace identifier flows downstream, enabling complete root-cause drilldowns across containers:\n\n      ```javascript\n// In your service handler\napp.get('/orders', async (req, res) => {\n  const traceId = req.headers['x-request-id'] || crypto.randomUUID();\n\n  // Forward correlation ID to payment microservice\n  const paymentRes = await fetch('http://payment-service:4000/charge', {\n    headers: { 'x-request-id': traceId }\n  });\n\n  res.json({ status: 'ok', traceId });\n});\n```\n\n\n      Scaling from Docker Compose to Enterprise Kubernetes\n      In local Docker environments, TracerNest runs on local SQLite. In Kubernetes production clusters, simply pass your centralized MySQL connection URI via environment variables. TracerNest auto-migrates and centralizes all pod telemetry into MySQL without modifying application code.\n\n---"
+    "content": "The Hidden Cost of SaaS Observability\n      As microservice architectures scale, SaaS APM providers (Datadog, New Relic, Dynatrace) charge aggressive per-host and per-gigabyte ingestion fees. A microservices cluster generating 20GB of logs per day can easily rack up $1,000+ monthly in SaaS bills alone.\n\n      Correlation ID Propagation\n      In TracerNest v1.9.7, developers propagate correlation IDs across microservice boundaries by forwarding x-request-id headers between service hops. Full automated W3C traceparent and baggage context propagation is actively on the v2.0.0 Architecture Roadmap. When service A calls service B, the trace identifier flows downstream, enabling complete root-cause drilldowns across containers:\n\n      ```javascript\n// In your service handler\napp.get('/orders', async (req, res) => {\n  const traceId = req.headers['x-request-id'] || crypto.randomUUID();\n\n  // Forward correlation ID to payment microservice\n  const paymentRes = await fetch('http://payment-service:4000/charge', {\n    headers: { 'x-request-id': traceId }\n  });\n\n  res.json({ status: 'ok', traceId });\n});\n```\n\n\n      Scaling from Docker Compose to Enterprise Kubernetes\n      In local Docker environments, TracerNest runs on local SQLite. In Kubernetes production clusters, simply pass your centralized MySQL connection URI via environment variables. TracerNest auto-migrates and centralizes all pod telemetry into MySQL without modifying application code.\n\n---"
   },
   {
     "title": "Building a High-Performance Node.js Logger with Native Standard Libraries",

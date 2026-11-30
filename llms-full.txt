@@ -2,7 +2,7 @@
 
 > Comprehensive technical specification, architecture blueprints, security protocols, and operational guides for TracerNest (tracernest-logger).
 
-Version: 1.9.6  
+Version: 1.9.7  
 Maintainer: Ankit Khandelwal (ankitkhandelwal0003@gmail.com)  
 - [Creator LinkedIn Profile](https://www.linkedin.com/in/ankit-khandelwal-3068a9194/)  
 - [GitHub Repository](https://github.com/ankit-kumar-khandelwal/tracernest-logger)  

@@ -369,7 +369,7 @@ The Hidden Cost of SaaS Observability
       As microservice architectures scale, SaaS APM providers (Datadog, New Relic, Dynatrace) charge aggressive per-host and per-gigabyte ingestion fees. A microservices cluster generating 20GB of logs per day can easily rack up $1,000+ monthly in SaaS bills alone.
 
       Correlation ID Propagation
-      In TracerNest v1.9.6, developers propagate correlation IDs across microservice boundaries by forwarding x-request-id headers between service hops. Full automated W3C traceparent and baggage context propagation is actively on the v2.0.0 Architecture Roadmap. When service A calls service B, the trace identifier flows downstream, enabling complete root-cause drilldowns across containers:
+      In TracerNest v1.9.7, developers propagate correlation IDs across microservice boundaries by forwarding x-request-id headers between service hops. Full automated W3C traceparent and baggage context propagation is actively on the v2.0.0 Architecture Roadmap. When service A calls service B, the trace identifier flows downstream, enabling complete root-cause drilldowns across containers:
 
       ```javascript
 // In your service handler
