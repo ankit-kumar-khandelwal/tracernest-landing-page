@@ -162,7 +162,7 @@
           "name": "How does correlation tracking work between Laravel and Node.js APIs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "When an incoming HTTP request contains an x-request-id or W3C traceparent header, TracerNest captures and propagates that trace ID across both Laravel and Node.js microservices. In the dashboard, you can filter by correlation ID to inspect the full end-to-end journey of a transaction across multiple polyglot services."
+            "text": "When an incoming HTTP request contains an x-request-id or traceparent header, TracerNest captures and indexes that correlation ID across both Laravel and Node.js services. In the dashboard, you can filter by correlation ID to inspect the full journey of a transaction across polyglot services (with automated W3C traceparent distributed context propagation scheduled on the v2.0.0 roadmap)."
           }
         }
       ]
@@ -374,12 +374,16 @@
           <div class="blog-code-block">
             <div class="blog-code-header"><span>Terminal</span></div>
             <pre><code># 1. Install TracerNest in your application
-            npm install tracernest-logger
+npm install tracernest-logger
 
-            # 2. Copy the official Laravel bridge files
-            cp node_modules/tracernest-logger/integrations/laravel/TracerNestMiddleware.php app/Http/Middleware/
-            cp node_modules/tracernest-logger/integrations/laravel/TracerNestController.php app/Http/Controllers/
-            cp node_modules/tracernest-logger/integrations/laravel/tracernest.php config/</code></pre>
+# 2. Copy the official Laravel bridge files (or run: npx tracernest-install-laravel)
+mkdir -p app/Http/Middleware app/Http/Controllers app/Logging config routes
+cp node_modules/tracernest-logger/integrations/laravel/TracerNestMiddleware.php app/Http/Middleware/
+cp node_modules/tracernest-logger/integrations/laravel/TracerNestController.php app/Http/Controllers/
+cp node_modules/tracernest-logger/integrations/laravel/dashboard.html app/Http/Controllers/
+cp node_modules/tracernest-logger/integrations/laravel/TracerNestMonologHandler.php app/Logging/
+cp node_modules/tracernest-logger/integrations/laravel/tracernest.php config/
+cp node_modules/tracernest-logger/integrations/laravel/routes.php routes/tracernest.php</code></pre>
           </div>
         </div>
 
@@ -400,10 +404,8 @@
 
     'tracernest' => [
         'driver' => 'custom',
-        'via' => \App\Http\Controllers\TracerNestController::class,
+        'via' => \App\Logging\TracerNestMonologHandler::class,
         'level' => env('LOG_LEVEL', 'debug'),
-        'path' => '/tracernest',
-        'storage' => env('TRACERNEST_STORAGE', 'sqlite'),
     ],
 ],</code></pre>
           </div>
@@ -417,7 +419,12 @@
           <p style="color: var(--text-muted); margin-bottom: 0.5rem;">1. In <code>routes/web.php</code>, load the dashboard route:</p>
           <div class="blog-code-block" style="margin-bottom: 1.25rem;">
             <div class="blog-code-header"><span>PHP (routes/web.php)</span></div>
-            <pre><code>require base_path('node_modules/tracernest-logger/integrations/laravel/routes.php');</code></pre>
+            <pre><code>// Load standalone routes (with fallback to node_modules if not copied)
+if (file_exists(base_path('routes/tracernest.php'))) {
+    require base_path('routes/tracernest.php');
+} else {
+    require base_path('node_modules/tracernest-logger/integrations/laravel/routes.php');
+}</code></pre>
           </div>
           <p style="color: var(--text-muted); margin-bottom: 0.5rem;">2. In <code>bootstrap/app.php</code> (Laravel 13), append the middleware:</p>
           <div class="blog-code-block">

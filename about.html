@@ -262,7 +262,7 @@
               For years, backend developers have been caught in an unfair dilemma. On one end, traditional terminal loggers like Winston and Pino output raw text streams without a built-in UI, search dashboard, or at-rest payload encryption. On the other end, commercial APM vendors charge unpredictable per-host and per-gigabyte ingestion fees that easily balloon to <strong>$250 to $2,500+ every month</strong>.
             </p>
             <p>
-              Even embedded loggers like Errsole introduced a critical production hazard: <strong>the requirement to open an additional TCP port (e.g. 8001)</strong>. In production cloud clusters (AWS ECS, Kubernetes, or Docker Swarm), opening secondary ports demands additional target groups, security group rule modifications, and ingress route management.
+              Traditional embedded loggers commonly introduce an infrastructure friction point: <strong>defaulting to an additional TCP port (e.g. 8001) or requiring external reverse proxy configurations</strong>. In production cloud clusters (AWS ECS, Kubernetes, or Docker Swarm), managing secondary ports demands additional load balancer target groups, firewall changes, and ingress route management.
             </p>
             <p>
               <strong>TracerNest solves all three problems in one clean package:</strong> it mounts directly onto your application's primary HTTP port, maintains strictly <code>dependencies: {}</code> in <code>package.json</code>, and secures all application payloads with hardware-accelerated <strong>AES-256-GCM authenticated encryption</strong>.
@@ -341,7 +341,7 @@
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
             </div>
             <h3>Polyglot Trace Correlation</h3>
-            <p>Modern distributed systems combine microservices across different programming languages. TracerNest propagates standard W3C <code>traceparent</code> and <code>x-request-id</code> headers between Node.js and Laravel applications, allowing you to trace complete transactions seamlessly across your entire architecture.</p>
+            <p>Modern distributed systems combine microservices across different programming languages. TracerNest captures and indexes standard <code>x-request-id</code> and incoming <code>traceparent</code> headers in telemetry metadata across Node.js and Laravel applications today, providing instant searchability and end-to-end auditability (with automated W3C distributed traceparent context propagation scheduled on the v2.0.0 roadmap).</p>
           </div>
         </div>
       </div>

@@ -265,7 +265,7 @@ function encryptPayload(plaintext, masterKeyHex) {
   };
 }
 
-// Decrypt and authenticate payload
+// Decrypt and authenticate payload (handles both JSON and plain-text strings)
 function decryptPayload(vaultEntry, masterKeyHex) {
   const masterKey = Buffer.from(masterKeyHex, 'hex');
   const decipher = crypto.createDecipheriv(
@@ -279,7 +279,12 @@ function decryptPayload(vaultEntry, masterKeyHex) {
     decipher.update(Buffer.from(vaultEntry.cipherText, 'base64')),
     decipher.final()
   ]);
-  return JSON.parse(decrypted.toString('utf8'));
+  const plaintext = decrypted.toString('utf8');
+  try {
+    return JSON.parse(plaintext);
+  } catch {
+    return plaintext;
+  }
 }</code></pre>
       </div>
 
@@ -290,7 +295,7 @@ function decryptPayload(vaultEntry, masterKeyHex) {
       <p>TracerNest incorporates this cryptographic pipeline by default. Plaintext logs never touch physical disk or database storage—only the local <code>.master.key</code> can decrypt the log stream. Best practices for key security include:</p>
       <ul>
         <li><strong>Strict File Permissions:</strong> Restrict <code>.master.key</code> permissions to POSIX mode <code>0600</code> (read/write for owner only).</li>
-        <li><strong>Environment Secret Injection:</strong> In Docker or Kubernetes clusters, pass the master key via the <code>TRACERNEST_MASTER_KEY</code> environment variable through Kubernetes Secrets or AWS Secrets Manager.</li>
+        <li><strong>Explicit Constructor Key Injection:</strong> In Docker or Kubernetes clusters, pass the master key explicitly into the constructor options via <code>new TracerNestLogger({ masterKey: process.env.TRACERNEST_MASTER_KEY })</code> or the CLI flag <code>--key &lt;masterKey&gt;</code>. TracerNest maintains a strict zero-env-access policy where configuration must be explicitly injected, avoiding silent fallback to an ephemeral <code>.master.key</code> that could be lost on container restart.</li>
         <li><strong>Exclude from Git:</strong> Ensure <code>.master.key</code> is listed in your project's <code>.gitignore</code>.</li>
       </ul>
     

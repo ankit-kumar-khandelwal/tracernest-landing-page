@@ -244,20 +244,47 @@
         <pre><code># Install TracerNest in your project
 npm install tracernest-logger
 
-# Copy integration bridge files to your Laravel application
+# Copy integration bridge files to your Laravel application (or run: npx tracernest-install-laravel)
+mkdir -p app/Http/Middleware app/Http/Controllers app/Logging config routes
 cp node_modules/tracernest-logger/integrations/laravel/TracerNestMiddleware.php app/Http/Middleware/
 cp node_modules/tracernest-logger/integrations/laravel/TracerNestController.php app/Http/Controllers/
-cp node_modules/tracernest-logger/integrations/laravel/tracernest.php config/</code></pre>
+cp node_modules/tracernest-logger/integrations/laravel/dashboard.html app/Http/Controllers/
+cp node_modules/tracernest-logger/integrations/laravel/TracerNestMonologHandler.php app/Logging/
+cp node_modules/tracernest-logger/integrations/laravel/tracernest.php config/
+cp node_modules/tracernest-logger/integrations/laravel/routes.php routes/tracernest.php</code></pre>
       </div>
 
-      <p><strong>Step 2: Register Routes in <code>routes/web.php</code></strong></p>
+      <p><strong>Step 2: Add Monolog Channel in <code>config/logging.php</code></strong></p>
+      <p style="color: var(--text-muted); margin-bottom: 0.5rem;">Register the custom TracerNest Monolog handler to pipe all application logs (info, warning, error) into your telemetry vault:</p>
+      <div class="blog-code-block">
+        <div class="blog-code-header"><span>PHP (config/logging.php)</span></div>
+        <pre><code>'channels' => [
+    'stack' => [
+        'driver' => 'stack',
+        'channels' => ['single', 'tracernest'],
+        'ignore_exceptions' => false,
+    ],
+
+    'tracernest' => [
+        'driver' => 'custom',
+        'via' => \App\Logging\TracerNestMonologHandler::class,
+        'level' => env('LOG_LEVEL', 'debug'),
+    ],
+],</code></pre>
+      </div>
+
+      <p><strong>Step 3: Register Routes in <code>routes/web.php</code></strong></p>
       <div class="blog-code-block">
         <div class="blog-code-header"><span>PHP (routes/web.php)</span></div>
         <pre><code>// Load TracerNest dashboard and telemetry endpoint routes
-require base_path('node_modules/tracernest-logger/integrations/laravel/routes.php');</code></pre>
+if (file_exists(base_path('routes/tracernest.php'))) {
+    require base_path('routes/tracernest.php');
+} else {
+    require base_path('node_modules/tracernest-logger/integrations/laravel/routes.php');
+}</code></pre>
       </div>
 
-      <p><strong>Step 3: Register Middleware in <code>bootstrap/app.php</code> (Laravel 13)</strong></p>
+      <p><strong>Step 4: Register Middleware in <code>bootstrap/app.php</code> (Laravel 13)</strong></p>
       <div class="blog-code-block">
         <div class="blog-code-header"><span>PHP (bootstrap/app.php)</span></div>
         <pre><code>->withMiddleware(function (Middleware $middleware) {

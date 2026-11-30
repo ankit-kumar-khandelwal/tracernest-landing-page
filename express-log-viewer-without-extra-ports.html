@@ -245,20 +245,23 @@
 const { TracerNestLogger } = require('tracernest-logger');
 
 const app = express();
-app.use(express.json());
 
 // Initialize TracerNest logger
 const tracer = new TracerNestLogger({
   path: '/tracernest',
-  storage: 'sqlite',
-  auth: {
-    user: 'admin',
-    pass: process.env.ADMIN_PASSWORD || 'secret'
-  }
+  dialect: 'sqlite', // 'sqlite' | 'mysql'
+  masterKey: process.env.TRACERNEST_MASTER_KEY, // Explicitly injected key
+  initialAdmin: process.env.ADMIN_PASSWORD ? {
+    username: 'admin',
+    password: process.env.ADMIN_PASSWORD // Strong secret from environment, no hardcoded default
+  } : undefined
 });
 
-// Rule 1: Mount TracerNest before application routes
+// Rule 1: MUST BE FIRST - Mount TracerNest before CORS, body parsers, and routes
 app.use(tracer.middleware());
+
+// Body parsing middleware
+app.use(express.json());
 
 // Standard application routes
 app.get('/api/products', (req, res) => {
@@ -284,7 +287,7 @@ app.listen(3000, () => {
       <h2>The 3 Middleware Ordering Rules for Express.js</h2>
       <p>To avoid race conditions and ensure full telemetry capture, adhere to these three ordering best practices:</p>
       <ul>
-        <li><strong>Rule 1 (Placement Before Routes):</strong> Mount <code>app.use(tracer.middleware())</code> after common body parsing middleware (e.g. <code>express.json()</code>), but before route declarations. This ensures request start times are recorded before route logic executes.</li>
+        <li><strong>Rule 1 (Mount at the Very Top):</strong> Mount <code>app.use(tracer.middleware())</code> at the VERY TOP of your middleware pipeline, before body parsers (e.g. <code>express.json()</code>), CORS, and route declarations. This ensures incoming requests are intercepted from byte one and timing/headers are accurately recorded before downstream middleware runs.</li>
         <li><strong>Rule 2 (Error Handler Positioning):</strong> Place Express error handlers <code>(err, req, res, next)</code> at the bottom of the middleware chain. When an uncaught exception occurs, TracerNest records the full stack trace, request parameters, and HTTP 500 status code.</li>
         <li><strong>Rule 3 (Static Assets &amp; Reverse Proxies):</strong> If your application sits behind Nginx, Cloudflare, or AWS ALB, the dashboard works out of the box using your existing domain and TLS certificate without requiring separate domain names or port forwards.</li>
       </ul>

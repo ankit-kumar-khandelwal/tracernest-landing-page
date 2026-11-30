@@ -250,27 +250,30 @@
 const { TracerNestLogger } = require('tracernest-logger');
 
 const app = express();
-app.use(express.json());
 
-// Initialize TracerNest logger on existing app port
+// 1. Initialize TracerNest logger on existing app port
 const tracer = new TracerNestLogger({
   path: '/tracernest',
-  storage: 'sqlite', // or 'mysql'
-  auth: {
-    user: process.env.TN_USER || 'admin',
-    pass: process.env.TN_PASS || 'vault-secret'
-  }
+  dialect: 'sqlite', // 'sqlite' | 'mysql'
+  masterKey: process.env.TRACERNEST_MASTER_KEY, // Explicitly injected key
+  initialAdmin: process.env.ADMIN_PASSWORD ? {
+    username: 'admin',
+    password: process.env.ADMIN_PASSWORD // Strong secret from environment, no hardcoded default
+  } : undefined
 });
 
-// 1. Mount TracerNest middleware before application routes
+// 2. MUST BE FIRST: Mount TracerNest before CORS, body parsers, and routes
 app.use(tracer.middleware());
 
-// 2. Standard application routes
+// 3. Application middleware & body parsers
+app.use(express.json());
+
+// 4. Standard application routes
 app.get('/api/users', (req, res) => {
   res.json({ status: 'ok', data: ['Alice', 'Bob'] });
 });
 
-// 3. Mount error handler at end of middleware chain
+// 5. Mount error handler at end of middleware chain
 app.use((err, req, res, next) => {
   console.error('Unhandled route exception:', err);
   res.status(500).json({ error: 'Internal Server Error' });

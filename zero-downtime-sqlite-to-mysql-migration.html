@@ -240,7 +240,7 @@
       <p>When your application scales out horizontally across multiple Kubernetes pods or autoscaling server groups, SQLite's single-node file lock becomes a bottleneck. Distributed microservices require a centralized storage backend such as MySQL or MariaDB.</p>
 
       <h2>How TracerNest Achieves Zero-Downtime Migration</h2>
-      <p>Instead of requiring manual database migration scripts or shutting down your API to transfer log records, TracerNest executes an automated, non-blocking transition when you switch from <code>storage: 'sqlite'</code> to <code>storage: 'mysql'</code>:</p>
+      <p>Instead of requiring manual database migration scripts or shutting down your API to transfer log records, TracerNest executes an automated, non-blocking transition when you switch from <code>dialect: 'sqlite'</code> to <code>dialect: 'mysql'</code>:</p>
       
       <ol>
         <li><strong>In-Flight Ring Buffer:</strong> While the MySQL connection pool initializes, incoming HTTP requests write to an in-memory ring buffer (up to 5,000 entries). No logging operations block or throw exceptions.</li>
