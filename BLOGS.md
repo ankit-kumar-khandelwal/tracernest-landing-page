@@ -20,7 +20,7 @@ The Problem with Traditional Log Dashboards
       
 
       The Zero-Port Architecture Solution
-      TracerNest took a fundamentally different approach. Instead of creating a new server instance, TracerNest hooks natively into your application's existing HTTP request router (Express, Koa, Fastify, or vanilla Node.js http).
+      TracerNest took a fundamentally different approach. Instead of creating a new server instance, TracerNest hooks natively into your application's existing HTTP request router (Express, Fastify, or vanilla Node.js http).
       When a client hits your configured dashboard endpoint—such as GET /tracernest—the TracerNest middleware intercepts the request on the exact same port your API is already running on:
 
       ```javascript
@@ -89,7 +89,7 @@ app.listen(3000, () => console.log('Server and TracerNest Vault running on port 
 **Slug:** encrypt-application-logs-aes-256-gcm-nodejs
 **Date:** 2026-11-22
 **Author:** Ankit Khandelwal
-**ReadTime:** 7 min read
+**ReadTime:** 6 min read
 **Tags:** Security, Cryptography, AES-256-GCM, Node.js
 **Summary:** Step-by-step guide on implementing hardware-accelerated authenticated log encryption at rest using Node's standard crypto module with zero external dependencies.
 
@@ -187,7 +187,7 @@ Bridging the Monolog Ecosystem
 **Slug:** zero-downtime-sqlite-to-mysql-migration
 **Date:** 2026-11-25
 **Author:** Ankit Khandelwal
-**ReadTime:** 8 min read
+**ReadTime:** 6 min read
 **Tags:** Databases, SQLite, MySQL, Migrations
 **Summary:** An architectural deep dive into TracerNest's automated database transition pipeline that scales single-node SQLite logging into high-throughput enterprise MySQL clusters.
 
@@ -225,7 +225,7 @@ The State of NPM Dependency Sprawl
         HTTP routing and dashboard UI delivery use native node:http.
         Database operations use native node:sqlite (Node.js 22+) and native MySQL protocol implementation.
       
-      By avoiding third-party packages, TracerNest delivers: 0 audit warnings, negligible container image footprint, and instant cold starts for AWS Lambda, Cloudflare Workers, and Docker containers.
+      By avoiding third-party packages, TracerNest delivers: 0 audit warnings, negligible container image footprint, and instant cold starts for AWS Lambda, Google Cloud Run, and Docker containers.
 
 ---
 
@@ -233,7 +233,7 @@ The State of NPM Dependency Sprawl
 **Slug:** global-telemetry-architecture-self-hosting-logs
 **Date:** 2026-11-27
 **Author:** Ankit Khandelwal
-**ReadTime:** 7 min read
+**ReadTime:** 6 min read
 **Tags:** Infrastructure, Data Sovereignty, Global, Data Privacy
 **Summary:** How distributed engineering teams across the North America, Europe, and Asia-Pacific deploy self-hosted TracerNest nodes.
 
@@ -300,7 +300,7 @@ app.listen(3000, () => {
 **Slug:** pino-vs-winston-vs-tracernest-comparison
 **Date:** 2026-11-27
 **Author:** Ankit Khandelwal
-**ReadTime:** 8 min read
+**ReadTime:** 6 min read
 **Tags:** Node.js, Winston, Pino, Benchmarks, Comparison
 **Summary:** Comprehensive architectural comparison of Winston, Pino, and TracerNest examining dependency sprawl, CPU overhead, log viewer UI availability, and at-rest payload encryption.
 
@@ -361,7 +361,7 @@ The Evolution of Node.js Logging
 **Slug:** microservices-distributed-tracing-sqlite-mysql
 **Date:** 2026-11-27
 **Author:** Ankit Khandelwal
-**ReadTime:** 7 min read
+**ReadTime:** 6 min read
 **Tags:** Microservices, Docker, Kubernetes, MySQL, Telemetry
 **Summary:** How to architect high-throughput correlation IDs across multi-container Docker and Kubernetes deployments while replacing high Datadog and Sentry SaaS per-gigabyte ingestion fees.
 
@@ -404,7 +404,7 @@ The Modern Node.js Standard Library
       
         node:crypto — Hardware-accelerated AES-256-GCM, SHA-256, and cryptographically secure random bytes.
         node:sqlite — High-performance built-in SQLite engine with synchronous WAL support.
-        node:http — Native HTTP streaming and header serialization without Express or Koa dependencies.
+        node:http — Native HTTP streaming and header serialization without Express or third-party web framework dependencies.
       
 
       Zero Runtime Dependencies (dependencies: {})

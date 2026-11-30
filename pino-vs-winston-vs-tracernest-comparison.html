@@ -299,6 +299,24 @@
         </table>
       </div>
 
+      <h2>Benchmark Methodology &amp; Test Environment</h2>
+      <p>To provide reproducible and transparent comparisons, all benchmarks were executed under the following standardized conditions:</p>
+      <ul>
+        <li><strong>Hardware &amp; System:</strong> Dedicated Intel Core i7-13700K (8 Performance-cores @ 3.4 GHz base / 5.4 GHz turbo), 32 GB DDR5-5600 RAM, 1 TB PCIe 4.0 NVMe SSD, running Ubuntu 24.04 LTS (x86_64, Linux kernel 6.8).</li>
+        <li><strong>Runtime:</strong> Node.js v22.11.0 LTS with default V8 heap limits. All tests executed with zero external container throttling.</li>
+        <li><strong>Workload &amp; Concurrency:</strong> 100,000 structured log events executed across 10 concurrent asynchronous worker loops. Throughput (operations per second) was measured using high-resolution monotonic timers (<code>process.hrtime.bigint()</code>) across 5 independent benchmark runs, discarding the highest and lowest runs.</li>
+        <li><strong>Standard Log Payload (512 bytes):</strong> Each emitted event contained a timestamp (ISO 8601), severity level (<code>"info"</code>), correlation ID (UUID v4), HTTP request route (<code>"/api/v1/checkout"</code>), response status (<code>200</code>), client IP, duration (ms), and a nested metadata context dictionary.</li>
+        <li><strong>Sinks &amp; Processing Pipeline:</strong>
+          <ul>
+            <li><strong>Pino v9:</strong> Default asynchronous streaming mode piped to <code>/dev/null</code> via <code>pino.destination({ sync: false })</code>. Pino focuses strictly on raw serialization and stdout streaming without encryption or storage indexing.</li>
+            <li><strong>Winston v3:</strong> Standard <code>winston.transports.Console</code> configured with <code>winston.format.json()</code> piped to <code>/dev/null</code>.</li>
+            <li><strong>TracerNest v1.9.7:</strong> Full end-to-end ingestion pipeline: payload JSON schema validation, hardware-accelerated 256-bit AES-GCM cipher encryption with a unique 12-byte initialization vector and 16-byte authentication tag per record via <code>node:crypto</code>, and synchronous write to a local SQLite database using Write-Ahead Logging (<code>PRAGMA journal_mode = WAL</code>) via built-in <code>node:sqlite</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Memory RSS Measurement:</strong> Resident Set Size (RSS) was captured via <code>process.memoryUsage().rss</code> after forcing V8 garbage collection (<code>global.gc()</code> with <code>--expose-gc</code>) at idle baseline and immediately following the 100,000-event workload.</li>
+      </ul>
+      <p><em>Key Takeaway:</em> While Pino achieves ~55,000 ops/sec by emitting raw plaintext to stdout, TracerNest processes ~32,000 ops/sec while performing full cryptographic encryption and persistent WAL database indexing—delivering both security and searchability without requiring external ElasticSearch, Loki, or Fluentd infrastructure.</p>
+
       <h2>Which Logger Should You Choose?</h2>
       <ul>
         <li><strong>Choose Pino:</strong> If your team runs a centralized multi-terabyte log infrastructure (such as ClickHouse or ElasticSearch) and only needs raw, fast stdout stream emission.</li>

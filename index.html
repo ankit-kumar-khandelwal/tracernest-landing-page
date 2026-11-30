@@ -29,12 +29,19 @@
   <meta property="og:title" content="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer">
   <meta property="og:description" content="Free, open-source Node.js logging library &amp; real-time log viewer dashboard. Zero dependencies, AES-256-GCM encrypted logging, and no extra ports. npm install tracernest-logger.">
   <meta property="og:site_name" content="TracerNest">
+  <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer">
+  <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://tracernest.info/">
   <meta name="twitter:title" content="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer">
   <meta name="twitter:description" content="Free, open-source Node.js logging library &amp; real-time log viewer dashboard. Zero dependencies, AES-256-GCM encrypted logging, and no extra ports. npm install tracernest-logger.">
+  <meta name="twitter:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
+  <meta name="twitter:image:alt" content="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer">
   <meta name="twitter:creator" content="@ankitkhandelwal">
 
   <!-- Official Logo Favicon & Stylesheet -->
@@ -595,6 +602,7 @@
 
     <!-- Core Features Section -->
     <section id="features" class="features-section">
+      <div id="architecture" style="position:relative; top:-80px;"></div>
       <div class="container">
         <div class="section-header">
           <div class="badge-subtitle">Engineered for Performance &amp; Privacy</div>
@@ -644,7 +652,7 @@
               </li>
               <li>
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Lightweight ~15MB footprint vs ~60MB+ bloat</span>
+                <span>Lightweight ~15–22 MB RSS footprint vs ~60MB+ bloat</span>
               </li>
             </ul>
           </div>
@@ -776,7 +784,7 @@
                 <td>
                   <span class="badge-warning">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                    <span>Typically Port 8001 (or proxy setup)</span>
+                    <span>0 or 1 (Port 8001 or proxy setup)</span>
                   </span>
                 </td>
                 <td><span class="badge-neutral">N/A (No Web Console)</span></td>
