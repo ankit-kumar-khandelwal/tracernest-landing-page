@@ -321,12 +321,12 @@ class TelemetryCryptor {
 
       <p>Because <code>node:crypto</code> binds directly to OpenSSL with hardware AES-NI instruction set acceleration, this encryption pipeline executes in microsecond durations, processing over 30,000 encrypted entries per second on modern server hardware.</p>
 
-      <h2>2. High-Speed Synchronous Persistence with <code>node:sqlite</code> (Node.js 22+)</h2>
+      <h2>2. High-Speed Synchronous Persistence with <code>node:sqlite</code> (Node.js 22.5+)</h2>
       <p>Historically, embedding SQLite in Node.js required npm packages like <code>better-sqlite3</code> or <code>sqlite3</code>. While performant, they rely on native C++ addons that frequently fail during <code>npm install</code> in multi-arch Docker builds, Alpine Linux musl environments, and locked-down CI pipelines.</p>
 
-      <p>With Node.js 22+, Node introduced built-in experimental SQLite support via <code>node:sqlite</code>. TracerNest leverages this native capability to deliver synchronous, reliable WAL persistence with zero compile-time dependencies:</p>
+      <p>Starting in Node.js 22.5.0+, Node introduced built-in SQLite support via standard <code>node:sqlite</code>. TracerNest leverages this native standard module to deliver synchronous, reliable WAL persistence with zero compile-time dependencies and zero native compilation:</p>
 
-      <pre><code class="language-javascript">// Native Node.js 22+ SQLite Engine
+      <pre><code class="language-javascript">// Native Node.js 22.5+ SQLite Engine
 const { DatabaseSync } = require('node:sqlite');
 
 class NativeLogStorage {
@@ -382,7 +382,7 @@ class NativeLogStorage {
   }
 }</code></pre>
 
-      <p>For runtimes prior to Node.js 22 where <code>node:sqlite</code> is not yet built-in, TracerNest seamlessly delegates to its native zero-dependency MySQL client driver, ensuring consistent enterprise support across Node.js 18, 20, and 22+.</p>
+      <p><em>Runtime Version Requirements:</em> <code>node:sqlite</code> is built into Node.js v22.5.0 and higher. For earlier LTS environments (such as Node 18 or 20) or multi-pod container clusters that require shared cross-node persistence, TracerNest supports connecting directly to MySQL or MariaDB with zero npm dependencies, while runtimes on Node 22.5+ enjoy zero-configuration encrypted SQLite WAL out of the box.</p>
 
       <h2>3. Zero-Port Administrative UI Delivery via <code>node:http</code></h2>
       <p>To serve the live log viewer dashboard, conventional packages launch a secondary Express server on another port. TracerNest mounts directly into your existing HTTP request router by intercepting requests at <code>GET /tracernest</code> using native <code>node:http</code> stream piping:</p>

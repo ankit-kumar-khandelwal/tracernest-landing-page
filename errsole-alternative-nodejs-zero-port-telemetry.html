@@ -251,15 +251,20 @@ const { TracerNestLogger } = require('tracernest-logger');
 
 const app = express();
 
+// Validate required administrator secret upfront
+if (!process.env.ADMIN_PASSWORD) {
+  throw new Error('FATAL: ADMIN_PASSWORD environment variable is required to start TracerNest.');
+}
+
 // 1. Initialize TracerNest logger on existing app port
 const tracer = new TracerNestLogger({
   path: '/tracernest',
   dialect: 'sqlite', // 'sqlite' | 'mysql'
   masterKey: process.env.TRACERNEST_MASTER_KEY, // Explicitly injected key
-  initialAdmin: process.env.ADMIN_PASSWORD ? {
+  initialAdmin: {
     username: 'admin',
-    password: process.env.ADMIN_PASSWORD // Strong secret from environment, no hardcoded default
-  } : undefined
+    password: process.env.ADMIN_PASSWORD
+  }
 });
 
 // 2. MUST BE FIRST: Mount TracerNest before CORS, body parsers, and routes
@@ -298,7 +303,7 @@ app.listen(3000, () => {
             <tr style="border-bottom: 1px solid var(--border-subtle);">
               <td style="padding: 0.75rem;"><strong>Extra TCP Ports</strong></td>
               <td style="padding: 0.75rem; color: #10b981;">0 (Attaches to App Port)</td>
-              <td style="padding: 0.75rem;">0 or 1 (Port 8001 or proxy setup)</td>
+              <td style="padding: 0.75rem;">Port 8001 (or 0 via proxy setup)</td>
             </tr>
             <tr style="border-bottom: 1px solid var(--border-subtle);">
               <td style="padding: 0.75rem;"><strong>Runtime Dependencies</strong></td>

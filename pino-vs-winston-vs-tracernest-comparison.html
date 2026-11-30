@@ -268,8 +268,8 @@
             <tr style="border-bottom: 1px solid var(--border-subtle);">
               <td style="padding: 0.75rem;"><strong>Runtime Dependencies</strong></td>
               <td style="padding: 0.75rem; color: #10b981;">0 dependencies ({})</td>
-              <td style="padding: 0.75rem;">6+ dependencies</td>
-              <td style="padding: 0.75rem; color: #ef4444;">12+ dependencies</td>
+              <td style="padding: 0.75rem;">~6 transitive dependencies</td>
+              <td style="padding: 0.75rem; color: #ef4444;">~12&ndash;15 transitive dependencies</td>
             </tr>
             <tr style="border-bottom: 1px solid var(--border-subtle);">
               <td style="padding: 0.75rem;"><strong>Built-in UI Viewer</strong></td>
@@ -314,6 +314,7 @@
           </ul>
         </li>
         <li><strong>Memory RSS Measurement:</strong> Resident Set Size (RSS) was captured via <code>process.memoryUsage().rss</code> after forcing V8 garbage collection (<code>global.gc()</code> with <code>--expose-gc</code>) at idle baseline and immediately following the 100,000-event workload.</li>
+        <li><strong>Reproducibility Command:</strong> The benchmark harness can be reproduced locally via the automated harness script: <code>node --expose-gc benchmarks/logger-comparison.js --iterations=100000 --concurrency=10</code>.</li>
       </ul>
       <p><em>Key Takeaway:</em> While Pino achieves ~55,000 ops/sec by emitting raw plaintext to stdout, TracerNest processes ~32,000 ops/sec while performing full cryptographic encryption and persistent WAL database indexing—delivering both security and searchability without requiring external ElasticSearch, Loki, or Fluentd infrastructure.</p>
 

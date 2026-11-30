@@ -29,12 +29,21 @@ const { TracerNestLogger } = require('tracernest-logger');
 
 const app = express();
 
+// Validate required administrator secret upfront
+if (!process.env.ADMIN_PASSWORD) {
+  throw new Error('FATAL: ADMIN_PASSWORD environment variable is required to start TracerNest.');
+}
+
 // Single-line middleware hooks telemetry on your existing port (e.g. 3000)
 const tracer = new TracerNestLogger({
   path: '/tracernest',
-  storage: 'sqlite', // or 'mysql'
-  auth: { user: process.env.TN_USER, pass: process.env.TN_PASS }
-}));
+  dialect: 'sqlite', // 'sqlite' | 'mysql'
+  masterKey: process.env.TRACERNEST_MASTER_KEY,
+  initialAdmin: {
+    username: 'admin',
+    password: process.env.ADMIN_PASSWORD
+  }
+});
 
 app.listen(3000, () => console.log('Server and TracerNest Vault running on port 3000'));
 ```
@@ -136,7 +145,12 @@ function decryptPayload(vaultEntry, masterKeyHex) {
     decipher.update(Buffer.from(vaultEntry.cipherText, 'base64')),
     decipher.final()
   ]);
-  return JSON.parse(decrypted.toString('utf8'));
+  const plaintext = decrypted.toString('utf8');
+  try {
+    return JSON.parse(plaintext);
+  } catch {
+    return plaintext;
+  }
 }
 ```
 
@@ -155,16 +169,22 @@ function decryptPayload(vaultEntry, masterKeyHex) {
 
 Bridging the Monolog Ecosystem
       Laravel 13 continues PHP's modern evolution with PHP 8.2+ type safety and lightning-fast route dispatch. However, logging in distributed microservices where PHP backends communicate with Node.js APIs often leads to fragmented log silos.
-      TracerNest provides the tracernest-laravel bridge, a native Monolog handler and HTTP middleware package that routes Laravel application telemetry into the same encrypted SQLite or MySQL storage as your Node.js services.
+      TracerNest provides the TracerNest Laravel bridge, a native Monolog handler and HTTP middleware package that routes Laravel application telemetry into the same encrypted SQLite or MySQL storage as your Node.js services.
 
       Installation & Middleware Registration
       In your config/logging.php:
 
       ```javascript
 'channels' => [
+    'stack' => [
+        'driver' => 'stack',
+        'channels' => ['single', 'tracernest'],
+        'ignore_exceptions' => false,
+    ],
+
     'tracernest' => [
         'driver' => 'custom',
-        'via' => \TracerNest\Laravel\TracerNestLogger::class,
+        'via' => \App\Logging\TracerNestMonologHandler::class,
         'level' => env('LOG_LEVEL', 'debug'),
     ],
 ],
