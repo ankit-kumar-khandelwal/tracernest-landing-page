@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,15 +9,16 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXGDCY9J38"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-EXGDCY9J38');
   </script>
-  
+
   <!-- Primary Meta Tags -->
   <title>TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer</title>
   <meta name="title" content="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer">
-  <meta name="description" content="Open-source self-hosted telemetry logger and encrypted log vault for Node.js and Laravel 13. Zero extra open ports and zero runtime dependencies.">
+  <meta name="description"
+    content="Open-source self-hosted telemetry logger and encrypted log vault for Node.js and Laravel 13. Zero extra open ports and zero runtime dependencies.">
   <meta name="author" content="Ankit Khandelwal">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -27,7 +29,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tracernest.info/">
   <meta property="og:title" content="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer">
-  <meta property="og:description" content="Free, open-source Node.js logging library &amp; real-time log viewer dashboard. Zero dependencies, AES-256-GCM encrypted logging, and no extra ports. npm install tracernest-logger.">
+  <meta property="og:description"
+    content="Free, open-source Node.js logging library &amp; real-time log viewer dashboard. Zero dependencies, AES-256-GCM encrypted logging, and no extra ports. npm install tracernest-logger.">
   <meta property="og:site_name" content="TracerNest">
   <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
   <meta property="og:image:width" content="1200">
@@ -39,7 +42,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://tracernest.info/">
   <meta name="twitter:title" content="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer">
-  <meta name="twitter:description" content="Free, open-source Node.js logging library &amp; real-time log viewer dashboard. Zero dependencies, AES-256-GCM encrypted logging, and no extra ports. npm install tracernest-logger.">
+  <meta name="twitter:description"
+    content="Free, open-source Node.js logging library &amp; real-time log viewer dashboard. Zero dependencies, AES-256-GCM encrypted logging, and no extra ports. npm install tracernest-logger.">
   <meta name="twitter:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
   <meta name="twitter:image:alt" content="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer">
   <meta name="twitter:creator" content="@ankitkhandelwal">
@@ -48,9 +52,17 @@
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
   <link rel="stylesheet" href="styles.css?v=3.6">
 
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "zm3ar0llfa");
+  </script>
+
   <!-- Early theme script to prevent flash of wrong theme -->
   <script>
-    (function() {
+    (function () {
       try {
         var saved = localStorage.getItem('tracernest-theme');
         if (saved) {
@@ -58,7 +70,7 @@
         } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
 
@@ -216,6 +228,7 @@
 }
   </script>
 </head>
+
 <body>
 
   <!-- Top Announcement & Fast Star Bar -->
@@ -223,11 +236,14 @@
     <div class="container announcement-inner">
       <div class="announcement-left">
         <span class="announcement-pill">Contribute</span>
-        <span class="announcement-text">Have an idea, spotted a bug, or want to build an adapter? <a href="contribute.html" class="announcement-contribute-link">Join our contributors &rarr;</a></span>
+        <span class="announcement-text">Have an idea, spotted a bug, or want to build an adapter? <a
+            href="contribute.html" class="announcement-contribute-link">Join our contributors &rarr;</a></span>
       </div>
-      <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="fast-star-btn" title="Star TracerNest on GitHub">
+      <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer"
+        class="fast-star-btn" title="Star TracerNest on GitHub">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
         </svg>
         <span class="star-label">Star on GitHub</span>
       </a>
@@ -238,7 +254,8 @@
   <header class="navbar">
     <div class="nav-container">
       <a href="#hero" class="brand-logo" aria-label="TracerNest Home">
-        <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="28" height="28" class="brand-logo-img">
+        <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="28" height="28"
+          class="brand-logo-img">
         <span class="logo-text">Tracer<strong>Nest</strong></span>
         <!-- Dynamically Fetched Version Badge -->
         <span class="version-badge" id="nav-version">v1.9.7</span>
@@ -256,13 +273,16 @@
         <a href="#credits" class="nav-link-item">Credits</a>
         <a href="contribute.html" class="nav-link-item">Contribute</a>
         <div class="mobile-nav-footer">
-          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank"
+            rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
             </svg>
             <span>Star on GitHub</span>
           </a>
-          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary mobile-btn-full">
+          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer"
+            class="btn btn-primary mobile-btn-full">
             <span>Install tracernest-logger</span>
           </a>
         </div>
@@ -270,8 +290,10 @@
 
       <div class="nav-actions">
         <!-- Dark / Light Mode Toggle Button -->
-        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Switch between dark and light theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode"
+          title="Switch between dark and light theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -282,26 +304,31 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
         <!-- Star on GitHub Button (Clean without count) -->
-        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github btn-nav-star" title="Star on GitHub">
+        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer"
+          class="btn btn-github btn-nav-star" title="Star on GitHub">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
           </svg>
           <span class="nav-star-text">Star</span>
         </a>
 
         <!-- Install Button -->
-        <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-install-nav">
+        <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary btn-install-nav">
           <span>Install</span>
         </a>
 
         <!-- Hamburger Menu Button for Mobile -->
-        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links" title="Menu">
+        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links" title="Menu">
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
@@ -322,9 +349,11 @@
             <span>Zero-Dependency &bull; Zero-Port Node.js Logging Library &bull; Embedded Web Viewer</span>
           </div>
           <!-- Star on GitHub Pill (No count) -->
-          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="hero-star-pill" title="Star on GitHub">
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank"
+            rel="noopener noreferrer" class="hero-star-pill" title="Star on GitHub">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
             </svg>
             <span>Star on GitHub</span>
           </a>
@@ -336,7 +365,8 @@
         </h1>
 
         <p class="hero-subtitle">
-          Zero-port, zero-dependency Node.js request logger and telemetry flight recorder. Embeds an encrypted logging dashboard directly into Express and Fastify on your existing port with auto SQLite-to-MySQL migration.
+          Zero-port, zero-dependency Node.js request logger and telemetry flight recorder. Embeds an encrypted logging
+          dashboard directly into Express and Fastify on your existing port with auto SQLite-to-MySQL migration.
         </p>
 
         <!-- Dedicated Laravel Notice with Separate Clear Visibility -->
@@ -344,7 +374,8 @@
           <div class="laravel-banner-content">
             <span class="laravel-banner-badge">Laravel Support</span>
             <span class="laravel-banner-text">
-              Explore our <a href="https://tracernest.info/laravel-logging-dashboard.html" class="laravel-banner-link">dedicated Laravel logging dashboard &rarr;</a>
+              Explore our <a href="https://tracernest.info/laravel-logging-dashboard.html"
+                class="laravel-banner-link">dedicated Laravel logging dashboard &rarr;</a>
             </span>
           </div>
         </div>
@@ -355,7 +386,9 @@
             <div class="stat-label">Daily Downloads</div>
             <div class="stat-value" id="npm-daily">--</div>
             <div class="stat-indicator teal">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="18 15 12 9 6 15" />
+              </svg>
               <span>Avg / Day Since Launch</span>
             </div>
           </div>
@@ -363,7 +396,9 @@
             <div class="stat-label">Weekly Downloads</div>
             <div class="stat-value" id="npm-weekly">--</div>
             <div class="stat-indicator teal">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="12" cy="12" r="3" />
+              </svg>
               <span>Active Telemetry</span>
             </div>
           </div>
@@ -371,7 +406,9 @@
             <div class="stat-label">Total Downloads</div>
             <div class="stat-value" id="npm-monthly">--</div>
             <div class="stat-indicator teal">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
               <span>Since Launch</span>
             </div>
           </div>
@@ -380,7 +417,10 @@
             <!-- Dynamically Fetched Version -->
             <div class="stat-value" id="npm-version">v1.9.7</div>
             <div class="stat-indicator slate">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
               <span>Latest Release</span>
             </div>
           </div>
@@ -397,7 +437,10 @@
           <div class="terminal-body">
             <code><span class="prompt">$</span> npm install tracernest-logger</code>
             <button class="copy-btn" id="copy-install-btn" title="Copy to clipboard">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
               <span>Copy</span>
             </button>
           </div>
@@ -406,31 +449,31 @@
         <div class="hero-cta-buttons">
           <a href="#demo" class="btn btn-large btn-accent">
             <span>Explore Live Interactive Demo</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
           </a>
           <a href="#comparison" class="btn btn-large btn-outline">
             <span>Compare Features</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
           </a>
         </div>
 
         <!-- WebsiteLaunches Verified Public Launch Badge (Light & Dark Themes) -->
         <div class="launch-badge-wrap hero-launch-badge">
-          <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener" class="badge-launch-light" aria-label="Established online - Public launch record">
-            <img
-              src="https://websitelaunches.com/badge/tracernest.info.svg"
-              alt="Established online - Public launch record"
-              width="255"
-              height="55"
-            >
+          <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener"
+            class="badge-launch-light" aria-label="Established online - Public launch record">
+            <img src="https://websitelaunches.com/badge/tracernest.info.svg"
+              alt="Established online - Public launch record" width="255" height="55">
           </a>
-          <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener" class="badge-launch-dark" aria-label="Established online - Public launch record">
-            <img
-              src="https://websitelaunches.com/badge/tracernest.info.svg?theme=dark"
-              alt="Established online - Public launch record"
-              width="255"
-              height="55"
-            >
+          <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener"
+            class="badge-launch-dark" aria-label="Established online - Public launch record">
+            <img src="https://websitelaunches.com/badge/tracernest.info.svg?theme=dark"
+              alt="Established online - Public launch record" width="255" height="55">
           </a>
         </div>
       </div>
@@ -442,7 +485,8 @@
         <div class="section-header">
           <div class="badge-subtitle">Telemetry Console Simulator</div>
           <h2>Live Log Streaming &amp; Payload Inspector</h2>
-          <p>Experience the TracerNest dashboard directly in your browser. Filter real-time logs, execute regex queries, inspect HTTP request/response payloads, and test hardware AES-256-GCM decryption.</p>
+          <p>Experience the TracerNest dashboard directly in your browser. Filter real-time logs, execute regex queries,
+            inspect HTTP request/response payloads, and test hardware AES-256-GCM decryption.</p>
         </div>
 
         <!-- Simulator Shell -->
@@ -460,20 +504,37 @@
             <div class="console-actions">
               <button class="action-btn" id="btn-toggle-stream" title="Pause or resume live auto-streaming">
                 <span id="stream-icon-container">
-                  <svg id="stream-icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                  <svg id="stream-icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                  </svg>
                 </span>
                 <span id="stream-text">Pause Stream</span>
               </button>
               <button class="action-btn" id="btn-simulate-error" title="Simulate a 500 fatal database connection error">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                  </path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
                 <span>Simulate Error</span>
               </button>
               <button class="action-btn" id="btn-simulate-http" title="Simulate an incoming HTTP 200/201 request">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 11 21 7 17 3"></polyline><line x1="21" y1="7" x2="9" y2="7"></line><polyline points="7 21 3 17 7 13"></polyline><line x1="3" y1="17" x2="15" y2="17"></line></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="17 11 21 7 17 3"></polyline>
+                  <line x1="21" y1="7" x2="9" y2="7"></line>
+                  <polyline points="7 21 3 17 7 13"></polyline>
+                  <line x1="3" y1="17" x2="15" y2="17"></line>
+                </svg>
                 <span>Simulate HTTP</span>
               </button>
               <button class="action-btn btn-danger" id="btn-clear-logs" title="Clear log window">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
                 <span>Clear</span>
               </button>
             </div>
@@ -482,17 +543,28 @@
           <!-- Console Filters & Search Bar -->
           <div class="console-controls">
             <div class="filter-pills" id="filter-pills">
-              <button class="filter-btn active" data-level="ALL">All <span class="pill-badge" id="badge-all">0</span></button>
-              <button class="filter-btn" data-level="ERROR">Errors <span class="pill-badge red" id="badge-error">0</span></button>
-              <button class="filter-btn" data-level="WARN">Warnings <span class="pill-badge yellow" id="badge-warn">0</span></button>
-              <button class="filter-btn" data-level="HTTP">HTTP <span class="pill-badge cyan" id="badge-http">0</span></button>
-              <button class="filter-btn" data-level="INFO">Info <span class="pill-badge green" id="badge-info">0</span></button>
+              <button class="filter-btn active" data-level="ALL">All <span class="pill-badge"
+                  id="badge-all">0</span></button>
+              <button class="filter-btn" data-level="ERROR">Errors <span class="pill-badge red"
+                  id="badge-error">0</span></button>
+              <button class="filter-btn" data-level="WARN">Warnings <span class="pill-badge yellow"
+                  id="badge-warn">0</span></button>
+              <button class="filter-btn" data-level="HTTP">HTTP <span class="pill-badge cyan"
+                  id="badge-http">0</span></button>
+              <button class="filter-btn" data-level="INFO">Info <span class="pill-badge green"
+                  id="badge-info">0</span></button>
             </div>
 
             <div class="search-box">
-              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" id="log-search-input" placeholder="Search logs (message, path, status, trace)..." autocomplete="off" />
-              <button class="regex-toggle-btn" id="regex-toggle" title="Toggle regular expression matching">.* Regex</button>
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="log-search-input" placeholder="Search logs (message, path, status, trace)..."
+                autocomplete="off" />
+              <button class="regex-toggle-btn" id="regex-toggle" title="Toggle regular expression matching">.*
+                Regex</button>
             </div>
           </div>
 
@@ -514,8 +586,13 @@
           <!-- Console Footer Bar -->
           <div class="console-footer">
             <div class="footer-hint">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-              <span><strong>Tip:</strong> Click any log row or the <strong>Inspect</strong> button to view encrypted request payloads, stack traces, and flight recorder telemetry.</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span><strong>Tip:</strong> Click any log row or the <strong>Inspect</strong> button to view encrypted
+                request payloads, stack traces, and flight recorder telemetry.</span>
             </div>
             <div class="footer-meta">
               <span>Port: <strong>Zero Extra (Host Port)</strong></span>
@@ -536,7 +613,10 @@
             <h3 id="modal-title">Log Event Details</h3>
           </div>
           <button class="modal-close-btn" id="btn-close-modal" aria-label="Close dialog">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
           </button>
         </div>
 
@@ -574,9 +654,13 @@
             <div class="section-top-bar">
               <h4>Request Body &amp; Headers (Zero-Plaintext Vault)</h4>
               <div class="encryption-toggle-group">
-                <span class="toggle-status-text" id="encryption-label">Viewing: <strong>Encrypted at Rest (AES-256-GCM)</strong></span>
+                <span class="toggle-status-text" id="encryption-label">Viewing: <strong>Encrypted at Rest
+                    (AES-256-GCM)</strong></span>
                 <button class="btn btn-sm btn-accent" id="btn-toggle-decrypt">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
                   <span id="decrypt-btn-text">Decrypt Payload</span>
                 </button>
               </div>
@@ -593,7 +677,10 @@
 
         <div class="modal-footer">
           <div class="modal-vault-status">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
             <span>Protected with Hardware-accelerated AES-256-GCM. Logs persisted until TTL completion.</span>
           </div>
           <button class="btn btn-outline" id="btn-modal-dismiss">Close</button>
@@ -608,28 +695,42 @@
         <div class="section-header">
           <div class="badge-subtitle">Engineered for Performance &amp; Privacy</div>
           <h2>Enterprise Architecture Built Into a Single Package</h2>
-          <p>Every feature in TracerNest was engineered from the ground up to solve the real flaws of existing Node.js &amp; Laravel logging tools.</p>
+          <p>Every feature in TracerNest was engineered from the ground up to solve the real flaws of existing Node.js
+            &amp; Laravel logging tools.</p>
         </div>
 
         <div class="features-grid">
           <!-- Feature 1 -->
           <div class="feature-card">
             <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="16" y="16" width="6" height="6" rx="1"></rect>
+                <rect x="2" y="16" width="6" height="6" rx="1"></rect>
+                <rect x="9" y="2" width="6" height="6" rx="1"></rect>
+                <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path>
+                <path d="M12 12V8"></path>
+              </svg>
             </div>
             <h3>Zero Extra Ports</h3>
-            <p>Traditional tools force you to open separate ingress ports, exposing new attack surfaces and complicating Kubernetes deployments. TracerNest mounts directly onto your host router.</p>
+            <p>Traditional tools force you to open separate ingress ports, exposing new attack surfaces and complicating
+              Kubernetes deployments. TracerNest mounts directly onto your host router.</p>
             <ul class="feature-perks">
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>No firewall modifications required</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Works behind existing SSL &amp; domain reverse proxies</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Mounts on Express, Fastify &amp; Laravel 13</span>
               </li>
             </ul>
@@ -638,21 +739,30 @@
           <!-- Feature 2 -->
           <div class="feature-card">
             <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
             </div>
             <h3>Zero Runtime Dependencies</h3>
-            <p>Supply chain attacks via transitive dependencies are the #1 vulnerability vector in modern npm packages. TracerNest has exactly <code>dependencies: {}</code>.</p>
+            <p>Supply chain attacks via transitive dependencies are the #1 vulnerability vector in modern npm packages.
+              TracerNest has exactly <code>dependencies: {}</code>.</p>
             <ul class="feature-perks">
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>100% native Node.js standard library</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>No Dependabot or CVE audit alerts</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Lightweight ~15–22 MB RSS footprint vs ~60MB+ bloat</span>
               </li>
             </ul>
@@ -661,21 +771,31 @@
           <!-- Feature 3 -->
           <div class="feature-card">
             <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
             </div>
             <h3>AES-256-GCM Payload Encryption</h3>
-            <p>Never store user passwords, authorization tokens, or sensitive medical/financial data in plaintext logs. Every payload is encrypted at rest using hardware-accelerated AES-256-GCM.</p>
+            <p>Never store user passwords, authorization tokens, or sensitive medical/financial data in plaintext logs.
+              Every payload is encrypted at rest using hardware-accelerated AES-256-GCM.</p>
             <ul class="feature-perks">
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Master key never hardcoded in repository</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Tamper-proof 128-bit authentication tag verification</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Hardware-Accelerated AES-256-GCM Encryption</span>
               </li>
             </ul>
@@ -684,21 +804,32 @@
           <!-- Feature 4 -->
           <div class="feature-card">
             <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
             </div>
             <h3>SQLite to MySQL Auto-Migration</h3>
-            <p>Start instantly in local development with embedded SQLite. When scaling to production, simply pass your MySQL connection string &mdash; TracerNest automatically migrates your schema and data.</p>
+            <p>Start instantly in local development with embedded SQLite. When scaling to production, simply pass your
+              MySQL connection string &mdash; TracerNest automatically migrates your schema and data.</p>
             <ul class="feature-perks">
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Zero-downtime automated column schema drift DDL</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Automatic safe cleanup of SQLite files</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Strict preservation of your <code>.master.key</code></span>
               </li>
             </ul>
@@ -707,21 +838,32 @@
           <!-- Feature 5 -->
           <div class="feature-card">
             <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
             </div>
             <h3>Persistent Logs Until TTL Completion</h3>
-            <p>Most embedded loggers lose in-memory logs whenever your server restarts or Docker spins up a fresh container. TracerNest writes directly to disk/DB with configurable TTL cleanup.</p>
+            <p>Most embedded loggers lose in-memory logs whenever your server restarts or Docker spins up a fresh
+              container. TracerNest writes directly to disk/DB with configurable TTL cleanup.</p>
             <ul class="feature-perks">
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Logs survive unexpected container crashes</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Configurable TTL (7, 14, 30, 90 days)</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Zero memory leaks under high-throughput spikes</span>
               </li>
             </ul>
@@ -730,21 +872,31 @@
           <!-- Feature 6 -->
           <div class="feature-card">
             <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
             </div>
             <h3>Laravel 13 PHP Bridge</h3>
-            <p>TracerNest isn't restricted to Node.js. It features a native Laravel 13 PHP middleware and controller bridge, enabling unified telemetry across your entire polyglot backend stack.</p>
+            <p>TracerNest isn't restricted to Node.js. It features a native Laravel 13 PHP middleware and controller
+              bridge, enabling unified telemetry across your entire polyglot backend stack.</p>
             <ul class="feature-perks">
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Zero-port Laravel route integration</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Captures PHP exceptions, request headers &amp; DB queries</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>Unified single-pane-of-glass dashboard</span>
               </li>
             </ul>
@@ -759,7 +911,8 @@
         <div class="section-header">
           <div class="badge-subtitle">Deep Technical Breakdown</div>
           <h2>Technical Comparison: TracerNest vs. Legacy &amp; Cloud Loggers</h2>
-          <p>See how TracerNest compares side-by-side against Errsole, traditional logging libraries (Winston/Pino), and expensive cloud SaaS platforms (Datadog/Sentry).</p>
+          <p>See how TracerNest compares side-by-side against Errsole, traditional logging libraries (Winston/Pino), and
+            expensive cloud SaaS platforms (Datadog/Sentry).</p>
         </div>
 
         <div class="table-responsive">
@@ -778,13 +931,21 @@
                 <td><strong>External Monitoring Port Required?</strong></td>
                 <td class="col-highlight">
                   <span class="badge-success">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
                     <span>Zero Extra Ports (Host Mount)</span>
                   </span>
                 </td>
                 <td>
                   <span class="badge-warning">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
                     <span>Port 8001 (or 0 via proxy setup)</span>
                   </span>
                 </td>
@@ -795,7 +956,10 @@
                 <td><strong>Runtime Dependencies</strong></td>
                 <td class="col-highlight">
                   <span class="badge-success">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
                     <span>0 Dependencies (Empty Object)</span>
                   </span>
                 </td>
@@ -807,19 +971,30 @@
                 <td><strong>Hardware AES-256-GCM Encryption</strong></td>
                 <td class="col-highlight">
                   <span class="badge-success">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
                     <span>Built-in Hardware Encryption</span>
                   </span>
                 </td>
                 <td>
                   <span class="badge-danger">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                     <span>Plaintext Storage Only</span>
                   </span>
                 </td>
                 <td>
                   <span class="badge-danger">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                     <span>Plaintext Only</span>
                   </span>
                 </td>
@@ -829,25 +1004,40 @@
                 <td><strong>SQLite to MySQL Auto-Migration</strong></td>
                 <td class="col-highlight">
                   <span class="badge-success">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
                     <span>Automatic Zero-Downtime Migration</span>
                   </span>
                 </td>
                 <td>
                   <span class="badge-danger">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                     <span>Manual Setup Required</span>
                   </span>
                 </td>
                 <td>
                   <span class="badge-danger">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                     <span>None</span>
                   </span>
                 </td>
                 <td>
                   <span class="badge-danger">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                     <span>Proprietary Cloud DB</span>
                   </span>
                 </td>
@@ -856,20 +1046,30 @@
                 <td><strong>Crash Telemetry &amp; Flight Recorder</strong></td>
                 <td class="col-highlight">
                   <span class="badge-success">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
                     <span>Pre-Crash Context Capture</span>
                   </span>
                 </td>
                 <td>Partial</td>
                 <td>
                   <span class="badge-danger">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                     <span>Logs Lost on Uncaught Crash</span>
                   </span>
                 </td>
                 <td>
                   <span class="badge-success">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
                     <span>Sentry Breadcrumbs</span>
                   </span>
                 </td>
@@ -878,7 +1078,10 @@
                 <td><strong>Persistent Across Restarts (TTL)</strong></td>
                 <td class="col-highlight">
                   <span class="badge-success">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
                     <span>Persistent in DB until TTL</span>
                   </span>
                 </td>
@@ -890,7 +1093,10 @@
                 <td><strong>Multi-Framework (Node &amp; Laravel 13)</strong></td>
                 <td class="col-highlight">
                   <span class="badge-success">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
                     <span>Express, Fastify &amp; Laravel</span>
                   </span>
                 </td>
@@ -924,15 +1130,21 @@
         <div class="architecture-grid">
           <div class="arch-card">
             <h4>Why Zero Extra Ports Matter</h4>
-            <p>When running in Kubernetes, Docker Swarm, or AWS ECS, every exposed port requires another target group, security group ingress rule, ALB path routing rule, and firewall punch. TracerNest eliminates this complexity completely by attaching to your existing HTTP server handler.</p>
+            <p>When running in Kubernetes, Docker Swarm, or AWS ECS, every exposed port requires another target group,
+              security group ingress rule, ALB path routing rule, and firewall punch. TracerNest eliminates this
+              complexity completely by attaching to your existing HTTP server handler.</p>
           </div>
           <div class="arch-card">
             <h4>True Zero-Dependency Security</h4>
-            <p>Every additional npm dependency introduces attack vectors like malicious sub-dependency takeovers or silent CVEs. TracerNest's HTTP router, crypto suite, template engine, and storage adapters are written purely using Node.js built-ins, keeping your audit clean.</p>
+            <p>Every additional npm dependency introduces attack vectors like malicious sub-dependency takeovers or
+              silent CVEs. TracerNest's HTTP router, crypto suite, template engine, and storage adapters are written
+              purely using Node.js built-ins, keeping your audit clean.</p>
           </div>
           <div class="arch-card">
             <h4>Zero Egress Cloud Data Privacy</h4>
-            <p>Datadog and Sentry require streaming sensitive user data to external third-party cloud servers, exposing internal payloads to potential third-party security vulnerabilities. With TracerNest, your telemetry data never leaves your infrastructure.</p>
+            <p>Datadog and Sentry require streaming sensitive user data to external third-party cloud servers, exposing
+              internal payloads to potential third-party security vulnerabilities. With TracerNest, your telemetry data
+              never leaves your infrastructure.</p>
           </div>
         </div>
       </div>
@@ -944,7 +1156,8 @@
         <div class="section-header">
           <div class="badge-subtitle">Open Source Community</div>
           <h2>Project Contributors</h2>
-          <p>TracerNest is maintained by Ankit Khandelwal and powered by open-source engineers around the world. Every commit, feature request, and storage driver refinement pushes self-hosted observability forward.</p>
+          <p>TracerNest is maintained by Ankit Khandelwal and powered by open-source engineers around the world. Every
+            commit, feature request, and storage driver refinement pushes self-hosted observability forward.</p>
         </div>
 
         <div class="contributors-wrap">
@@ -952,7 +1165,9 @@
             <!-- Dynamically populated from GitHub API with Ankit Khandelwal highlighted as Lead Maintainer -->
             <div class="contributor-card maintainer-card">
               <div class="contributor-avatar-wrap">
-                <img src="https://avatars.githubusercontent.com/u/96085438?v=4" alt="Ankit Khandelwal" class="contributor-avatar" onerror="this.src='https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png'">
+                <img src="https://avatars.githubusercontent.com/u/96085438?v=4" alt="Ankit Khandelwal"
+                  class="contributor-avatar"
+                  onerror="this.src='https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png'">
                 <span class="maintainer-star-badge" title="Lead Maintainer">★</span>
               </div>
               <div class="contributor-meta">
@@ -960,8 +1175,12 @@
                 <span class="contributor-role">Creator &amp; Lead Maintainer</span>
                 <span class="contributor-commits">Lead Architect</span>
               </div>
-              <a href="https://github.com/ankit-kumar-khandelwal" target="_blank" rel="noopener noreferrer" class="contributor-gh-link" title="View GitHub Profile">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              <a href="https://github.com/ankit-kumar-khandelwal" target="_blank" rel="noopener noreferrer"
+                class="contributor-gh-link" title="View GitHub Profile">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                </svg>
                 <span>@ankit-kumar-khandelwal</span>
               </a>
             </div>
@@ -969,15 +1188,21 @@
             <!-- Additional Active Contributor -->
             <div class="contributor-card">
               <div class="contributor-avatar-wrap">
-                <img src="https://avatars.githubusercontent.com/u/83499396?v=4" alt="vishalnawal" class="contributor-avatar" onerror="this.src='https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png'">
+                <img src="https://avatars.githubusercontent.com/u/83499396?v=4" alt="vishalnawal"
+                  class="contributor-avatar"
+                  onerror="this.src='https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png'">
               </div>
               <div class="contributor-meta">
                 <h4>vishalnawal</h4>
                 <span class="contributor-role">Contributor</span>
                 <span class="contributor-commits">2 commits</span>
               </div>
-              <a href="https://github.com/vishalnawal" target="_blank" rel="noopener noreferrer" class="contributor-gh-link" title="View GitHub Profile">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              <a href="https://github.com/vishalnawal" target="_blank" rel="noopener noreferrer"
+                class="contributor-gh-link" title="View GitHub Profile">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                </svg>
                 <span>@vishalnawal</span>
               </a>
             </div>
@@ -986,7 +1211,10 @@
             <div class="contributor-card join-contributor-card">
               <div class="contributor-avatar-wrap">
                 <div class="avatar-placeholder-dashed" title="Become a contributor">
-                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
                 </div>
               </div>
               <div class="contributor-meta">
@@ -1003,18 +1231,27 @@
           <div class="contributors-footer-card">
             <div class="c-footer-text">
               <h3>Join the TracerNest Contributor &amp; User Community</h3>
-              <p>Used TracerNest in your apps or building an adapter? Share your experience in our GitHub discussions or join our open-source contributors.</p>
+              <p>Used TracerNest in your apps or building an adapter? Share your experience in our GitHub discussions or
+                join our open-source contributors.</p>
             </div>
             <div class="c-footer-actions">
-              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank" rel="noopener noreferrer" class="btn btn-secondary-outline" title="Leave a Review on GitHub Discussions #26">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank"
+                rel="noopener noreferrer" class="btn btn-secondary-outline"
+                title="Leave a Review on GitHub Discussions #26">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                  </path>
                 </svg>
                 <span>Leave a Review</span>
               </a>
               <a href="#contribute" class="btn btn-accent">
                 <span>Read Contributor Guide</span>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
               </a>
             </div>
           </div>
@@ -1028,7 +1265,9 @@
         <div class="section-header">
           <div class="badge-subtitle">Advisory &amp; Community Recognition</div>
           <h2>Credits, Recommendations &amp; Resources</h2>
-          <p>TracerNest was shaped by architectural recommendations, telemetry stress-testing, and technical guidance from senior engineers across the ecosystem. Special thanks to our advisors and the core open technical standards that made this project possible.</p>
+          <p>TracerNest was shaped by architectural recommendations, telemetry stress-testing, and technical guidance
+            from senior engineers across the ecosystem. Special thanks to our advisors and the core open technical
+            standards that made this project possible.</p>
         </div>
 
         <!-- Advisory Recommendations Grid (dynamically populated strictly from CREDITS.md) -->
@@ -1043,7 +1282,8 @@
                 <span class="credit-tag">SEO Advisor &amp; Reach Analyst</span>
               </div>
             </div>
-            <p class="credit-quote">&ldquo;Advised on technical SEO architecture, structured metadata standards, and search discoverability for TracerNest developer documentation.&rdquo;</p>
+            <p class="credit-quote">&ldquo;Advised on technical SEO architecture, structured metadata standards, and
+              search discoverability for TracerNest developer documentation.&rdquo;</p>
           </div>
         </div>
 
@@ -1051,31 +1291,47 @@
         <div class="credits-resources-wrap">
           <div class="credits-resources-header">
             <h3>Technical Resources &amp; Specifications Credited</h3>
-            <p>TracerNest builds on open cryptographic standards, high-throughput storage research, and Node.js core runtime internals:</p>
+            <p>TracerNest builds on open cryptographic standards, high-throughput storage research, and Node.js core
+              runtime internals:</p>
           </div>
           <div class="credits-resources-grid">
-            <a href="https://nodejs.org/api/diagnostics_channel.html" target="_blank" rel="noopener noreferrer" class="resource-credit-card" title="Explore Node.js Diagnostics Channel Docs">
+            <a href="https://nodejs.org/api/diagnostics_channel.html" target="_blank" rel="noopener noreferrer"
+              class="resource-credit-card" title="Explore Node.js Diagnostics Channel Docs">
               <div class="resource-credit-title">
                 <span>Node.js Diagnostics &amp; Async Context</span>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
               </div>
-              <p class="resource-credit-desc">Architectural foundation for in-process request flight recording, active request correlation, and zero-port middleware hooking without monkey-patching.</p>
+              <p class="resource-credit-desc">Architectural foundation for in-process request flight recording, active
+                request correlation, and zero-port middleware hooking without monkey-patching.</p>
             </a>
 
-            <a href="https://csrc.nist.gov/publications/detail/sp/800-38d/final" target="_blank" rel="noopener noreferrer" class="resource-credit-card" title="Read NIST SP 800-38D Recommendation">
+            <a href="https://csrc.nist.gov/publications/detail/sp/800-38d/final" target="_blank"
+              rel="noopener noreferrer" class="resource-credit-card" title="Read NIST SP 800-38D Recommendation">
               <div class="resource-credit-title">
                 <span>NIST SP 800-38D (AES-GCM Specification)</span>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
               </div>
-              <p class="resource-credit-desc">Galois/Counter Mode cryptographic standard used to enforce authenticated 128-bit integrity tags on all stored log entries.</p>
+              <p class="resource-credit-desc">Galois/Counter Mode cryptographic standard used to enforce authenticated
+                128-bit integrity tags on all stored log entries.</p>
             </a>
 
-            <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer" class="resource-credit-card" title="Read SQLite WAL Architecture Guide">
+            <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer"
+              class="resource-credit-card" title="Read SQLite WAL Architecture Guide">
               <div class="resource-credit-title">
                 <span>SQLite Write-Ahead Logging (WAL) Protocol</span>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
               </div>
-              <p class="resource-credit-desc">High-concurrency file storage specification enabling non-blocking concurrent log readers while the background vault writes encrypted payloads.</p>
+              <p class="resource-credit-desc">High-concurrency file storage specification enabling non-blocking
+                concurrent log readers while the background vault writes encrypted payloads.</p>
             </a>
           </div>
         </div>
@@ -1084,18 +1340,23 @@
         <div class="credits-cta-card">
           <div class="credits-cta-text">
             <h4>Have Feedback, Recommendations, or Built an Adapter?</h4>
-            <p>Connect with creator Ankit Khandelwal on LinkedIn or leave a review on GitHub to have your name and recommendations credited on this wall.</p>
+            <p>Connect with creator Ankit Khandelwal on LinkedIn or leave a review on GitHub to have your name and
+              recommendations credited on this wall.</p>
           </div>
           <div class="credits-cta-actions">
-            <a href="https://www.linkedin.com/in/ankit-khandelwal-3068a9194/" target="_blank" rel="noopener noreferrer" class="btn-credit-linkedin" title="Connect with Ankit Khandelwal on LinkedIn">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <a href="https://www.linkedin.com/in/ankit-khandelwal-3068a9194/" target="_blank" rel="noopener noreferrer"
+              class="btn-credit-linkedin" title="Connect with Ankit Khandelwal on LinkedIn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                 <rect x="2" y="9" width="4" height="12"></rect>
                 <circle cx="4" cy="4" r="2"></circle>
               </svg>
               <span>Connect on LinkedIn &nearr;</span>
             </a>
-            <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank" rel="noopener noreferrer" class="btn btn-secondary-outline" title="Leave a Review on GitHub Discussions #26">
+            <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank"
+              rel="noopener noreferrer" class="btn btn-secondary-outline"
+              title="Leave a Review on GitHub Discussions #26">
               <span>Discussion #26 Review &rarr;</span>
             </a>
           </div>
@@ -1103,7 +1364,7 @@
       </div>
     </section>
 
-<!-- FAQ Accordion Section -->
+    <!-- FAQ Accordion Section -->
     <section id="faq" class="faq-section section-alt">
       <div class="container">
         <div class="section-header">
@@ -1117,13 +1378,18 @@
             <summary class="faq-question">
               <span>What is the best Errsole alternative for Node.js?</span>
               <span class="faq-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </span>
             </summary>
             <div class="faq-answer">
-              <p>TracerNest is an open-source, self-hosted alternative for Node.js developers looking for an integrated logging dashboard and encrypted log storage. It attaches directly to your existing HTTP server pipeline with zero external dependencies.</p>
+              <p>TracerNest is an open-source, self-hosted alternative for Node.js developers looking for an integrated
+                logging dashboard and encrypted log storage. It attaches directly to your existing HTTP server pipeline
+                with zero external dependencies.</p>
               <p class="faq-doc-link">
-                <a href="errsole-alternative-nodejs-zero-port-telemetry.html">Read the Errsole alternative technical architecture guide &rarr;</a>
+                <a href="errsole-alternative-nodejs-zero-port-telemetry.html">Read the Errsole alternative technical
+                  architecture guide &rarr;</a>
               </p>
             </div>
           </details>
@@ -1133,13 +1399,19 @@
             <summary class="faq-question">
               <span>How to persist Express logs after server restart?</span>
               <span class="faq-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </span>
             </summary>
             <div class="faq-answer">
-              <p>TracerNest writes log records directly to persistent storage—either local SQLite files using synchronous Write-Ahead Logging (WAL) or a centralized MySQL database—rather than volatile process memory. Logs survive unhandled exceptions, Docker container restarts, and Kubernetes pod rescheduling until your configured TTL expires.</p>
+              <p>TracerNest writes log records directly to persistent storage—either local SQLite files using
+                synchronous Write-Ahead Logging (WAL) or a centralized MySQL database—rather than volatile process
+                memory. Logs survive unhandled exceptions, Docker container restarts, and Kubernetes pod rescheduling
+                until your configured TTL expires.</p>
               <p class="faq-doc-link">
-                <a href="microservices-distributed-tracing-sqlite-mysql.html">Read the log persistence &amp; distributed tracing architecture guide &rarr;</a>
+                <a href="microservices-distributed-tracing-sqlite-mysql.html">Read the log persistence &amp; distributed
+                  tracing architecture guide &rarr;</a>
               </p>
             </div>
           </details>
@@ -1149,13 +1421,19 @@
             <summary class="faq-question">
               <span>How to view Node.js logs in a browser without opening extra ports?</span>
               <span class="faq-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </span>
             </summary>
             <div class="faq-answer">
-              <p>TracerNest mounts as standard middleware into your application's existing HTTP pipeline (Express or Fastify). When you navigate to your configured dashboard path (such as <code>/tracernest</code>), TracerNest handles the request internally and serves the web dashboard over your primary application port without requiring firewall changes or reverse proxy reconfiguration.</p>
+              <p>TracerNest mounts as standard middleware into your application's existing HTTP pipeline (Express or
+                Fastify). When you navigate to your configured dashboard path (such as <code>/tracernest</code>),
+                TracerNest handles the request internally and serves the web dashboard over your primary application
+                port without requiring firewall changes or reverse proxy reconfiguration.</p>
               <p class="faq-doc-link">
-                <a href="express-log-viewer-without-extra-ports.html">Read the Express log viewer setup tutorial &rarr;</a>
+                <a href="express-log-viewer-without-extra-ports.html">Read the Express log viewer setup tutorial
+                  &rarr;</a>
               </p>
             </div>
           </details>
@@ -1165,13 +1443,19 @@
             <summary class="faq-question">
               <span>How to encrypt application logs in Node.js?</span>
               <span class="faq-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </span>
             </summary>
             <div class="faq-answer">
-              <p>TracerNest uses Node.js standard <code>node:crypto</code> to encrypt log records at rest using hardware-accelerated <strong>AES-256-GCM</strong>. Each record receives a unique 96-bit initialization vector and a 128-bit authentication tag, derived from a locally managed 256-bit key in <code>.master.key</code> (file mode <code>0600</code>) without third-party dependencies.</p>
+              <p>TracerNest uses Node.js standard <code>node:crypto</code> to encrypt log records at rest using
+                hardware-accelerated <strong>AES-256-GCM</strong>. Each record receives a unique 96-bit initialization
+                vector and a 128-bit authentication tag, derived from a locally managed 256-bit key in
+                <code>.master.key</code> (file mode <code>0600</code>) without third-party dependencies.</p>
               <p class="faq-doc-link">
-                <a href="encrypt-application-logs-aes-256-gcm-nodejs.html">Read the AES-256-GCM log encryption guide &rarr;</a>
+                <a href="encrypt-application-logs-aes-256-gcm-nodejs.html">Read the AES-256-GCM log encryption guide
+                  &rarr;</a>
               </p>
             </div>
           </details>
@@ -1181,13 +1465,19 @@
             <summary class="faq-question">
               <span>How to monitor Express API requests locally?</span>
               <span class="faq-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </span>
             </summary>
             <div class="faq-answer">
-              <p>Register TracerNest middleware at the top of your Express app (<code>app.use(tracer.middleware())</code>). It automatically records incoming HTTP methods, route paths, status codes, execution duration in milliseconds, memory consumption, and correlation IDs. You can inspect requests in real time with level filtering in the embedded viewer.</p>
+              <p>Register TracerNest middleware at the top of your Express app
+                (<code>app.use(tracer.middleware())</code>). It automatically records incoming HTTP methods, route
+                paths, status codes, execution duration in milliseconds, memory consumption, and correlation IDs. You
+                can inspect requests in real time with level filtering in the embedded viewer.</p>
               <p class="faq-doc-link">
-                <a href="express-log-viewer-without-extra-ports.html">Read the Express telemetry &amp; route profiling guide &rarr;</a>
+                <a href="express-log-viewer-without-extra-ports.html">Read the Express telemetry &amp; route profiling
+                  guide &rarr;</a>
               </p>
             </div>
           </details>
@@ -1197,13 +1487,19 @@
             <summary class="faq-question">
               <span>How to build a self-hosted logging dashboard in Node.js?</span>
               <span class="faq-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </span>
             </summary>
             <div class="faq-answer">
-              <p>Rather than building custom WebSocket viewers or maintaining an ELK stack, installing <code>tracernest-logger</code> provides an embedded, self-contained dashboard. It includes level filtering, real-time search, authenticated AES-256-GCM encryption, and SQLite/MySQL storage with zero runtime dependencies.</p>
+              <p>Rather than building custom WebSocket viewers or maintaining an ELK stack, installing
+                <code>tracernest-logger</code> provides an embedded, self-contained dashboard. It includes level
+                filtering, real-time search, authenticated AES-256-GCM encryption, and SQLite/MySQL storage with zero
+                runtime dependencies.</p>
               <p class="faq-doc-link">
-                <a href="node-js-logger-zero-dependencies-guide.html">Read the native Node.js logger architecture deep dive &rarr;</a>
+                <a href="node-js-logger-zero-dependencies-guide.html">Read the native Node.js logger architecture deep
+                  dive &rarr;</a>
               </p>
             </div>
           </details>
@@ -1213,13 +1509,19 @@
             <summary class="faq-question">
               <span>Why choose TracerNest as a self-hosted alternative to Datadog?</span>
               <span class="faq-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </span>
             </summary>
             <div class="faq-answer">
-              <p>Commercial APM platforms charge variable per-host and per-gigabyte ingestion fees. TracerNest is a self-hosted alternative that stores logs entirely within your own SQLite or MySQL infrastructure, avoiding external data egress costs while keeping telemetry completely private within your own infrastructure.</p>
+              <p>Commercial APM platforms charge variable per-host and per-gigabyte ingestion fees. TracerNest is a
+                self-hosted alternative that stores logs entirely within your own SQLite or MySQL infrastructure,
+                avoiding external data egress costs while keeping telemetry completely private within your own
+                infrastructure.</p>
               <p class="faq-doc-link">
-                <a href="global-telemetry-architecture-self-hosting-logs.html">Read the global telemetry &amp; self-hosting architecture guide &rarr;</a>
+                <a href="global-telemetry-architecture-self-hosting-logs.html">Read the global telemetry &amp;
+                  self-hosting architecture guide &rarr;</a>
               </p>
             </div>
           </details>
@@ -1229,13 +1531,18 @@
             <summary class="faq-question">
               <span>How does TracerNest compare as a Winston and Pino alternative?</span>
               <span class="faq-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </span>
             </summary>
             <div class="faq-answer">
-              <p>Winston and Pino are stream emitters that format output for terminals or files without a built-in UI or at-rest encryption. TracerNest combines a logging engine with an embedded web viewer, native AES-256-GCM encryption, and zero runtime dependencies in a single package.</p>
+              <p>Winston and Pino are stream emitters that format output for terminals or files without a built-in UI or
+                at-rest encryption. TracerNest combines a logging engine with an embedded web viewer, native AES-256-GCM
+                encryption, and zero runtime dependencies in a single package.</p>
               <p class="faq-doc-link">
-                <a href="pino-vs-winston-vs-tracernest-comparison.html">Read the full Winston vs. Pino vs. TracerNest comparison &rarr;</a>
+                <a href="pino-vs-winston-vs-tracernest-comparison.html">Read the full Winston vs. Pino vs. TracerNest
+                  comparison &rarr;</a>
               </p>
             </div>
           </details>
@@ -1245,13 +1552,20 @@
             <summary class="faq-question">
               <span>Is there a Node.js logger with zero dependencies?</span>
               <span class="faq-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </span>
             </summary>
             <div class="faq-answer">
-              <p>Yes. TracerNest has an empty <code>dependencies: {}</code> object in <code>package.json</code>. All HTTP routing, cryptography, file operations, and SQLite access rely exclusively on native Node.js standard libraries (<code>node:crypto</code>, <code>node:http</code>, <code>node:fs</code>, <code>node:sqlite</code>). This reduces exposure to third-party runtime dependency vulnerabilities through its zero-runtime-dependency architecture.</p>
+              <p>Yes. TracerNest has an empty <code>dependencies: {}</code> object in <code>package.json</code>. All
+                HTTP routing, cryptography, file operations, and SQLite access rely exclusively on native Node.js
+                standard libraries (<code>node:crypto</code>, <code>node:http</code>, <code>node:fs</code>,
+                <code>node:sqlite</code>). This reduces exposure to third-party runtime dependency vulnerabilities
+                through its zero-runtime-dependency architecture.</p>
               <p class="faq-doc-link">
-                <a href="eliminating-supply-chain-vulnerabilities-nodejs.html">Read the zero-dependency supply chain security guide &rarr;</a>
+                <a href="eliminating-supply-chain-vulnerabilities-nodejs.html">Read the zero-dependency supply chain
+                  security guide &rarr;</a>
               </p>
             </div>
           </details>
@@ -1261,13 +1575,19 @@
             <summary class="faq-question">
               <span>How do I add an encrypted log viewer to a Laravel application?</span>
               <span class="faq-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </span>
             </summary>
             <div class="faq-answer">
-              <p>TracerNest provides native support for Laravel 13 via a custom Monolog driver in <code>config/logging.php</code> and HTTP route middleware in <code>bootstrap/app.php</code>. Telemetry and exception traces stream to the embedded dashboard on your existing web port.</p>
+              <p>TracerNest provides native support for Laravel 13 via a custom Monolog driver in
+                <code>config/logging.php</code> and HTTP route middleware in <code>bootstrap/app.php</code>. Telemetry
+                and exception traces stream to the embedded dashboard on your existing web port.</p>
               <p class="faq-doc-link">
-                <a href="laravel-logging-dashboard.html">View the dedicated Laravel Logging Dashboard &rarr;</a> &bull; <a href="self-hosted-logging-laravel-13-monolog-bridge.html">Read the Laravel 13 Monolog integration guide &rarr;</a>
+                <a href="laravel-logging-dashboard.html">View the dedicated Laravel Logging Dashboard &rarr;</a> &bull;
+                <a href="self-hosted-logging-laravel-13-monolog-bridge.html">Read the Laravel 13 Monolog integration
+                  guide &rarr;</a>
               </p>
             </div>
           </details>
@@ -1277,13 +1597,19 @@
             <summary class="faq-question">
               <span>How do I migrate logs from SQLite to MySQL without downtime?</span>
               <span class="faq-icon">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </span>
             </summary>
             <div class="faq-answer">
-              <p>When switching storage configuration from SQLite to MySQL, TracerNest verifies schema definitions, executes non-destructive DDL (<code>ALTER TABLE ... ADD COLUMN ...</code>) for missing fields, transfers historical records in batches, and cleans up legacy SQLite files while preserving your <code>.master.key</code>.</p>
+              <p>When switching storage configuration from SQLite to MySQL, TracerNest verifies schema definitions,
+                executes non-destructive DDL (<code>ALTER TABLE ... ADD COLUMN ...</code>) for missing fields, transfers
+                historical records in batches, and cleans up legacy SQLite files while preserving your
+                <code>.master.key</code>.</p>
               <p class="faq-doc-link">
-                <a href="zero-downtime-sqlite-to-mysql-migration.html">Read the zero-downtime SQLite to MySQL migration guide &rarr;</a>
+                <a href="zero-downtime-sqlite-to-mysql-migration.html">Read the zero-downtime SQLite to MySQL migration
+                  guide &rarr;</a>
               </p>
             </div>
           </details>
@@ -1298,31 +1624,45 @@
           <div class="contact-header">
             <div class="badge-subtitle">Get in Touch</div>
             <h2>Connect with the Maintainer</h2>
-            <p>Have questions about enterprise deployment, custom storage adapters, or consulting? Reach out directly.</p>
+            <p>Have questions about enterprise deployment, custom storage adapters, or consulting? Reach out directly.
+            </p>
           </div>
 
           <div class="contact-grid">
             <!-- Email Contact Card with Integrated Copy Button -->
             <div class="contact-pill contact-email-card">
               <div class="contact-icon-wrap">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
               </div>
               <div class="contact-info">
                 <span class="contact-label">Direct Email</span>
-                <a href="mailto:ankitkhandelwal0003@gmail.com" class="contact-val email-val" title="Send email to ankitkhandelwal0003@gmail.com">
+                <a href="mailto:ankitkhandelwal0003@gmail.com" class="contact-val email-val"
+                  title="Send email to ankitkhandelwal0003@gmail.com">
                   ankitkhandelwal0003@gmail.com
                 </a>
               </div>
-              <button class="copy-email-mini-btn" id="btn-copy-email" title="Copy email address" aria-label="Copy email address">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <button class="copy-email-mini-btn" id="btn-copy-email" title="Copy email address"
+                aria-label="Copy email address">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
                 <span>Copy</span>
               </button>
             </div>
 
             <!-- LinkedIn Contact Card -->
-            <a href="https://www.linkedin.com/in/ankit-khandelwal-3068a9194/" target="_blank" rel="noopener noreferrer" class="contact-pill" title="View LinkedIn profile of Ankit Khandelwal">
+            <a href="https://www.linkedin.com/in/ankit-khandelwal-3068a9194/" target="_blank" rel="noopener noreferrer"
+              class="contact-pill" title="View LinkedIn profile of Ankit Khandelwal">
               <div class="contact-icon-wrap">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
               </div>
               <div class="contact-info">
                 <span class="contact-label">LinkedIn Profile</span>
@@ -1331,9 +1671,13 @@
             </a>
 
             <!-- GitHub Repository Card -->
-            <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="contact-pill" title="View TracerNest on GitHub">
+            <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank"
+              rel="noopener noreferrer" class="contact-pill" title="View TracerNest on GitHub">
               <div class="contact-icon-wrap">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                </svg>
               </div>
               <div class="contact-info">
                 <span class="contact-label">GitHub Repository</span>
@@ -1354,18 +1698,23 @@
           <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="24" height="24">
           <span class="logo-text">Tracer<strong>Nest</strong></span>
         </div>
-        <p>The zero-dependency, zero-port self-hosted telemetry flight recorder &amp; log vault for Node.js and Laravel 13.</p>
+        <p>The zero-dependency, zero-port self-hosted telemetry flight recorder &amp; log vault for Node.js and Laravel
+          13.</p>
         <div class="footer-badges">
           <span class="badge-pill">Apache 2.0 License</span>
           <span class="badge-pill">Zero Dependencies</span>
           <span class="badge-pill">Zero Extra Ports</span>
         </div>
         <div class="launch-badge-wrap footer-launch-badge">
-          <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener" class="badge-launch-light" aria-label="Established online - Public launch record">
-            <img src="https://websitelaunches.com/badge/tracernest.info.svg" alt="Established online - Public launch record" width="255" height="55">
+          <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener"
+            class="badge-launch-light" aria-label="Established online - Public launch record">
+            <img src="https://websitelaunches.com/badge/tracernest.info.svg"
+              alt="Established online - Public launch record" width="255" height="55">
           </a>
-          <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener" class="badge-launch-dark" aria-label="Established online - Public launch record">
-            <img src="https://websitelaunches.com/badge/tracernest.info.svg?theme=dark" alt="Established online - Public launch record" width="255" height="55">
+          <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener"
+            class="badge-launch-dark" aria-label="Established online - Public launch record">
+            <img src="https://websitelaunches.com/badge/tracernest.info.svg?theme=dark"
+              alt="Established online - Public launch record" width="255" height="55">
           </a>
         </div>
       </div>
@@ -1399,17 +1748,22 @@
         <div class="footer-col">
           <h4>Ecosystem</h4>
           <a href="laravel-logging-dashboard.html">Laravel Logging Dashboard</a>
-          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer">NPM Registry</a>
-          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank" rel="noopener noreferrer">Reviews (#26)</a>
+          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer">NPM
+            Registry</a>
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank"
+            rel="noopener noreferrer">GitHub Repository</a>
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank"
+            rel="noopener noreferrer">Reviews (#26)</a>
           <a href="llms.txt" target="_blank">llms.txt (AI Docs)</a>
           <a href="sitemap.xml" target="_blank">Sitemap</a>
         </div>
         <div class="footer-col">
           <h4>Maintainer</h4>
           <a href="mailto:ankitkhandelwal0003@gmail.com">ankitkhandelwal0003@gmail.com</a>
-          <a href="https://www.linkedin.com/in/ankit-khandelwal-3068a9194/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
-          <a href="https://github.com/ankit-kumar-khandelwal" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+          <a href="https://www.linkedin.com/in/ankit-khandelwal-3068a9194/" target="_blank"
+            rel="noopener noreferrer">LinkedIn Profile</a>
+          <a href="https://github.com/ankit-kumar-khandelwal" target="_blank" rel="noopener noreferrer">GitHub
+            Profile</a>
         </div>
       </div>
     </div>
@@ -1418,47 +1772,61 @@
       <div class="container footer-bottom-inner">
         <div class="footer-bottom-left">
           <p>&copy; 2026 Ankit Khandelwal. Released under the Apache 2.0 License.</p>
-          <p style="color: var(--text-dim); font-size: 0.775rem; margin-top: 0.25rem;">Security Hardened &bull; Zero External Ports &bull; 100% Free &amp; Open Source</p>
+          <p style="color: var(--text-dim); font-size: 0.775rem; margin-top: 0.25rem;">Security Hardened &bull; Zero
+            External Ports &bull; 100% Free &amp; Open Source</p>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- Minimalist Floating Star & Contribute Toast -->
-  <aside class="floating-star-toast" id="floating-star-toast" aria-label="Support TracerNest on GitHub" style="display: none;">
+  <aside class="floating-star-toast" id="floating-star-toast" aria-label="Support TracerNest on GitHub"
+    style="display: none;">
     <div class="toast-inner">
       <div class="toast-icon-wrap" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
         </svg>
       </div>
       <span class="toast-title">Enjoying TracerNest?</span>
       <div class="toast-actions">
-        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank" rel="noopener noreferrer" class="btn-toast-review" id="toast-review-btn" title="Leave a Review on GitHub Discussions #26">
-          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank"
+          rel="noopener noreferrer" class="btn-toast-review" id="toast-review-btn"
+          title="Leave a Review on GitHub Discussions #26">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+            </path>
           </svg>
           <span>Review</span>
         </a>
-        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn-toast-star" id="toast-star-btn" title="Star TracerNest on GitHub">
+        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer"
+          class="btn-toast-star" id="toast-star-btn" title="Star TracerNest on GitHub">
           <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
           </svg>
           <span>Star</span>
         </a>
-        <a href="contribute.html" class="btn-toast-contribute" id="toast-contribute-btn" title="Explore Contribution Tracks">
-          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <a href="contribute.html" class="btn-toast-contribute" id="toast-contribute-btn"
+          title="Explore Contribution Tracks">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
             <polyline points="16 18 22 12 16 6"></polyline>
             <polyline points="8 6 2 12 8 18"></polyline>
           </svg>
           <span>Contribute</span>
         </a>
       </div>
-      <button class="toast-close-btn" id="toast-close-btn" aria-label="Dismiss notification" title="Dismiss">&times;</button>
+      <button class="toast-close-btn" id="toast-close-btn" aria-label="Dismiss notification"
+        title="Dismiss">&times;</button>
     </div>
   </aside>
 
   <!-- Client-Side JavaScript -->
   <script src="app.js?v=3.8"></script>
 </body>
+
 </html>
