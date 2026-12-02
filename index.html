@@ -1452,7 +1452,8 @@
               <p>TracerNest uses Node.js standard <code>node:crypto</code> to encrypt log records at rest using
                 hardware-accelerated <strong>AES-256-GCM</strong>. Each record receives a unique 96-bit initialization
                 vector and a 128-bit authentication tag, derived from a locally managed 256-bit key in
-                <code>.master.key</code> (file mode <code>0600</code>) without third-party dependencies.</p>
+                <code>.master.key</code> (file mode <code>0600</code>) without third-party dependencies.
+              </p>
               <p class="faq-doc-link">
                 <a href="encrypt-application-logs-aes-256-gcm-nodejs.html">Read the AES-256-GCM log encryption guide
                   &rarr;</a>
@@ -1496,7 +1497,8 @@
               <p>Rather than building custom WebSocket viewers or maintaining an ELK stack, installing
                 <code>tracernest-logger</code> provides an embedded, self-contained dashboard. It includes level
                 filtering, real-time search, authenticated AES-256-GCM encryption, and SQLite/MySQL storage with zero
-                runtime dependencies.</p>
+                runtime dependencies.
+              </p>
               <p class="faq-doc-link">
                 <a href="node-js-logger-zero-dependencies-guide.html">Read the native Node.js logger architecture deep
                   dive &rarr;</a>
@@ -1562,7 +1564,8 @@
                 HTTP routing, cryptography, file operations, and SQLite access rely exclusively on native Node.js
                 standard libraries (<code>node:crypto</code>, <code>node:http</code>, <code>node:fs</code>,
                 <code>node:sqlite</code>). This reduces exposure to third-party runtime dependency vulnerabilities
-                through its zero-runtime-dependency architecture.</p>
+                through its zero-runtime-dependency architecture.
+              </p>
               <p class="faq-doc-link">
                 <a href="eliminating-supply-chain-vulnerabilities-nodejs.html">Read the zero-dependency supply chain
                   security guide &rarr;</a>
@@ -1583,7 +1586,8 @@
             <div class="faq-answer">
               <p>TracerNest provides native support for Laravel 13 via a custom Monolog driver in
                 <code>config/logging.php</code> and HTTP route middleware in <code>bootstrap/app.php</code>. Telemetry
-                and exception traces stream to the embedded dashboard on your existing web port.</p>
+                and exception traces stream to the embedded dashboard on your existing web port.
+              </p>
               <p class="faq-doc-link">
                 <a href="laravel-logging-dashboard.html">View the dedicated Laravel Logging Dashboard &rarr;</a> &bull;
                 <a href="self-hosted-logging-laravel-13-monolog-bridge.html">Read the Laravel 13 Monolog integration
@@ -1606,7 +1610,8 @@
               <p>When switching storage configuration from SQLite to MySQL, TracerNest verifies schema definitions,
                 executes non-destructive DDL (<code>ALTER TABLE ... ADD COLUMN ...</code>) for missing fields, transfers
                 historical records in batches, and cleans up legacy SQLite files while preserving your
-                <code>.master.key</code>.</p>
+                <code>.master.key</code>.
+              </p>
               <p class="faq-doc-link">
                 <a href="zero-downtime-sqlite-to-mysql-migration.html">Read the zero-downtime SQLite to MySQL migration
                   guide &rarr;</a>
@@ -1716,6 +1721,9 @@
             <img src="https://websitelaunches.com/badge/tracernest.info.svg?theme=dark"
               alt="Established online - Public launch record" width="255" height="55">
           </a>
+        </div>
+        <div class="footer-devtool-badge" style="margin-top: 0.75rem;">
+          <a href="https://devtool.io" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:#10b981;color:#fff;border-radius:6px;text-decoration:none;font-family:sans-serif;font-size:14px;font-weight:600;">Listed on DevTool.io</a>
         </div>
       </div>
 
