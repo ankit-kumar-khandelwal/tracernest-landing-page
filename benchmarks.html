@@ -15,27 +15,125 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
   <!-- Primary SEO Meta Tags -->
-  <title>Observability & Logging Benchmark Suite (TracerNest vs Pino vs Winston vs Bunyan vs Morgan) | TracerNest</title>
-  <meta name="title" content="Observability & Logging Benchmark Suite (TracerNest vs Pino vs Winston vs Bunyan vs Morgan) | TracerNest">
-  <meta name="description" content="Independent, reproducible performance benchmarks comparing TracerNest-Logger, Pino, Winston, Bunyan, and Morgan across throughput, HTTP latency, memory, and concurrency.">
+  <title>Node.js Logging Library Benchmarks: TracerNest vs Pino, Winston, Bunyan &amp; Morgan</title>
+  <meta name="title" content="Node.js Logging Library Benchmarks: TracerNest vs Pino, Winston, Bunyan &amp; Morgan">
+  <meta name="description" content="Independent JS logging and Node.js API logging benchmarks comparing TracerNest, Pino, Winston, Bunyan, and Morgan across throughput, HTTP RPS, memory, and encrypted log-to-file overhead to evaluate the best Node.js logging library.">
+  <meta name="keywords" content="node js logging library, best node js logging library, node js logging, js logging, node js api logging, node js log to file, logger for node js, TracerNest vs Pino, TracerNest vs Winston">
   <meta name="author" content="Ankit Khandelwal">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://tracernest.info/benchmarks.html">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tracernest.info/benchmarks.html">
-  <meta property="og:title" content="Observability & Logging Benchmark Suite | TracerNest">
-  <meta property="og:description" content="Independent, reproducible performance benchmarks comparing TracerNest-Logger, Pino, Winston, Bunyan, and Morgan across throughput, HTTP latency, memory, and concurrency.">
-  <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-banner.png">
+  <meta property="og:title" content="Node.js Logging Library Benchmarks: TracerNest vs Pino, Winston, Bunyan &amp; Morgan">
+  <meta property="og:description" content="Independent JS logging and Node.js API logging benchmarks comparing TracerNest, Pino, Winston, Bunyan, and Morgan across throughput, HTTP RPS, memory, and concurrency.">
+  <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TracerNest Node.js Logging Library Benchmark Suite">
   <meta property="og:site_name" content="TracerNest">
+  <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://tracernest.info/benchmarks.html">
-  <meta name="twitter:title" content="Observability & Logging Benchmark Suite | TracerNest">
-  <meta name="twitter:description" content="Independent, reproducible performance benchmarks comparing TracerNest-Logger, Pino, Winston, Bunyan, and Morgan across throughput, HTTP latency, memory, and concurrency.">
-  <meta name="twitter:image" content="https://tracernest.info/assets/tracernest-logger-banner.png">
+  <meta name="twitter:title" content="Node.js Logging Library Benchmarks: TracerNest vs Pino, Winston, Bunyan &amp; Morgan">
+  <meta name="twitter:description" content="Independent JS logging and Node.js API logging benchmarks comparing TracerNest, Pino, Winston, Bunyan, and Morgan across throughput, HTTP RPS, memory, and concurrency.">
+  <meta name="twitter:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
+  <meta name="twitter:image:alt" content="TracerNest Node.js Logging Library Benchmark Suite">
+  <meta name="twitter:creator" content="@ankitkhandelwal">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://tracernest.info/benchmarks.html#webpage",
+        "url": "https://tracernest.info/benchmarks.html",
+        "name": "Node.js Logging Library Benchmarks: TracerNest vs Pino, Winston, Bunyan & Morgan",
+        "description": "Reproducible Node.js logging and HTTP API logging benchmark suite comparing TracerNest, Pino, Winston, Bunyan, and Morgan across throughput, latency, memory footprint, and concurrency.",
+        "isPartOf": {
+          "@id": "https://tracernest.info/#website"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://tracernest.info/assets/tracernest-logger-social-banner.png",
+          "width": 1200,
+          "height": 630
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tracernest.info/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Benchmarks",
+              "item": "https://tracernest.info/benchmarks.html"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://tracernest.info/benchmarks.html#article",
+        "headline": "Node.js Logging Library Benchmarks: TracerNest vs Pino, Winston, Bunyan & Morgan",
+        "description": "Independent JS logging and Node.js API logging benchmarks measuring synchronous throughput, encrypted file writes, HTTP Express RPS, memory footprint, and concurrency.",
+        "url": "https://tracernest.info/benchmarks.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://tracernest.info/#author",
+          "name": "Ankit Khandelwal",
+          "url": "https://github.com/ankit-kumar-khandelwal"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "TracerNest",
+          "url": "https://tracernest.info/"
+        },
+        "about": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://tracernest.info/#software",
+            "name": "TracerNest (tracernest-logger)",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Cross-platform"
+          }
+        ],
+        "keywords": "js logging, node js logging, logger for node js, logger in node js, node js logging library, best logger for node js, best logging library for node js, best node js logging library, node js api logging, node js log to file"
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://tracernest.info/benchmarks.html#dataset",
+        "name": "TracerNest Multi-Tool Node.js Logging Benchmark Dataset",
+        "description": "Raw JSON benchmark measurements across TracerNest, Pino, Winston, Bunyan, and Morgan covering throughput, HTTP RPS, memory overhead, startup speed, and concurrency.",
+        "url": "https://tracernest.info/data/benchmark-suite-results.json",
+        "license": "https://opensource.org/licenses/Apache-2.0",
+        "creator": {
+          "@type": "Person",
+          "name": "Ankit Khandelwal"
+        },
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://tracernest.info/data/benchmark-suite-results.json"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Favicon & Stylesheet -->
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
