@@ -3643,7 +3643,9 @@ a.btn-secondary-outline:hover {
 }
 
 .launch-badge-wrap a.badge-launch-light,
-.launch-badge-wrap a.badge-launch-dark {
+.launch-badge-wrap a.badge-launch-dark,
+.launch-badge-wrap a.badge-launchnest,
+.footer-devtool-badge a.badge-launchnest {
   display: inline-block;
   line-height: 0;
   transition: transform var(--transition-fast), opacity var(--transition-fast), box-shadow var(--transition-fast);
@@ -3651,7 +3653,8 @@ a.btn-secondary-outline:hover {
   text-decoration: none;
 }
 
-.launch-badge-wrap a:hover {
+.launch-badge-wrap a:hover,
+.footer-devtool-badge a.badge-launchnest:hover {
   transform: translateY(-2px);
   opacity: 0.96;
 }
@@ -3753,8 +3756,17 @@ a.btn-secondary-outline:hover {
 
 .footer-devtool-badge {
   margin-top: 1rem;
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-devtool-badge img {
+  display: block;
+  height: 50px;
+  width: auto;
+  border-radius: 6px;
 }
 
 /* WebsiteLaunches Badge Theme Switching:
