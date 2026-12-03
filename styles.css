@@ -2707,6 +2707,78 @@ section {
   transform: translate(2px, -2px);
 }
 
+/* Claimed / Done GitHub Issue State */
+.track-card.is-claimed {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.track-card.is-claimed .track-icon-box {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #059669;
+}
+
+[data-theme="dark"] .track-card.is-claimed .track-icon-box {
+  color: #34d399;
+}
+
+.pill-claimed {
+  color: #047857 !important;
+  background: rgba(16, 185, 129, 0.14) !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .pill-claimed {
+  color: #34d399 !important;
+  background: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+.btn-track-claim.is-claimed,
+.btn-track-claim.is-claimed:visited {
+  background: rgba(16, 185, 129, 0.12) !important;
+  color: #047857 !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+.btn-track-claim.is-claimed:hover,
+.btn-track-claim.is-claimed:focus {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #065f46 !important;
+  border-color: rgba(16, 185, 129, 0.55) !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18);
+}
+
+.btn-track-claim.is-claimed:hover svg,
+.btn-track-claim.is-claimed:focus svg {
+  color: #065f46 !important;
+  transform: none;
+}
+
+[data-theme="dark"] .btn-track-claim.is-claimed,
+[data-theme="dark"] .btn-track-claim.is-claimed:visited {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #34d399 !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+[data-theme="dark"] .btn-track-claim.is-claimed:hover,
+[data-theme="dark"] .btn-track-claim.is-claimed:focus {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.24);
+}
+
+[data-theme="dark"] .btn-track-claim.is-claimed:hover span,
+[data-theme="dark"] .btn-track-claim.is-claimed:focus span,
+[data-theme="dark"] .btn-track-claim.is-claimed:hover svg,
+[data-theme="dark"] .btn-track-claim.is-claimed:focus svg {
+  color: #6ee7b7 !important;
+  transform: none;
+}
+
 /* ================= Contributor Perks Box (Minimalist Aesthetic) ================= */
 .contributor-perks-box {
   display: grid;
