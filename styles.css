@@ -1731,7 +1731,7 @@ section {
 .badge-success {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
   color: var(--teal-700);
   font-weight: 700;
 }
@@ -1739,14 +1739,23 @@ section {
 .badge-danger {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
   color: var(--status-error-text);
   font-weight: 600;
 }
 
 .badge-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   color: var(--status-warn-text);
   font-weight: 600;
+}
+
+.badge-success svg,
+.badge-danger svg,
+.badge-warning svg {
+  flex-shrink: 0;
 }
 
 .badge-neutral {
