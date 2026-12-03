@@ -43,7 +43,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
 
   <!-- Core CSS -->
-  <link rel="stylesheet" href="styles.css?v=4.2">
+  <link rel="stylesheet" href="styles.css?v=4.3">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -234,7 +234,7 @@
         <!-- Comprehensive Issues Grid -->
         <div class="contribute-tracks-grid" id="issues-grid">
           <!-- Issue 1: PostgreSQL & TimescaleDB -->
-          <div class="track-card" data-category="storage">
+          <div class="track-card is-claimed" data-category="storage" data-issue="22">
             <div class="track-top">
               <div class="track-icon-box" title="Database Storage Driver">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
@@ -243,6 +243,7 @@
                 <span class="track-pill pill-category">Storage Driver</span>
                 <span class="track-pill pill-difficulty">Intermediate</span>
                 <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/22" target="_blank" rel="noopener noreferrer" class="track-pill pill-issue" title="View Issue #22 on GitHub">#22</a>
+                <span class="track-pill pill-claimed">Issue Claimed</span>
               </div>
             </div>
             <h4 class="track-title">PostgreSQL &amp; TimescaleDB Adapter</h4>
@@ -253,15 +254,15 @@
                 <span class="tech-tag">SQL Wire</span>
                 <span class="tech-tag">TimescaleDB</span>
               </div>
-              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/22" target="_blank" rel="noopener noreferrer" class="btn-track-claim" title="Claim PostgreSQL Track on GitHub (Issue #22)">
-                <span>Claim Issue #22</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/22" target="_blank" rel="noopener noreferrer" class="btn-track-claim is-claimed" title="Issue #22 is Done on GitHub">
+                <span>Issue Claimed</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
               </a>
             </div>
           </div>
 
           <!-- Issue 2: NestJS & Hono Adapters -->
-          <div class="track-card" data-category="framework good-first-issue">
+          <div class="track-card" data-category="framework good-first-issue" data-issue="23">
             <div class="track-top">
               <div class="track-icon-box" title="Framework Middleware">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
@@ -288,7 +289,7 @@
           </div>
 
           <!-- Issue 3: Real-Time V8 Memory & Event-Loop Widget -->
-          <div class="track-card" data-category="framework">
+          <div class="track-card" data-category="framework" data-issue="24">
             <div class="track-top">
               <div class="track-icon-box" title="Dashboard UI & Visualizer">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
@@ -315,7 +316,7 @@
           </div>
 
           <!-- Issue 4: Docker Compose & Helm Production Recipes -->
-          <div class="track-card" data-category="devops good-first-issue">
+          <div class="track-card" data-category="devops good-first-issue" data-issue="25">
             <div class="track-top">
               <div class="track-icon-box" title="DevOps, K8s & Docker">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
@@ -712,7 +713,7 @@ npm run build</pre>
     </div>
   </aside>
 
-  <script src="app.js?v=3.9"></script>
+  <script src="app.js?v=4.0"></script>
   <script>
     // Issue filter tab switching
     document.addEventListener('DOMContentLoaded', () => {
