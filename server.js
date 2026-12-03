@@ -1,7 +1,7 @@
 /**
  * TracerNest Official Website & Errsole-Style Interactive Demo Server
  * Zero Runtime Dependencies - Pure Node.js Standard Library
- * Author: Ankit Khandelwal <ankitkhandelwal0003@gmail.com>
+ * Author: Ankit Khandelwal <ankit@tracernest.online>
  * LinkedIn: https://www.linkedin.com/in/ankit-khandelwal-3068a9194/
  * GitHub: https://github.com/ankit-kumar-khandelwal/tracernest-logger
  */
@@ -124,5 +124,5 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, HOST, () => {
   console.log(`[TracerNest Website] Server is running at http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
   console.log(`[Security] Strict CSP, HSTS, and zero-dependency HTTP server active.`);
-  console.log(`[Contact] Ankit Khandelwal <ankitkhandelwal0003@gmail.com>`);
+  console.log(`[Contact] Ankit Khandelwal <ankit@tracernest.online>`);
 });

@@ -41,7 +41,7 @@
 
   <!-- Favicon & Stylesheet -->
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
-  <link rel="stylesheet" href="styles.css?v=4.1">
+  <link rel="stylesheet" href="styles.css?v=4.2">
 
   <!-- Early theme script to prevent flash of wrong theme -->
   <script>
@@ -71,12 +71,36 @@
         "@type": "Person",
         "@id": "https://tracernest.info/#author",
         "name": "Ankit Khandelwal",
-        "email": "ankitkhandelwal0003@gmail.com",
+        "email": "ankit@tracernest.online",
         "url": "https://github.com/ankit-kumar-khandelwal",
         "sameAs": [
           "https://github.com/ankit-kumar-khandelwal",
           "https://www.linkedin.com/in/ankit-khandelwal-3068a9194/",
           "https://www.npmjs.com/package/tracernest-logger"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://tracernest.info/#organization",
+        "name": "TracerNest",
+        "url": "https://tracernest.info/",
+        "email": "info@tracernest.online",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "support@tracernest.online"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "technical support",
+            "email": "ankit@tracernest.online"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "security",
+            "email": "security@tracernest.online"
+          }
         ]
       },
       {
@@ -239,15 +263,15 @@
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
             </div>
             <h4>Creator &amp; Lead Maintainer</h4>
-            <p>Contact creator Ankit Khandelwal directly for architectural discussions, enterprise consulting, or general questions.</p>
+            <p>Contact creator Ankit Khandelwal directly for architectural discussions, enterprise consulting, or advisory inquiries.</p>
             <div class="channel-card-action">
               <div class="contact-email-card" style="padding: 0.6rem 0.85rem;">
                 <div class="contact-info" style="min-width: 0;">
-                  <a href="mailto:ankitkhandelwal0003@gmail.com" class="contact-val email-val" style="font-size: 0.85rem;" title="Send email to Ankit Khandelwal">
-                    ankitkhandelwal0003@gmail.com
+                  <a href="mailto:ankit@tracernest.online" class="contact-val email-val" style="font-size: 0.85rem;" title="Send email to ankit@tracernest.online">
+                    ankit@tracernest.online
                   </a>
                 </div>
-                <button class="copy-email-mini-btn" id="btn-copy-email" title="Copy email address" aria-label="Copy email address">
+                <button class="copy-email-mini-btn" id="btn-copy-email" data-email="ankit@tracernest.online" title="Copy email address" aria-label="Copy ankit@tracernest.online">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                   <span>Copy</span>
                 </button>
@@ -255,21 +279,73 @@
             </div>
           </div>
 
-          <!-- Channel 2: LinkedIn -->
+          <!-- Channel 2: General Inquiries -->
           <div class="channel-card">
             <div class="channel-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
             </div>
-            <h4>LinkedIn Networking</h4>
-            <p>Connect with creator Ankit Khandelwal on LinkedIn for developer discussions, product updates, and advisory inquiries.</p>
+            <h4>General Inquiries &amp; Partnerships</h4>
+            <p>Reach out for general questions, sponsorship or funding inquiries, press, and ecosystem collaborations.</p>
             <div class="channel-card-action">
-              <a href="https://www.linkedin.com/in/ankit-khandelwal-3068a9194/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary-outline" style="width: 100%; justify-content: center;" title="Connect on LinkedIn">
-                <span>View LinkedIn Profile &nearr;</span>
-              </a>
+              <div class="contact-email-card" style="padding: 0.6rem 0.85rem;">
+                <div class="contact-info" style="min-width: 0;">
+                  <a href="mailto:info@tracernest.online" class="contact-val email-val" style="font-size: 0.85rem;" title="Send email to info@tracernest.online">
+                    info@tracernest.online
+                  </a>
+                </div>
+                <button class="copy-email-mini-btn" data-email="info@tracernest.online" title="Copy email address" aria-label="Copy info@tracernest.online">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Channel 3: GitHub Issues -->
+          <!-- Channel 3: Technical Support -->
+          <div class="channel-card">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+            <h4>Technical Support</h4>
+            <p>Need help with Node.js middleware setup, Laravel 13 Monolog bridging, or SQLite-to-MySQL deployment? Email our support desk.</p>
+            <div class="channel-card-action">
+              <div class="contact-email-card" style="padding: 0.6rem 0.85rem;">
+                <div class="contact-info" style="min-width: 0;">
+                  <a href="mailto:support@tracernest.online" class="contact-val email-val" style="font-size: 0.85rem;" title="Send email to support@tracernest.online">
+                    support@tracernest.online
+                  </a>
+                </div>
+                <button class="copy-email-mini-btn" data-email="support@tracernest.online" title="Copy email address" aria-label="Copy support@tracernest.online">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Channel 4: Security Disclosures -->
+          <div class="channel-card">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <h4>Security Disclosures</h4>
+            <p>Found a security vulnerability or cryptographic concern? Please report it privately to our dedicated security team before public disclosure.</p>
+            <div class="channel-card-action">
+              <div class="contact-email-card" style="padding: 0.6rem 0.85rem;">
+                <div class="contact-info" style="min-width: 0;">
+                  <a href="mailto:security@tracernest.online" class="contact-val email-val" style="font-size: 0.85rem;" title="Report vulnerabilities to security@tracernest.online">
+                    security@tracernest.online
+                  </a>
+                </div>
+                <button class="copy-email-mini-btn" data-email="security@tracernest.online" title="Copy email address" aria-label="Copy security@tracernest.online">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Channel 5: GitHub Issues -->
           <div class="channel-card">
             <div class="channel-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
@@ -283,16 +359,19 @@
             </div>
           </div>
 
-          <!-- Channel 4: GitHub Discussions -->
+          <!-- Channel 6: Community Forum & LinkedIn -->
           <div class="channel-card">
             <div class="channel-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
             </div>
-            <h4>Community Forum &amp; Ideas</h4>
-            <p>Collaborate with global developers, propose framework adapters (NestJS, Hono, Fastify), and share architectural recommendations.</p>
-            <div class="channel-card-action">
+            <h4>Community Forum &amp; LinkedIn</h4>
+            <p>Collaborate with developers in GitHub Discussions #26 or connect with Ankit Khandelwal directly on LinkedIn.</p>
+            <div class="channel-card-action" style="display: flex; flex-direction: column; gap: 0.5rem;">
               <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions" target="_blank" rel="noopener noreferrer" class="btn btn-secondary-outline" style="width: 100%; justify-content: center;" title="Join Discussions">
                 <span>Browse Discussions &nearr;</span>
+              </a>
+              <a href="https://www.linkedin.com/in/ankit-khandelwal-3068a9194/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary-outline" style="width: 100%; justify-content: center;" title="Connect on LinkedIn">
+                <span>View LinkedIn Profile &nearr;</span>
               </a>
             </div>
           </div>
@@ -502,8 +581,11 @@
           <a href="sitemap.xml" target="_blank">Sitemap</a>
         </div>
         <div class="footer-col">
-          <h4>Maintainer</h4>
-          <a href="mailto:ankitkhandelwal0003@gmail.com">ankitkhandelwal0003@gmail.com</a>
+          <h4>Maintainer &amp; Contact</h4>
+          <a href="mailto:ankit@tracernest.online">ankit@tracernest.online</a>
+          <a href="mailto:info@tracernest.online">info@tracernest.online</a>
+          <a href="mailto:support@tracernest.online">support@tracernest.online</a>
+          <a href="mailto:security@tracernest.online">security@tracernest.online</a>
           <a href="https://www.linkedin.com/in/ankit-khandelwal-3068a9194/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
           <a href="https://github.com/ankit-kumar-khandelwal" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
         </div>
@@ -521,6 +603,6 @@
   </footer>
 
   <!-- Client-Side JavaScript -->
-  <script src="app.js?v=3.8"></script>
+  <script src="app.js?v=3.9"></script>
 </body>
 </html>

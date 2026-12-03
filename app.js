@@ -2,7 +2,7 @@
  * TracerNest Official Web Engine & Errsole Interactive Demo Simulator
  * Modern Minimalist Edition (Light & Dark Mode Support)
  * Dynamic Version & NPM Metrics Engine
- * Author: Ankit Khandelwal <ankitkhandelwal0003@gmail.com>
+ * Author: Ankit Khandelwal <ankit@tracernest.online>
  * GitHub: https://github.com/ankit-kumar-khandelwal/tracernest-logger
  * LinkedIn: https://www.linkedin.com/in/ankit-khandelwal-3068a9194/
  */
@@ -888,7 +888,11 @@
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        const email = 'ankitkhandelwal0003@gmail.com';
+        const card = btn.closest('.contact-email-card');
+        const mailLink = card ? card.querySelector('a[href^="mailto:"]') : null;
+        const email =
+          btn.getAttribute('data-email') ||
+          (mailLink ? mailLink.textContent.trim() : 'ankit@tracernest.online');
         navigator.clipboard.writeText(email).then(() => {
           const span = btn.querySelector('span');
           const orig = span ? span.textContent : 'Copy';
