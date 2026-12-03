@@ -18,7 +18,9 @@
   <title>TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer</title>
   <meta name="title" content="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer">
   <meta name="description"
-    content="Open-source self-hosted telemetry logger and encrypted log vault for Node.js and Laravel 13. Zero extra open ports and zero runtime dependencies.">
+    content="Open-source Node.js logging library and JS logging viewer with encrypted log-to-file storage, Node.js API logging, zero extra open ports, and zero runtime dependencies.">
+  <meta name="keywords"
+    content="js logging, node js logging, logger for node js, logger in node js, node js logging library, best logger for node js, best logging library for node js, best node js logging library, node js api logging, node js log to file">
   <meta name="author" content="Ankit Khandelwal">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -30,7 +32,7 @@
   <meta property="og:url" content="https://tracernest.info/">
   <meta property="og:title" content="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer">
   <meta property="og:description"
-    content="Free, open-source Node.js logging library &amp; real-time log viewer dashboard. Zero dependencies, AES-256-GCM encrypted logging, and no extra ports. npm install tracernest-logger.">
+    content="Free, open-source Node.js logging library for JS logging, Node.js API logging, and encrypted log-to-file storage with an embedded viewer and zero extra ports. npm install tracernest-logger.">
   <meta property="og:site_name" content="TracerNest">
   <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
   <meta property="og:image:width" content="1200">
@@ -43,7 +45,7 @@
   <meta name="twitter:url" content="https://tracernest.info/">
   <meta name="twitter:title" content="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer">
   <meta name="twitter:description"
-    content="Free, open-source Node.js logging library &amp; real-time log viewer dashboard. Zero dependencies, AES-256-GCM encrypted logging, and no extra ports. npm install tracernest-logger.">
+    content="Free, open-source Node.js logging library for JS logging, Node.js API logging, and encrypted log-to-file storage with an embedded viewer and zero extra ports. npm install tracernest-logger.">
   <meta name="twitter:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
   <meta name="twitter:image:alt" content="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Viewer">
   <meta name="twitter:creator" content="@ankitkhandelwal">
@@ -84,11 +86,19 @@
       "@id": "https://tracernest.info/#website",
       "url": "https://tracernest.info/",
       "name": "TracerNest",
-      "description": "Open-source, self-hosted Node.js and Laravel 13 logger with an encrypted log vault and built-in dashboard.",
+      "description": "Open-source, self-hosted JS logging and Node.js logging library with an encrypted log vault, Node.js API logging, and built-in dashboard.",
       "inLanguage": "en",
       "publisher": {
         "@id": "https://tracernest.info/#author"
-      }
+      },
+      "hasPart": [
+        {
+          "@type": "WebPage",
+          "@id": "https://tracernest.info/benchmarks.html#webpage",
+          "url": "https://tracernest.info/benchmarks.html",
+          "name": "Node.js Logging Library Benchmarks: TracerNest vs Pino, Winston, Bunyan & Morgan"
+        }
+      ]
     },
     {
       "@type": "Person",
@@ -107,13 +117,19 @@
       "name": "TracerNest",
       "alternateName": "tracernest-logger",
       "url": "https://tracernest.info/",
-      "description": "Free, open-source, zero-dependency Node.js and Laravel 13 logger with a built-in dashboard, AES-256-GCM encrypted log storage, SQLite to MySQL auto-migration and no extra ports.",
+      "description": "Free, open-source, zero-dependency Node.js logging library for JS logging, Node.js API logging, and encrypted log-to-file storage with an embedded dashboard, AES-256-GCM encryption, SQLite to MySQL auto-migration and zero extra ports.",
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Logging and Observability",
       "operatingSystem": "Cross-platform (Node.js, Laravel 13)",
       "softwareHelp": "https://github.com/ankit-kumar-khandelwal/tracernest-logger",
       "downloadUrl": "https://www.npmjs.com/package/tracernest-logger",
       "installUrl": "https://www.npmjs.com/package/tracernest-logger",
+      "subjectOf": {
+        "@type": "TechArticle",
+        "@id": "https://tracernest.info/benchmarks.html#article",
+        "url": "https://tracernest.info/benchmarks.html",
+        "headline": "Node.js Logging Library Benchmarks: TracerNest vs Pino, Winston, Bunyan & Morgan"
+      },
       "license": "https://opensource.org/licenses/Apache-2.0",
       "isAccessibleForFree": true,
       "offers": {
@@ -220,6 +236,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "When switching storage configuration from SQLite to MySQL, TracerNest verifies schema definitions, executes non-destructive DDL (ALTER TABLE ... ADD COLUMN ...) for missing fields, transfers historical records in batches, and cleans up legacy SQLite files while preserving your .master.key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I log to a file in Node.js securely without slowing down APIs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When implementing Node.js log-to-file persistence for Node.js API logging, synchronous plaintext appends can block the event loop and expose sensitive payloads. TracerNest writes structured logs to SQLite WAL files on disk or rotates encrypted payloads with AES-256-GCM while maintaining Express HTTP throughput measured in our public benchmark suite."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I evaluate the best Node.js logging library for production APIs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choosing the best logger for Node.js depends on your workload: raw stdout speed, supply-chain safety, encrypted log-to-file retention, or built-in UI visibility. Compare Pino, Winston, Bunyan, Morgan, and TracerNest across throughput, HTTP RPS, memory footprint, and concurrency on the interactive TracerNest Benchmarks page."
           }
         }
       ]
@@ -365,8 +397,9 @@
         </h1>
 
         <p class="hero-subtitle">
-          Zero-port, zero-dependency Node.js request logger and telemetry flight recorder. Embeds an encrypted logging
-          dashboard directly into Express and Fastify on your existing port with auto SQLite-to-MySQL migration.
+          Zero-port, zero-dependency JS logging and Node.js API logging flight recorder. Built as a production logger
+          in Node.js with encrypted SQLite log-to-file persistence, auto SQLite-to-MySQL migration, and an embedded
+          dashboard on your existing port.
         </p>
 
         <!-- Dedicated Laravel Notice with Separate Clear Visibility -->
@@ -1639,6 +1672,51 @@
               <p class="faq-doc-link">
                 <a href="zero-downtime-sqlite-to-mysql-migration.html">Read the zero-downtime SQLite to MySQL migration
                   guide &rarr;</a>
+              </p>
+            </div>
+          </details>
+
+          <!-- Question 12: Node.js Log to File & API Logging -->
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>How do I log to a file in Node.js securely without slowing down APIs?</span>
+              <span class="faq-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p>When implementing Node.js log-to-file persistence for Node.js API logging, synchronous plaintext
+                appends can block the event loop and expose sensitive payloads. TracerNest writes structured logs to
+                SQLite WAL files on disk or rotates encrypted payloads with AES-256-GCM while maintaining Express HTTP
+                throughput measured in our public benchmark suite.</p>
+              <p class="faq-doc-link">
+                <a href="benchmarks.html">Inspect HTTP RPS &amp; file-write benchmarks &rarr;</a> &bull;
+                <a href="encrypt-application-logs-aes-256-gcm-nodejs.html">Read the encrypted log-to-file guide
+                  &rarr;</a>
+              </p>
+            </div>
+          </details>
+
+          <!-- Question 13: Choosing the Best Node.js Logging Library -->
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>How do I evaluate the best Node.js logging library for production APIs?</span>
+              <span class="faq-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p>Choosing the best logger for Node.js (and the best logging library for Node.js services) depends on your
+                priorities across raw throughput, supply-chain security, encrypted log-to-file persistence, and
+                embedded UI observability. Compare Pino, Winston, Bunyan, Morgan, and TracerNest across multi-tool
+                throughput, HTTP latency, memory RSS, and concurrency metrics.</p>
+              <p class="faq-doc-link">
+                <a href="benchmarks.html">View the Multi-Tool Node.js Logging Benchmark Suite &rarr;</a> &bull;
+                <a href="pino-vs-winston-vs-tracernest-comparison.html">Read the Logger Comparison Guide &rarr;</a>
               </p>
             </div>
           </details>

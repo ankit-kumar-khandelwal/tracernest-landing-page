@@ -1,12 +1,13 @@
 # TracerNest
 
-> Free, open-source, zero-dependency Node.js and Laravel 13 logger with an embedded web dashboard, hardware AES-256-GCM encrypted log vault, and zero extra open ports.
+> Free, open-source, zero-dependency Node.js logging library and Laravel 13 logger with an embedded web dashboard, hardware AES-256-GCM encrypted log-to-file storage, and zero extra open ports.
 
-TracerNest (`tracernest-logger` on npm) is a modern, privacy-first, self-hosted telemetry flight recorder designed as a lightweight Errsole and Winston alternative. It attaches directly to existing HTTP request pipelines (Express, Fastify, Laravel), capturing persistent logs with zero extra open ports and zero runtime dependencies (`dependencies: {}`).
+TracerNest (`tracernest-logger` on npm) is a modern, privacy-first, self-hosted JS logging library and Node.js API logging flight recorder designed as a lightweight Errsole, Pino, and Winston alternative. It attaches directly to existing HTTP request pipelines (Express, Fastify, Laravel), capturing persistent logs with zero extra open ports and zero runtime dependencies (`dependencies: {}`).
 
 ## Core Documentation & Resources
 
-- [TracerNest Official Website](https://tracernest.info/): Homepage featuring the interactive live log simulator, architectural diagrams, and feature overviews.
+- [TracerNest Official Website](https://tracernest.info/): Homepage featuring the interactive live log simulator, JS logging and Node.js API logging overview, and feature architecture.
+- [Interactive Multi-Tool Benchmarks](https://tracernest.info/benchmarks.html): Reproducible Node.js logging library benchmarks comparing TracerNest, Pino, Winston, Bunyan, and Morgan across throughput, HTTP RPS, memory footprint, and concurrency to help teams evaluate the best Node.js logging library for their stack.
 - [Full LLM Context (llms-full.txt)](https://tracernest.info/llms-full.txt): Complete concatenated technical documentation and codebase architecture for LLMs and AI agents.
 - [GitHub Repository](https://github.com/ankit-kumar-khandelwal/tracernest-logger): Open-source repository with source code, documentation, and release notes.
 - [npm Package: tracernest-logger](https://www.npmjs.com/package/tracernest-logger): Official npm package with zero runtime dependencies.
