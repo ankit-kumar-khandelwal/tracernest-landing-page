@@ -1526,10 +1526,10 @@
         }
       });
 
-      issueCards.forEach((card) => {
+      for (const card of issueCards) {
         const issueNum = Number(card.getAttribute('data-issue'));
         const issue = issueMap.get(issueNum);
-        if (!issue) return;
+        if (!issue) continue;
 
         const isDone =
           issue.state === 'closed' ||
@@ -1542,18 +1542,44 @@
         const existingClaimedPill = card.querySelector('.pill-claimed');
 
         if (isDone) {
+          let assignees = Array.isArray(issue.assignees)
+            ? issue.assignees.map((a) => a && a.login).filter(Boolean)
+            : [];
+          if (!assignees.length && issue.assignee && issue.assignee.login) {
+            assignees = [issue.assignee.login];
+          }
+          if (!assignees.length) {
+            try {
+              const singleRes = await fetch(`https://api.github.com/repos/ankit-kumar-khandelwal/tracernest-logger/issues/${issueNum}`);
+              if (singleRes.ok) {
+                const singleIssue = await singleRes.json();
+                if (singleIssue && singleIssue.closed_by && singleIssue.closed_by.login) {
+                  assignees = [singleIssue.closed_by.login];
+                }
+              }
+            } catch {}
+          }
+
+          const claimedText = assignees.length
+            ? `Issue Claimed by @${assignees.join(', @')}`
+            : 'Issue Claimed';
+
           card.classList.add('is-claimed');
-          if (pillsWrap && !existingClaimedPill) {
-            const pill = document.createElement('span');
+          if (pillsWrap) {
+            const pill = existingClaimedPill || document.createElement('span');
             pill.className = 'track-pill pill-claimed';
-            pill.textContent = 'Issue Claimed';
-            pillsWrap.appendChild(pill);
+            pill.textContent = claimedText;
+            if (!existingClaimedPill) pillsWrap.appendChild(pill);
           }
           if (claimBtn) {
             claimBtn.classList.add('is-claimed');
-            claimBtn.setAttribute('title', `Issue #${issueNum} is Done on GitHub`);
-            claimBtn.setAttribute('aria-label', `Issue #${issueNum} Claimed`);
-            claimBtn.innerHTML = `<span>Issue Claimed</span>${checkIconSvg}`;
+            claimBtn.setAttribute('title', `${claimedText} (Issue #${issueNum} on GitHub)`);
+            claimBtn.setAttribute('aria-label', claimedText);
+            claimBtn.textContent = '';
+            const spanEl = document.createElement('span');
+            spanEl.textContent = claimedText;
+            claimBtn.appendChild(spanEl);
+            claimBtn.insertAdjacentHTML('beforeend', checkIconSvg);
           }
         } else {
           card.classList.remove('is-claimed');
@@ -1565,7 +1591,7 @@
             claimBtn.innerHTML = `<span>Claim Issue #${issueNum}</span>${arrowIconSvg}`;
           }
         }
-      });
+      }
     } catch {
       // Silent fallback to static HTML state on network/rate-limit errors
     }
