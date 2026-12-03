@@ -50,7 +50,7 @@
 
   <!-- Official Logo Favicon & Stylesheet -->
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
-  <link rel="stylesheet" href="styles.css?v=4.2">
+  <link rel="stylesheet" href="styles.css?v=4.5">
 
   <script type="text/javascript">
     (function (c, l, a, r, i, t, y) {
@@ -909,17 +909,19 @@
     <section id="comparison" class="comparison-section section-alt">
       <div class="container">
         <div class="section-header">
-          <div class="badge-subtitle">Deep Technical Breakdown</div>
+          <div class="badge-subtitle">Benchmarks &amp; Deep Technical Breakdown</div>
           <h2>Technical Comparison: TracerNest vs. Legacy &amp; Cloud Loggers</h2>
-          <p>See how TracerNest compares side-by-side against Errsole, traditional logging libraries (Winston/Pino), and
-            expensive cloud SaaS platforms (Datadog/Sentry).</p>
+          <p>Benchmarked on Node.js v22.11.0 LTS (Intel i7-13700K, 32GB DDR5, 100k ops &amp; 5,000 VUs): see how
+            TracerNest compares against Errsole, Winston, Pino, Morgan, and Cloud SaaS platforms (<a
+              href="benchmarks.html" style="color:var(--teal-500); font-weight:600;">View Full Benchmark Suite
+              &rarr;</a>).</p>
         </div>
 
         <div class="table-responsive">
           <table class="comparison-table">
             <thead>
               <tr>
-                <th>Feature / Capability</th>
+                <th>Feature / Benchmark Metric</th>
                 <th class="col-highlight">TracerNest</th>
                 <th>Errsole</th>
                 <th>Winston / Pino / Morgan</th>
@@ -928,6 +930,66 @@
             </thead>
             <tbody>
               <tr>
+                <td><strong>Logging Throughput (100k ops)</strong></td>
+                <td class="col-highlight">
+                  <span class="badge-success">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>33,112 ops/s (AES-256-GCM + SQLite WAL)</span>
+                  </span>
+                </td>
+                <td>Unbenchmarked (SQLite3)</td>
+                <td>Pino: 59,523 ops/s (plaintext) &bull; Winston: 16,129 ops/s</td>
+                <td>Network / Agent throttled</td>
+              </tr>
+              <tr>
+                <td><strong>HTTP Middleware Overhead (100 conc.)</strong></td>
+                <td class="col-highlight">
+                  <span class="badge-success">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>34,820 req/s (+0.51 ms, P99: 6.85 ms)</span>
+                  </span>
+                </td>
+                <td>Extra port / proxy hop</td>
+                <td>Pino: 38,210 req/s (+0.27 ms) &bull; Morgan: 31,540 (+0.81 ms) &bull; Winston: 23,410 (+1.91 ms)</td>
+                <td>Async sidecar / SDK overhead</td>
+              </tr>
+              <tr>
+                <td><strong>Concurrency Stress (5,000 VUs)</strong></td>
+                <td class="col-highlight">
+                  <span class="badge-success">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>31,800 req/s &bull; 0.00% Errors (STABLE)</span>
+                  </span>
+                </td>
+                <td>Unverified at 5k VUs</td>
+                <td>Morgan: DEGRADED (0.04% err) &bull; Winston: THROTTLED (0.86% err, 128.4 ms P99)</td>
+                <td>Rate-limited / Dropped events</td>
+              </tr>
+              <tr>
+                <td><strong>Memory Growth &amp; Leak Control (500k ops)</strong></td>
+                <td class="col-highlight">
+                  <span class="badge-success">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>0.4 KB / 10k ops (Bounded 5k FIFO Buffer)</span>
+                  </span>
+                </td>
+                <td>In-memory buffer risk</td>
+                <td>Pino: 1.2 KB / 10k &bull; Winston: 11.2 KB / 10k (84.1 MB heap)</td>
+                <td>150MB &ndash; 500MB+ Agent RSS</td>
+              </tr>
+              <tr>
                 <td><strong>External Monitoring Port Required?</strong></td>
                 <td class="col-highlight">
                   <span class="badge-success">
@@ -935,7 +997,7 @@
                       stroke-width="2.5">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
-                    <span>Zero Extra Ports (Host Mount)</span>
+                    <span>Zero Extra Ports (Host App Mount)</span>
                   </span>
                 </td>
                 <td>
@@ -953,6 +1015,30 @@
                 <td><span class="badge-warning">Cloud Egress (Port 443 Outbound)</span></td>
               </tr>
               <tr>
+                <td><strong>Integrated Live Dashboard &amp; RBAC</strong></td>
+                <td class="col-highlight">
+                  <span class="badge-success">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Real-Time SSE Viewer, Inspector &amp; RBAC</span>
+                  </span>
+                </td>
+                <td>Basic UI (No native RBAC)</td>
+                <td>
+                  <span class="badge-danger">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                    <span>None (Requires ELK / Grafana)</span>
+                  </span>
+                </td>
+                <td>Cloud SaaS Web UI</td>
+              </tr>
+              <tr>
                 <td><strong>Runtime Dependencies</strong></td>
                 <td class="col-highlight">
                   <span class="badge-success">
@@ -960,11 +1046,11 @@
                       stroke-width="2.5">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
-                    <span>0 Dependencies (Empty Object)</span>
+                    <span>0 Dependencies (<code>dependencies: {}</code>)</span>
                   </span>
                 </td>
                 <td><span class="badge-danger">~45+ Transitive Dependencies</span></td>
-                <td>6 &ndash; 15 Transitive Dependencies</td>
+                <td>Pino: ~6 &bull; Morgan: ~4 &bull; Winston: ~12&ndash;15 deps</td>
                 <td>Heavy Agent Daemons</td>
               </tr>
               <tr>
@@ -975,7 +1061,7 @@
                       stroke-width="2.5">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
-                    <span>Built-in Hardware Encryption</span>
+                    <span>AES-256-GCM Per Record (128-bit Tag)</span>
                   </span>
                 </td>
                 <td>
@@ -1001,129 +1087,67 @@
                 <td>Encrypted by Vendor (External Cloud)</td>
               </tr>
               <tr>
-                <td><strong>SQLite to MySQL Auto-Migration</strong></td>
+                <td><strong>Persistence, TTL &amp; SQLite &rarr; MySQL Auto-Migration</strong></td>
                 <td class="col-highlight">
                   <span class="badge-success">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
                       stroke-width="2.5">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
-                    <span>Automatic Zero-Downtime Migration</span>
+                    <span>SQLite WAL / MySQL Auto-Migration + TTL</span>
                   </span>
                 </td>
-                <td>
-                  <span class="badge-danger">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      stroke-width="2.5">
-                      <line x1="18" y1="6" x2="6" y2="18"></line>
-                      <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                    <span>Manual Setup Required</span>
-                  </span>
-                </td>
-                <td>
-                  <span class="badge-danger">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      stroke-width="2.5">
-                      <line x1="18" y1="6" x2="6" y2="18"></line>
-                      <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                    <span>None</span>
-                  </span>
-                </td>
-                <td>
-                  <span class="badge-danger">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      stroke-width="2.5">
-                      <line x1="18" y1="6" x2="6" y2="18"></line>
-                      <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                    <span>Proprietary Cloud DB</span>
-                  </span>
-                </td>
+                <td>Manual DB Setup</td>
+                <td>stdout / File rotation only (Lost on crash)</td>
+                <td>Proprietary Cloud Retention</td>
               </tr>
               <tr>
-                <td><strong>Crash Telemetry &amp; Flight Recorder</strong></td>
+                <td><strong>Terminal Capture, Redaction &amp; Proxy Real-IP</strong></td>
                 <td class="col-highlight">
                   <span class="badge-success">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
                       stroke-width="2.5">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
-                    <span>Pre-Crash Context Capture</span>
+                    <span>Auto stdout/stderr + PII Masking + CIDR Real-IP</span>
                   </span>
                 </td>
-                <td>Partial</td>
-                <td>
-                  <span class="badge-danger">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      stroke-width="2.5">
-                      <line x1="18" y1="6" x2="6" y2="18"></line>
-                      <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                    <span>Logs Lost on Uncaught Crash</span>
-                  </span>
-                </td>
-                <td>
-                  <span class="badge-success">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      stroke-width="2.5">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                    <span>Sentry Breadcrumbs</span>
-                  </span>
-                </td>
+                <td>Basic console capture</td>
+                <td>Manual monkey-patching &amp; custom serializers</td>
+                <td>Agent-specific configuration</td>
               </tr>
               <tr>
-                <td><strong>Persistent Across Restarts (TTL)</strong></td>
+                <td><strong>Multi-Framework (Node &amp; Laravel 11&ndash;13)</strong></td>
                 <td class="col-highlight">
                   <span class="badge-success">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
                       stroke-width="2.5">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
-                    <span>Persistent in DB until TTL</span>
-                  </span>
-                </td>
-                <td>Partial (In-memory buffer risk)</td>
-                <td>File log rotation only</td>
-                <td>Cloud retention limits</td>
-              </tr>
-              <tr>
-                <td><strong>Multi-Framework (Node &amp; Laravel 13)</strong></td>
-                <td class="col-highlight">
-                  <span class="badge-success">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      stroke-width="2.5">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                    <span>Express, Fastify &amp; Laravel</span>
+                    <span>Express, Fastify &amp; Native Laravel Monolog 3</span>
                   </span>
                 </td>
                 <td>Node.js Only</td>
                 <td>Node.js Only</td>
-                <td>Multiple SDKs required</td>
+                <td>Multiple Paid SDKs Required</td>
               </tr>
               <tr>
                 <td><strong>Estimated Monthly Cost</strong></td>
                 <td class="col-highlight">
-                  <span class="badge-success">$0 / month (100% Free &amp; Self-Hosted)</span>
+                  <span class="badge-success">$0 / month (Apache 2.0, Self-Hosted)</span>
                 </td>
                 <td>$0 / month (Self-hosted)</td>
-                <td>$0 / month (No UI)</td>
+                <td>$0 / month (No Dashboard / Storage)</td>
                 <td><span class="badge-danger">$250 &ndash; $2,500+ / month</span></td>
-              </tr>
-              <tr>
-                <td><strong>Supply Chain Security Risk</strong></td>
-                <td class="col-highlight">
-                  <span class="badge-success">Zero (No external packages)</span>
-                </td>
-                <td>Moderate (Express, SQLite3, etc.)</td>
-                <td>Low to Moderate</td>
-                <td>Proprietary Cloud SaaS / Heavy Infra Stack</td>
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div style="text-align: center; margin-top: -1.75rem; margin-bottom: 3rem;">
+          <a href="benchmarks.html" class="btn btn-primary">
+            <span>Explore Interactive Benchmark Charts &amp; Raw JSON &rarr;</span>
+          </a>
         </div>
 
         <!-- Architecture Breakdown Cards -->
