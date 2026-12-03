@@ -44,6 +44,8 @@ TracerNest (`tracernest-logger` on npm) is a modern, privacy-first, self-hosted 
 
 ## Maintainer & Community
 
+- Maintainer Email: Ankit Khandelwal (`ankit@tracernest.online`)
+- Official Contact Channels: General Inquiries (`info@tracernest.online`), Technical Support (`support@tracernest.online`), Security Disclosures (`security@tracernest.online`)
 - [Creator: Ankit Khandelwal on LinkedIn](https://www.linkedin.com/in/ankit-khandelwal-3068a9194/): Connect directly with the TracerNest author and lead maintainer.
 - [Community Discussions & Testimonials](https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26): Submit community reviews, testimonials, and feature feedback on GitHub.
 - [GitHub Issues & Bug Reports](https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues): Report issues or request custom framework adapters.
