@@ -1,0 +1,68 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.0.0",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Ankit Kumar Khandelwal",
+    "email": "ankit@tracernest.online",
+    "description": "Ankit Kumar Khandelwal is an independent open-source developer and Software Development Engineer based in India, and the creator and maintainer of TracerNest.\n\nHe is responsible for the project's architecture, software development, security, testing, documentation, infrastructure, and release management.\n\nHis objective is to build sustainable, accessible, and privacy-conscious open-source developer tools while encouraging community collaboration and long-term project development.\n\nTracerNest is independently maintained under the Apache-2.0 licence and is not currently operated through a registered legal entity.",
+    "webpageUrl": {
+      "url": "https://tracernest.info",
+      "wellKnown": "https://tracernest.info/.well-known/funding-manifest-urls"
+    }
+  },
+  "projects": [
+    {
+      "guid": "tracernest",
+      "name": "TracerNest",
+      "description": "TracerNest is an Apache-2.0 licensed, open-source, self-hosted logging and observability ecosystem for Node.js and Laravel applications. It provides real-time application logging, HTTP request and response monitoring, server health diagnostics, embedded dashboards, encrypted log storage, role-based access control, and multiple database storage integrations.\n\nThe project focuses on reducing infrastructure complexity, operational costs, and dependency overhead while ensuring developers retain control over their application data. Its Node.js package has zero npm runtime dependencies and operates without requiring additional server ports or external monitoring services.\n\nTracerNest also provides reproducible performance benchmarks, comprehensive developer documentation, and privacy-preserving, opt-in usage telemetry.\n\nThe project's mission is to make secure, lightweight, and reliable application observability accessible to individual developers, startups, and engineering teams without mandatory subscriptions or vendor lock-in.\n\nThrough continued development, security improvements, expanded framework compatibility, and community collaboration, TracerNest aims to become a sustainable open-source observability ecosystem that remains free and accessible to everyone.",
+      "webpageUrl": {
+        "url": "https://tracernest.info",
+        "wellKnown": "https://tracernest.info/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/ankit-kumar-khandelwal/tracernest-logger"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "observability",
+        "logging",
+        "monitoring",
+        "nodejs",
+        "laravel",
+        "self-hosted",
+        "developer-tools",
+        "security",
+        "privacy",
+        "open-source"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/ankit-kumar-khandelwal",
+        "description": "GitHub Sponsors provides a funding channel for individual developers, organizations, and businesses to support TracerNest through one-time and recurring sponsorships. Contributions support ongoing open-source development, infrastructure, security improvements, performance benchmarking, documentation, community engagement, and long-term project sustainability. All funded improvements will remain freely available under the Apache-2.0 licence."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "tracernest-development-2027",
+        "status": "active",
+        "name": "TracerNest – Open Source Development and Sustainability",
+        "description": "TracerNest seeks INR 200,000 in funding to support six months of development, infrastructure, security improvements, performance optimization, and community growth.\n\nThe funding will support the following objectives:\n\n- Improve core logging and observability capabilities across Node.js and Laravel.\n- Expand framework compatibility and database storage integrations.\n- Strengthen encryption, access control, sensitive data redaction, and application security.\n- Conduct comprehensive performance benchmarking, stress testing, and scalability assessments.\n- Expand automated testing, integration testing, and release validation.\n- Maintain cloud infrastructure for documentation, benchmarking, and privacy-preserving usage telemetry.\n- Improve technical documentation, deployment guides, and contributor onboarding.\n- Encourage independent community contributions and real-world adoption.\n\nProposed funding allocation:\n\n- Core development and maintainer time: INR 80,000.\n- Security testing and improvements: INR 30,000.\n- Cloud infrastructure and storage: INR 20,000.\n- Performance benchmarking and load testing: INR 20,000.\n- Automated testing and release infrastructure: INR 20,000.\n- Documentation and community development: INR 20,000.\n- Contingency: INR 10,000.\n\nExpected outcomes include improved production reliability, stronger security controls, expanded framework support, reproducible performance benchmarks, comprehensive documentation, and increased community participation.\n\nAll funded software improvements will remain publicly available under the Apache-2.0 licence. Development progress, technical milestones, and releases will be documented publicly.\n\nThe long-term goal is to establish TracerNest as a sustainable, community-driven, privacy-conscious observability ecosystem that remains free and open source without mandatory subscriptions or vendor lock-in.",
+        "amount": 200000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "github-sponsors"
+        ]
+      }
+    ]
+  }
+}

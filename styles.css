@@ -5167,6 +5167,10 @@ html:not([data-theme="dark"]) .badge-launch-light {
   margin-top: auto;
 }
 
+.funding-manifest-link {
+  text-decoration: underline;
+}
+
 /* ================= Interactive Contact Form ================= */
 .contact-form-card {
   background: var(--bg-card);

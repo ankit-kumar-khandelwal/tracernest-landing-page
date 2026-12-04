@@ -13,6 +13,7 @@ const path = require('node:path');
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 const BASE_DIR = __dirname;
+const FUNDING_VERIFICATION_PATH = '/.well-known/funding-manifest-urls';
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=UTF-8',
@@ -63,7 +64,7 @@ const server = http.createServer((req, res) => {
 
   if (pathname === '/') {
     pathname = '/index.html';
-  } else if (!path.extname(pathname)) {
+  } else if (pathname !== FUNDING_VERIFICATION_PATH && !path.extname(pathname)) {
     // If no file extension, map to .html if it exists
     if (fs.existsSync(path.join(BASE_DIR, pathname + '.html'))) {
       pathname = pathname + '.html';
@@ -107,7 +108,9 @@ const server = http.createServer((req, res) => {
     }
 
     const ext = path.extname(safePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const contentType = pathname === FUNDING_VERIFICATION_PATH
+      ? MIME_TYPES['.txt']
+      : MIME_TYPES[ext] || 'application/octet-stream';
 
     const headers = Object.assign({}, SECURITY_HEADERS, {
       'Content-Type': contentType,
