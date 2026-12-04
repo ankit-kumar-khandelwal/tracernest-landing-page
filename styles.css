@@ -1622,6 +1622,106 @@ section {
   gap: 1.75rem;
 }
 
+.features-section {
+  scroll-margin-top: 5rem;
+}
+
+.features-section .section-header {
+  margin-bottom: 1.5rem;
+}
+
+.feature-category-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-category-nav a {
+  display: block;
+  padding: 0.55rem 0.875rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.feature-category-nav a:hover,
+.feature-category-nav a:focus-visible {
+  border-color: var(--teal-500);
+  background: var(--teal-50);
+  color: var(--teal-700);
+}
+
+.feature-category-nav a:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.feature-group {
+  padding: 0;
+  scroll-margin-top: 5.5rem;
+}
+
+.feature-group + .feature-group {
+  margin-top: 2.5rem;
+}
+
+.feature-group > h3 {
+  margin-bottom: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.feature-group:target > h3 {
+  border-color: var(--teal-500);
+  color: var(--teal-700);
+}
+
+.feature-group .features-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.feature-group .feature-grid-pairs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.feature-group .feature-card {
+  min-width: 0;
+  padding: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  .feature-group .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .feature-category-nav ul {
+    justify-content: flex-start;
+  }
+
+  .feature-group .features-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature-group .feature-card {
+    padding: 1.25rem;
+  }
+}
+
 .feature-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -1650,7 +1750,8 @@ section {
   margin-bottom: 1.25rem;
 }
 
-.feature-card h3 {
+.feature-card h3,
+.feature-group .feature-card h4 {
   font-size: 1.3rem;
   font-weight: 700;
   margin-bottom: 0.75rem;

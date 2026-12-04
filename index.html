@@ -52,7 +52,7 @@
 
   <!-- Official Logo Favicon & Stylesheet -->
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
-  <link rel="stylesheet" href="styles.css?v=4.8">
+  <link rel="stylesheet" href="styles.css?v=4.9">
 
   <script type="text/javascript">
     (function (c, l, a, r, i, t, y) {
@@ -731,354 +731,369 @@
     </div>
 
     <!-- Core Features Section -->
-    <section id="features" class="features-section">
+    <section id="features" class="features-section" aria-labelledby="features-title">
       <div id="architecture" style="position:relative; top:-80px;"></div>
       <div class="container">
         <div class="section-header">
-          <div class="badge-subtitle">Engineered for Performance &amp; Privacy</div>
-          <h2>Enterprise Architecture Built Into a Single Package</h2>
-          <p>Every feature in TracerNest was engineered from the ground up to solve the real flaws of existing Node.js
-            &amp; Laravel logging tools.</p>
+          <h2 id="features-title">Enterprise Architecture Built Into a Single Package</h2>
         </div>
 
-        <div class="features-grid">
-          <!-- Feature 1 -->
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="16" y="16" width="6" height="6" rx="1"></rect>
-                <rect x="2" y="16" width="6" height="6" rx="1"></rect>
-                <rect x="9" y="2" width="6" height="6" rx="1"></rect>
-                <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path>
-                <path d="M12 12V8"></path>
-              </svg>
-            </div>
-            <h3>Zero Extra Ports</h3>
-            <p>Traditional tools force you to open separate ingress ports, exposing new attack surfaces and complicating
-              Kubernetes deployments. TracerNest mounts directly onto your host router.</p>
-            <ul class="feature-perks">
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span>Optional <a class="blog-content-link"
-                    href="https://github.com/ankit-kumar-khandelwal/tracernest-logger#4-dedicated-standalone-port-optional">standalone
-                    listener</a> for isolated deployments</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span>Works behind existing SSL &amp; domain reverse proxies</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span>Mounts on Express, Fastify, NestJS &amp; Laravel</span>
-              </li>
-            </ul>
-          </div>
+        <nav class="feature-category-nav" aria-label="Feature categories">
+          <ul>
+            <li><a href="#feature-logging-tracing">Logging &amp; Tracing</a></li>
+            <li><a href="#feature-storage-retention">Storage &amp; Retention</a></li>
+            <li><a href="#feature-monitoring-alerts">Monitoring &amp; Alerts</a></li>
+            <li><a href="#feature-security-privacy">Security &amp; Privacy</a></li>
+            <li><a href="#feature-deployment-frameworks">Deployment &amp; Frameworks</a></li>
+          </ul>
+        </nav>
 
-          <!-- Feature 2 -->
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
+        <section id="feature-logging-tracing" class="feature-group" aria-labelledby="feature-logging-tracing-title" tabindex="-1">
+          <h3 id="feature-logging-tracing-title">Logging &amp; Tracing</h3>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <path d="m7 9 3 3-3 3m6 0h4"></path>
+                </svg>
+              </div>
+              <h4>Structured Application Logs</h4>
+              <p>Capture stdout and stderr while retaining normal terminal output. TracerNest reads structured logs from
+                Pino, Winston, and Bunyan and maps their severity levels.</p>
+              <p>Search by text, regular expression, or severity as new records stream into the dashboard.</p>
             </div>
-            <h3>Zero Runtime Dependencies</h3>
-            <p>Supply chain attacks via transitive dependencies are the #1 vulnerability vector in modern npm packages.
-              TracerNest has exactly <code>dependencies: {}</code>.</p>
-            <ul class="feature-perks">
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <path d="M3 4h18l-7 8v6l-4 2v-8L3 4Z"></path>
                 </svg>
-                <span>100% native Node.js standard library</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
+              </div>
+              <h4>HTTP Capture Controls</h4>
+              <p>Redact sensitive query parameters and payload fields, cap body capture, and exclude routes through
+                dashboard settings or application configuration.</p>
+              <p>Configure trusted proxies so recorded client IPs reflect your deployment.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <circle cx="5" cy="12" r="2"></circle>
+                  <circle cx="19" cy="5" r="2"></circle>
+                  <circle cx="19" cy="19" r="2"></circle>
+                  <path d="M7 12h5m0-7v14m0-14h5m-5 14h5"></path>
                 </svg>
-                <span><a class="blog-content-link" href="https://socket.dev/npm/package/tracernest-logger">View the
-                    Socket supply-chain report</a></span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span>Lightweight ~15–22 MB RSS footprint vs ~60MB+ bloat</span>
-              </li>
-            </ul>
+              </div>
+              <h4>W3C Trace Context</h4>
+              <p>Follow requests across services using standard <code>traceparent</code> and <code>tracestate</code>
+                headers. Correlate HTTP events and application logs by trace ID.</p>
+              <p>Configure which baggage keys are forwarded or redacted, and cap the size of baggage headers.</p>
+            </div>
           </div>
+        </section>
 
-          <!-- Feature 3 -->
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
+        <section id="feature-storage-retention" class="feature-group" aria-labelledby="feature-storage-retention-title" tabindex="-1">
+          <h3 id="feature-storage-retention-title">Storage &amp; Retention</h3>
+          <div class="features-grid feature-grid-pairs">
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+              </div>
+              <h4>SQLite to MySQL Auto-Migration</h4>
+              <p>Start instantly in local development with embedded SQLite. When scaling to production, simply pass your
+                MySQL connection string &mdash; TracerNest automatically migrates your schema and data.</p>
+              <ul class="feature-perks">
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Zero-downtime automated column schema drift DDL</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Automatic safe cleanup of SQLite files</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Strict preservation of your <code>.master.key</code></span>
+                </li>
+              </ul>
             </div>
-            <h3>AES-256-GCM Payload Encryption</h3>
-            <p>Never store user passwords, authorization tokens, or sensitive medical/financial data in plaintext logs.
-              Every payload is encrypted at rest using hardware-accelerated AES-256-GCM.</p>
-            <ul class="feature-perks">
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"></path>
                 </svg>
-                <span>Master key never hardcoded in repository</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
+              </div>
+              <h4>PostgreSQL &amp; TimescaleDB</h4>
+              <p>Use the built-in PostgreSQL connection pool or supply an existing <code>pg</code> pool or client. Migrate
+                from SQLite while preserving your encryption key, and use TimescaleDB hypertables and retention policies
+                where available.</p>
+              <p><a class="blog-content-link"
+                  href="https://github.com/ankit-kumar-khandelwal/tracernest-logger#7-postgresql--timescaledb-integration">See
+                  PostgreSQL and TimescaleDB setup</a></p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
                 </svg>
-                <span>Tamper-proof 128-bit authentication tag verification</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
+              </div>
+              <h4>Persistent Logs Until TTL Completion</h4>
+              <p>Most embedded loggers lose in-memory logs whenever your server restarts or Docker spins up a fresh
+                container. TracerNest writes directly to disk/DB with configurable TTL cleanup.</p>
+              <ul class="feature-perks">
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Logs survive unexpected container crashes</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Configurable TTL (7, 14, 30, 90 days)</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Zero memory leaks under high-throughput spikes</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <rect x="3" y="4" width="18" height="5" rx="1"></rect>
+                  <path d="M5 9v11h14V9m-9 4h4"></path>
                 </svg>
-                <span>Hardware-Accelerated AES-256-GCM Encryption</span>
-              </li>
-            </ul>
+              </div>
+              <h4>Scheduled NDJSON Archives</h4>
+              <p>Archive expired logs to newline-delimited JSON before removing them from live storage. Choose hourly,
+                daily, or weekly runs with optional gzip compression.</p>
+              <p>Records are streamed in batches. With the default verification setting, TracerNest checks the archive
+                before deleting source rows. Run <code>tracer.archiveNow()</code> to archive on demand.</p>
+            </div>
           </div>
+        </section>
 
-          <!-- Feature 4 -->
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="23 4 23 10 17 10"></polyline>
-                <polyline points="1 20 1 14 7 14"></polyline>
-                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-              </svg>
-            </div>
-            <h3>SQLite to MySQL Auto-Migration</h3>
-            <p>Start instantly in local development with embedded SQLite. When scaling to production, simply pass your
-              MySQL connection string &mdash; TracerNest automatically migrates your schema and data.</p>
-            <ul class="feature-perks">
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
+        <section id="feature-monitoring-alerts" class="feature-group" aria-labelledby="feature-monitoring-alerts-title" tabindex="-1">
+          <h3 id="feature-monitoring-alerts-title">Monitoring &amp; Alerts</h3>
+          <div class="features-grid feature-grid-pairs">
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <path d="M2 12h4l3-7 5 14 3-7h5"></path>
                 </svg>
-                <span>Zero-downtime automated column schema drift DDL</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
+              </div>
+              <h4>Node.js Runtime Monitoring</h4>
+              <p>Track V8 heap use, RSS, and event-loop lag percentiles in the dashboard. A configurable sampling interval
+                and rolling history help surface memory pressure and latency spikes.</p>
+              <p>Use the public <code>/tracernest/api/health</code> probe for liveness checks. Authenticated operators can
+                see storage health, buffer utilization, and log throughput.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"></path>
                 </svg>
-                <span>Automatic safe cleanup of SQLite files</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
+              </div>
+              <h4>SMTP &amp; Microsoft Teams Alerts</h4>
+              <p>Send incident alerts by email over TLS or as Adaptive Cards through Microsoft Teams Workflows. Test each
+                channel from dashboard settings.</p>
+              <p>A 30-second cooldown per channel limits repeated notifications during an incident.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="feature-security-privacy" class="feature-group" aria-labelledby="feature-security-privacy-title" tabindex="-1">
+          <h3 id="feature-security-privacy-title">Security &amp; Privacy</h3>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
-                <span>Strict preservation of your <code>.master.key</code></span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Feature 5 -->
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-              </svg>
+              </div>
+              <h4>AES-256-GCM Payload Encryption</h4>
+              <p>Never store user passwords, authorization tokens, or sensitive medical/financial data in plaintext logs.
+                Every payload is encrypted at rest using hardware-accelerated AES-256-GCM.</p>
+              <ul class="feature-perks">
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Master key never hardcoded in repository</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Tamper-proof 128-bit authentication tag verification</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Hardware-Accelerated AES-256-GCM Encryption</span>
+                </li>
+              </ul>
             </div>
-            <h3>Persistent Logs Until TTL Completion</h3>
-            <p>Most embedded loggers lose in-memory logs whenever your server restarts or Docker spins up a fresh
-              container. TracerNest writes directly to disk/DB with configurable TTL cleanup.</p>
-            <ul class="feature-perks">
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+                  <path d="M8 21h8m-4-4v4"></path>
                 </svg>
-                <span>Logs survive unexpected container crashes</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
+              </div>
+              <h4>Dashboard Access &amp; Themes</h4>
+              <p>Switch between light and dark themes and assign Admin, Developer, or Viewer roles to dashboard users.</p>
+              <p>For emergency admin recovery, use <code>npx tracernest-reset-admin</code>.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
                 </svg>
-                <span>Configurable TTL (7, 14, 30, 90 days)</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
+              </div>
+              <h4>Opt-in Usage Telemetry</h4>
+              <p>Package adoption reporting is off by default. Opt in with <code>telemetry: true</code> in Node.js or
+                <code>TRACERNEST_TELEMETRY=true</code> in Laravel.</p>
+              <p>Reporting uses a random installation ID and basic package and runtime metadata. The <a
+                  class="blog-content-link"
+                  href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/developer/docs/telemetry.md">telemetry
+                  guide</a> covers the exact fields and how to delete installation data.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="feature-deployment-frameworks" class="feature-group" aria-labelledby="feature-deployment-frameworks-title" tabindex="-1">
+          <h3 id="feature-deployment-frameworks-title">Deployment &amp; Frameworks</h3>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="16" y="16" width="6" height="6" rx="1"></rect>
+                  <rect x="2" y="16" width="6" height="6" rx="1"></rect>
+                  <rect x="9" y="2" width="6" height="6" rx="1"></rect>
+                  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path>
+                  <path d="M12 12V8"></path>
                 </svg>
-                <span>Zero memory leaks under high-throughput spikes</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Feature 6 -->
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
+              </div>
+              <h4>Zero Extra Ports</h4>
+              <p>Traditional tools force you to open separate ingress ports, exposing new attack surfaces and complicating
+                Kubernetes deployments. TracerNest mounts directly onto your host router.</p>
+              <ul class="feature-perks">
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Optional <a class="blog-content-link"
+                      href="https://github.com/ankit-kumar-khandelwal/tracernest-logger#4-dedicated-standalone-port-optional">standalone
+                      listener</a> for isolated deployments</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Works behind existing SSL &amp; domain reverse proxies</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Mounts on Express, Fastify, NestJS &amp; Laravel</span>
+                </li>
+              </ul>
             </div>
-            <h3>Laravel PHP Bridge</h3>
-            <p>TracerNest isn't restricted to Node.js. It features a native Laravel 13 PHP middleware and controller
-              bridge, enabling unified telemetry across your entire polyglot backend stack.</p>
-            <ul class="feature-perks">
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                 </svg>
-                <span>Zero-port Laravel route integration</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
+              </div>
+              <h4>Zero Runtime Dependencies</h4>
+              <p>Supply chain attacks via transitive dependencies are the #1 vulnerability vector in modern npm packages.
+                TracerNest has exactly <code>dependencies: {}</code>.</p>
+              <ul class="feature-perks">
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>100% native Node.js standard library</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span><a class="blog-content-link" href="https://socket.dev/npm/package/tracernest-logger">View the
+                      Socket supply-chain report</a></span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Lightweight ~15–22 MB RSS footprint vs ~60MB+ bloat</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon-wrap">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
-                <span>Captures PHP exceptions, request headers &amp; DB queries</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span>Automated setup via <a class="blog-content-link"
-                    href="laravel-logging-dashboard.html#setup">Composer or npm</a></span>
-              </li>
-            </ul>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <circle cx="5" cy="12" r="2"></circle>
-                <circle cx="19" cy="5" r="2"></circle>
-                <circle cx="19" cy="19" r="2"></circle>
-                <path d="M7 12h5m0-7v14m0-14h5m-5 14h5"></path>
-              </svg>
+              </div>
+              <h4>Laravel PHP Bridge</h4>
+              <p>TracerNest isn't restricted to Node.js. It features a native Laravel 13 PHP middleware and controller
+                bridge, enabling unified telemetry across your entire polyglot backend stack.</p>
+              <ul class="feature-perks">
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Zero-port Laravel route integration</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Captures PHP exceptions, request headers &amp; DB queries</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Automated setup via <a class="blog-content-link"
+                      href="laravel-logging-dashboard.html#setup">Composer or npm</a></span>
+                </li>
+              </ul>
             </div>
-            <h3>W3C Trace Context</h3>
-            <p>Follow requests across services using standard <code>traceparent</code> and <code>tracestate</code>
-              headers. Correlate HTTP events and application logs by trace ID.</p>
-            <p>Configure which baggage keys are forwarded or redacted, and cap the size of baggage headers.</p>
           </div>
-
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <rect x="3" y="4" width="18" height="5" rx="1"></rect>
-                <path d="M5 9v11h14V9m-9 4h4"></path>
-              </svg>
-            </div>
-            <h3>Scheduled NDJSON Archives</h3>
-            <p>Archive expired logs to newline-delimited JSON before removing them from live storage. Choose hourly,
-              daily, or weekly runs with optional gzip compression.</p>
-            <p>Records are streamed in batches. With the default verification setting, TracerNest checks the archive
-              before deleting source rows. Run <code>tracer.archiveNow()</code> to archive on demand.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <path d="M2 12h4l3-7 5 14 3-7h5"></path>
-              </svg>
-            </div>
-            <h3>Node.js Runtime Monitoring</h3>
-            <p>Track V8 heap use, RSS, and event-loop lag percentiles in the dashboard. A configurable sampling interval
-              and rolling history help surface memory pressure and latency spikes.</p>
-            <p>Use the public <code>/tracernest/api/health</code> probe for liveness checks. Authenticated operators can
-              see storage health, buffer utilization, and log throughput.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                <path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"></path>
-              </svg>
-            </div>
-            <h3>PostgreSQL &amp; TimescaleDB</h3>
-            <p>Use the built-in PostgreSQL connection pool or supply an existing <code>pg</code> pool or client. Migrate
-              from SQLite while preserving your encryption key, and use TimescaleDB hypertables and retention policies
-              where available.</p>
-            <p><a class="blog-content-link"
-                href="https://github.com/ankit-kumar-khandelwal/tracernest-logger#7-postgresql--timescaledb-integration">See
-                PostgreSQL and TimescaleDB setup</a></p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"></path>
-              </svg>
-            </div>
-            <h3>SMTP &amp; Microsoft Teams Alerts</h3>
-            <p>Send incident alerts by email over TLS or as Adaptive Cards through Microsoft Teams Workflows. Test each
-              channel from dashboard settings.</p>
-            <p>A 30-second cooldown per channel limits repeated notifications during an incident.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path>
-                <path d="m9 12 2 2 4-4"></path>
-              </svg>
-            </div>
-            <h3>Opt-in Usage Telemetry</h3>
-            <p>Package adoption reporting is off by default. Opt in with <code>telemetry: true</code> in Node.js or
-              <code>TRACERNEST_TELEMETRY=true</code> in Laravel.</p>
-            <p>Reporting uses a random installation ID and basic package and runtime metadata. The <a
-                class="blog-content-link"
-                href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/developer/docs/telemetry.md">telemetry
-                guide</a> covers the exact fields and how to delete installation data.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                <path d="m7 9 3 3-3 3m6 0h4"></path>
-              </svg>
-            </div>
-            <h3>Structured Application Logs</h3>
-            <p>Capture stdout and stderr while retaining normal terminal output. TracerNest reads structured logs from
-              Pino, Winston, and Bunyan and maps their severity levels.</p>
-            <p>Search by text, regular expression, or severity as new records stream into the dashboard.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <path d="M3 4h18l-7 8v6l-4 2v-8L3 4Z"></path>
-              </svg>
-            </div>
-            <h3>HTTP Capture Controls</h3>
-            <p>Redact sensitive query parameters and payload fields, cap body capture, and exclude routes through
-              dashboard settings or application configuration.</p>
-            <p>Configure trusted proxies so recorded client IPs reflect your deployment.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <rect x="3" y="4" width="18" height="13" rx="2"></rect>
-                <path d="M8 21h8m-4-4v4"></path>
-              </svg>
-            </div>
-            <h3>Dashboard Access &amp; Themes</h3>
-            <p>Switch between light and dark themes and assign Admin, Developer, or Viewer roles to dashboard users.</p>
-            <p>For emergency admin recovery, use <code>npx tracernest-reset-admin</code>.</p>
-          </div>
-        </div>
+        </section>
       </div>
     </section>
 
