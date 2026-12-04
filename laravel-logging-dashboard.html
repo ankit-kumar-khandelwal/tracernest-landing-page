@@ -195,7 +195,7 @@
       <a href="/" class="brand-logo" aria-label="TracerNest Home">
         <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="28" height="28" class="brand-logo-img">
         <span class="logo-text">Tracer<strong>Nest</strong></span>
-        <span class="version-badge" id="nav-version">Laravel 13</span>
+        <span class="version-badge" id="nav-version">v1.9.8</span>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
@@ -292,6 +292,51 @@
           <a href="/#demo" class="btn btn-large btn-outline">
             <span>Live Interactive Demo</span>
           </a>
+        </div>
+
+        <!-- Live NPM Package Metrics (Mirrors Home Page Dynamic Stats) -->
+        <div class="npm-stats-grid" style="margin-top: 2.25rem; margin-bottom: 0;">
+          <div class="stat-card">
+            <div class="stat-label">Daily Downloads</div>
+            <div class="stat-value" data-npm-daily>--</div>
+            <div class="stat-indicator teal">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="18 15 12 9 6 15" />
+              </svg>
+              <span>Avg / Day Since Launch</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Weekly Downloads</div>
+            <div class="stat-value" data-npm-weekly>--</div>
+            <div class="stat-indicator teal">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <span>Active Telemetry</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Downloads</div>
+            <div class="stat-value" data-npm-monthly>--</div>
+            <div class="stat-indicator teal">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Since Launch</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">NPM Package Version</div>
+            <div class="stat-value" data-npm-version>v1.9.8</div>
+            <div class="stat-indicator slate">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Latest Release</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -691,6 +736,6 @@ if (file_exists(base_path('routes/tracernest.php'))) {
   </footer>
 
   <!-- Client-Side JavaScript -->
-  <script src="app.js?v=3.9"></script>
+  <script src="app.js?v=4.2"></script>
 </body>
 </html>

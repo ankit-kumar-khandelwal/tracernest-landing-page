@@ -108,7 +108,7 @@
       <a href="/" class="brand-logo" aria-label="TracerNest Home">
         <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="28" height="28" class="brand-logo-img">
         <span class="logo-text">Tracer<strong>Nest</strong></span>
-        <span class="version-badge" id="nav-version">v1.9.7</span>
+        <span class="version-badge" id="nav-version">v1.9.8</span>
       </a>
 
       <!-- Streamlined Desktop & Responsive Nav Links -->
@@ -259,7 +259,7 @@
 
       <pre><code class="language-json">{
   "name": "tracernest-logger",
-  "version": "1.9.7",
+  "version": "<span data-dynamic-version="bare">1.9.8</span>",
   "description": "Zero-port, zero-dependency self-hosted telemetry flight recorder & log vault",
   "dependencies": {},
   "devDependencies": {
@@ -289,7 +289,7 @@
           </thead>
           <tbody>
             <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td style="padding: 0.75rem; color: var(--teal-400);"><strong>TracerNest v1.9.7</strong></td>
+              <td style="padding: 0.75rem; color: var(--teal-400);"><strong>TracerNest <span data-dynamic-version>v1.9.8</span></strong></td>
               <td style="padding: 0.75rem; color: #10b981;"><strong>0</strong></td>
               <td style="padding: 0.75rem; color: #10b981;"><strong>0</strong></td>
               <td style="padding: 0.75rem; color: #10b981;">Zero external third-party code.</td>
@@ -339,7 +339,7 @@
 npm ls tracernest-logger
 
 # Output:
-# └── tracernest-logger@1.9.7 (deduped, 0 dependencies)
+# └── tracernest-logger@<span data-dynamic-version="bare">1.9.8</span> (deduped, 0 dependencies)
 
 # Run security audit scan
 npm audit --omit=dev
@@ -545,6 +545,6 @@ npm audit --omit=dev
   </footer>
 
   <!-- Client-Side JavaScript -->
-  <script src="app.js?v=3.9"></script>
+  <script src="app.js?v=4.2"></script>
 </body>
 </html>
