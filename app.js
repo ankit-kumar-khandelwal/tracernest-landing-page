@@ -883,6 +883,35 @@
       });
     }
 
+    document.querySelectorAll('[data-copy-snippet]').forEach((button) => {
+      const code = button.closest('.quick-start-code').querySelector('pre code');
+      const label = button.querySelector('span');
+      let resetLabel;
+
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          button.setAttribute('data-copied', '');
+          label.textContent = 'Copied';
+        } catch {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.removeAttribute('data-copied');
+          label.textContent = 'Copy manually';
+        }
+
+        clearTimeout(resetLabel);
+        resetLabel = setTimeout(() => {
+          button.removeAttribute('data-copied');
+          label.textContent = 'Copy code';
+        }, 2500);
+      });
+    });
+
     // Copy Email Buttons (handles multiple copy-email triggers across pages)
     document.querySelectorAll('.copy-email-mini-btn, #btn-copy-email').forEach((btn) => {
       btn.addEventListener('click', (e) => {
@@ -1550,6 +1579,40 @@
           }
           if (!assignees.length) {
             try {
+              const tlRes = await fetch(
+                `https://api.github.com/repos/ankit-kumar-khandelwal/tracernest-logger/issues/${issueNum}/timeline?per_page=100`,
+                { headers: { Accept: 'application/vnd.github+json' } }
+              );
+              if (tlRes.ok) {
+                const timeline = await tlRes.json();
+                if (Array.isArray(timeline)) {
+                  const mergedPrAuthors = [];
+                  const referencedAuthors = [];
+                  for (const ev of timeline) {
+                    const prInfo = ev && ev.source && ev.source.issue && ev.source.issue.pull_request;
+                    const prUser = ev && ev.source && ev.source.issue && ev.source.issue.user && ev.source.issue.user.login;
+                    if (ev && ev.event === 'cross-referenced' && prInfo && prUser) {
+                      if (prInfo.merged_at) {
+                        if (!mergedPrAuthors.includes(prUser)) mergedPrAuthors.push(prUser);
+                      } else if (!referencedAuthors.includes(prUser)) {
+                        referencedAuthors.push(prUser);
+                      }
+                    } else if (ev && ev.event === 'referenced' && ev.actor && ev.actor.login) {
+                      if (!referencedAuthors.includes(ev.actor.login)) referencedAuthors.push(ev.actor.login);
+                    }
+                  }
+                  if (mergedPrAuthors.length) {
+                    assignees = mergedPrAuthors;
+                  } else if (referencedAuthors.length) {
+                    assignees = referencedAuthors;
+                  }
+                }
+              }
+            } catch {}
+          }
+
+          if (!assignees.length) {
+            try {
               const singleRes = await fetch(`https://api.github.com/repos/ankit-kumar-khandelwal/tracernest-logger/issues/${issueNum}`);
               if (singleRes.ok) {
                 const singleIssue = await singleRes.json();
@@ -1560,9 +1623,10 @@
             } catch {}
           }
 
+          const staticClaimedText = existingClaimedPill ? existingClaimedPill.textContent.trim() : '';
           const claimedText = assignees.length
             ? `Issue Claimed by @${assignees.join(', @')}`
-            : 'Issue Claimed';
+            : (staticClaimedText && staticClaimedText.startsWith('Issue Claimed by @') ? staticClaimedText : 'Issue Claimed');
 
           card.classList.add('is-claimed');
           if (pillsWrap) {

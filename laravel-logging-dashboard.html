@@ -162,7 +162,7 @@
           "name": "How does correlation tracking work between Laravel and Node.js APIs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "When an incoming HTTP request contains an x-request-id or traceparent header, TracerNest captures and indexes that correlation ID across both Laravel and Node.js services. In the dashboard, you can filter by correlation ID to inspect the full journey of a transaction across polyglot services (with automated W3C traceparent distributed context propagation scheduled on the v2.0.0 roadmap)."
+            "text": "TracerNest for Node.js supports W3C Trace Context and correlates application logs with HTTP requests by trace ID. In a mixed Laravel and Node.js stack, configure your Laravel code or tracing middleware to forward the trace headers on outbound requests."
           }
         }
       ]
@@ -274,7 +274,7 @@
             <span class="terminal-dot red"></span>
             <span class="terminal-dot yellow"></span>
             <span class="terminal-dot green"></span>
-            <span class="terminal-title">Install &bull; Laravel Monolog Bridge</span>
+            <span class="terminal-title">npm &bull; Laravel Installer</span>
           </div>
           <div class="terminal-body">
             <code><span class="prompt">$</span> npm install tracernest-logger</code>
@@ -287,7 +287,7 @@
 
         <div class="hero-cta-buttons">
           <a href="#setup" class="btn btn-large btn-accent">
-            <span>View 3-Step Setup Guide &darr;</span>
+            <span>View Laravel Setup Guide</span>
           </a>
           <a href="/#demo" class="btn btn-large btn-outline">
             <span>Live Interactive Demo</span>
@@ -342,8 +342,8 @@
             <div class="feature-icon" style="color: var(--teal-400); margin-bottom: 1rem;">
               <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
             </div>
-            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Node.js &amp; Laravel Unified Tracing</h3>
-            <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">Correlate distributed microservice calls across PHP backends and Node.js microservices by capturing <code>x-request-id</code> headers directly in your unified log vault. (Automated W3C <code>traceparent</code> context propagation is scheduled for the v2.0.0 roadmap).</p>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Laravel &amp; Node.js Observability</h3>
+            <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">Use the Laravel bridge to capture PHP request telemetry. On Node.js, W3C Trace Context correlates application logs with HTTP requests by trace ID.</p>
           </div>
 
           <div class="feature-card" style="padding: 2rem;">
@@ -362,36 +362,38 @@
       <div class="container" style="max-width: 860px;">
         <div class="section-header" style="text-align: center; margin-bottom: 3rem;">
           <div class="badge-subtitle">Quick Start</div>
-          <h2>3-Step Laravel 13 Setup</h2>
-          <p>Get an encrypted dashboard live in your Laravel application in less than 3 minutes.</p>
+          <h2>Laravel Setup</h2>
+          <p>Install the dashboard in Laravel 11, 12, or 13. Choose Composer auto-discovery or the npm installer.</p>
         </div>
 
         <!-- Step 1 -->
         <div style="margin-bottom: 2.5rem;">
           <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.75rem;">
-            Step 1: Install the Package
+            Install with Composer or npm
           </h3>
-          <p style="color: var(--text-muted); margin-bottom: 1rem;">Install the official TracerNest package via npm and copy the integration bridge files into your Laravel project:</p>
+          <p style="color: var(--text-muted); margin-bottom: 1rem;">Run one of these options from your Laravel project. Composer uses Laravel package auto-discovery. The npm installer scaffolds the PHP integration and registers it with your app.</p>
           <div class="blog-code-block">
-            <div class="blog-code-header"><span>Terminal</span></div>
-            <pre><code># 1. Install TracerNest in your application
-npm install tracernest-logger
-
-# 2. Copy the official Laravel bridge files (or run: npx tracernest-install-laravel)
-mkdir -p app/Http/Middleware app/Http/Controllers app/Logging config routes
-cp node_modules/tracernest-logger/integrations/laravel/TracerNestMiddleware.php app/Http/Middleware/
-cp node_modules/tracernest-logger/integrations/laravel/TracerNestController.php app/Http/Controllers/
-cp node_modules/tracernest-logger/integrations/laravel/dashboard.html app/Http/Controllers/
-cp node_modules/tracernest-logger/integrations/laravel/TracerNestMonologHandler.php app/Logging/
-cp node_modules/tracernest-logger/integrations/laravel/tracernest.php config/
-cp node_modules/tracernest-logger/integrations/laravel/routes.php routes/tracernest.php</code></pre>
+            <div class="blog-code-header"><span>Composer</span></div>
+            <pre tabindex="0" aria-label="Composer install command"><code>composer require tracernest/tracernest-logger</code></pre>
+          </div>
+          <div class="blog-code-block">
+            <div class="blog-code-header"><span>npm</span></div>
+            <pre tabindex="0" aria-label="npm install and scaffold commands"><code>npm install tracernest-logger
+npx tracernest-install-laravel</code></pre>
           </div>
         </div>
 
-        <!-- Step 2 -->
         <div style="margin-bottom: 2.5rem;">
           <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.75rem;">
-            Step 2: Add Monolog Channel in <code>config/logging.php</code>
+            Open the Dashboard
+          </h3>
+          <p style="color: var(--text-muted); margin-bottom: 1rem;">Start your development server with <code>php artisan serve</code> and visit <code>http://localhost:8000/tracernest</code>. If Composer scaffolding needs to be run manually, use <code>php artisan tracernest:install</code>.</p>
+          <p style="color: var(--text-muted);">For production, deploy the Composer package or include the PHP and dashboard files generated by the npm installer. Both approaches run in Laravel without Node.js in production.</p>
+        </div>
+
+        <div style="margin-bottom: 2.5rem;">
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.75rem;">
+            Optional Monolog Channel
           </h3>
           <p style="color: var(--text-muted); margin-bottom: 1rem;">Register the TracerNest custom Monolog driver to automatically capture all framework logs:</p>
           <div class="blog-code-block">
@@ -412,29 +414,7 @@ cp node_modules/tracernest-logger/integrations/laravel/routes.php routes/tracern
           </div>
         </div>
 
-        <!-- Step 3 -->
-        <div style="margin-bottom: 2.5rem;">
-          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.75rem;">
-            Step 3: Register Route &amp; Middleware (Laravel 13)
-          </h3>
-          <p style="color: var(--text-muted); margin-bottom: 0.5rem;">1. In <code>routes/web.php</code>, load the dashboard route:</p>
-          <div class="blog-code-block" style="margin-bottom: 1.25rem;">
-            <div class="blog-code-header"><span>PHP (routes/web.php)</span></div>
-            <pre><code>// Load standalone routes (with fallback to node_modules if not copied)
-if (file_exists(base_path('routes/tracernest.php'))) {
-    require base_path('routes/tracernest.php');
-} else {
-    require base_path('node_modules/tracernest-logger/integrations/laravel/routes.php');
-}</code></pre>
-          </div>
-          <p style="color: var(--text-muted); margin-bottom: 0.5rem;">2. In <code>bootstrap/app.php</code> (Laravel 13), append the middleware:</p>
-          <div class="blog-code-block">
-            <div class="blog-code-header"><span>PHP (bootstrap/app.php)</span></div>
-            <pre><code>->withMiddleware(function (Middleware $middleware) {
-    $middleware->append(\App\Http\Middleware\TracerNestMiddleware::class);
-})</code></pre>
-          </div>
-        </div>
+        <a class="btn btn-outline" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/laravel.md">Laravel configuration and deployment guide</a>
       </div>
     </section>
 
@@ -562,7 +542,7 @@ if (file_exists(base_path('routes/tracernest.php'))) {
               </span>
             </summary>
             <div class="faq-answer">
-              <p>When an incoming HTTP request contains an <code>x-request-id</code> header, the TracerNest Laravel middleware captures that identifier and attaches it to all log entries produced during the request lifecycle. In the dashboard, you can filter by correlation ID to trace issues instantly. Full automated W3C <code>traceparent</code> propagation across polyglot microservice boundaries is on the official v2.0.0 roadmap.</p>
+              <p>TracerNest for Node.js supports W3C Trace Context and correlates application logs with HTTP requests by trace ID. In a mixed Laravel and Node.js stack, configure your Laravel code or tracing middleware to forward the trace headers on outbound requests.</p>
               <p class="faq-doc-link">
                 <a href="microservices-distributed-tracing-sqlite-mysql.html">Read the distributed microservices tracing guide &rarr;</a>
               </p>

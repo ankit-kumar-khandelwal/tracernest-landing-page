@@ -341,8 +341,8 @@
             <div class="pillar-icon-box">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
             </div>
-            <h3>Polyglot Trace Correlation</h3>
-            <p>Modern distributed systems combine microservices across different programming languages. TracerNest captures and indexes standard <code>x-request-id</code> and incoming <code>traceparent</code> headers in telemetry metadata across Node.js and Laravel applications today, providing instant searchability and end-to-end auditability (with automated W3C distributed traceparent context propagation scheduled on the v2.0.0 roadmap).</p>
+            <h3>Distributed Trace Correlation</h3>
+            <p>TracerNest for Node.js supports W3C Trace Context. Use standard <code>traceparent</code> headers to carry a trace ID between services and correlate HTTP requests with application logs. Laravel applications can forward the same headers through their own tracing middleware.</p>
           </div>
         </div>
       </div>

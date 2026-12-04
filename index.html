@@ -52,7 +52,7 @@
 
   <!-- Official Logo Favicon & Stylesheet -->
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
-  <link rel="stylesheet" href="styles.css?v=4.5">
+  <link rel="stylesheet" href="styles.css?v=4.8">
 
   <script type="text/javascript">
     (function (c, l, a, r, i, t, y) {
@@ -147,7 +147,14 @@
         "SQLite to MySQL auto-migration",
         "Persistent logs with configurable TTL",
         "Laravel 13 PHP bridge",
-        "Embedded web dashboard"
+        "Embedded web dashboard",
+        "W3C Trace Context and baggage propagation",
+        "Scheduled NDJSON archival with gzip compression",
+        "V8 heap and event-loop monitoring",
+        "PostgreSQL and TimescaleDB storage",
+        "Fastify plugin and NestJS adapters",
+        "SMTP and Microsoft Teams alerts",
+        "Opt-in usage telemetry"
       ]
     },
     {
@@ -432,7 +439,7 @@
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
                 <circle cx="12" cy="12" r="3" />
               </svg>
-              <span>Active Telemetry</span>
+              <span>npm Download Count</span>
             </div>
           </div>
           <div class="stat-card">
@@ -465,7 +472,7 @@
             <span class="terminal-dot red"></span>
             <span class="terminal-dot yellow"></span>
             <span class="terminal-dot green"></span>
-            <span class="terminal-title">Quick Install &bull; Standard Node.js &amp; Express / Laravel</span>
+            <span class="terminal-title">Quick Install &bull; Node.js 22.5+</span>
           </div>
           <div class="terminal-body">
             <code><span class="prompt">$</span> npm install tracernest-logger</code>
@@ -478,6 +485,7 @@
             </button>
           </div>
         </div>
+        <p class="hero-setup-link"><a class="blog-content-link" href="#quick-start">View framework setup examples</a></p>
 
         <div class="hero-cta-buttons">
           <a href="#demo" class="btn btn-large btn-accent">
@@ -752,7 +760,7 @@
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                <span>No firewall modifications required</span>
+                <span>Optional <a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger#4-dedicated-standalone-port-optional">standalone listener</a> for isolated deployments</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -764,7 +772,7 @@
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                <span>Mounts on Express, Fastify &amp; Laravel 13</span>
+                <span>Mounts on Express, Fastify, NestJS &amp; Laravel</span>
               </li>
             </ul>
           </div>
@@ -790,7 +798,7 @@
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                <span>No Dependabot or CVE audit alerts</span>
+                <span><a class="blog-content-link" href="https://socket.dev/npm/package/tracernest-logger">View the Socket supply-chain report</a></span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -910,7 +918,7 @@
                 <polyline points="8 6 2 12 8 18"></polyline>
               </svg>
             </div>
-            <h3>Laravel 13 PHP Bridge</h3>
+            <h3>Laravel PHP Bridge</h3>
             <p>TracerNest isn't restricted to Node.js. It features a native Laravel 13 PHP middleware and controller
               bridge, enabling unified telemetry across your entire polyglot backend stack.</p>
             <ul class="feature-perks">
@@ -930,10 +938,230 @@
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                <span>Unified single-pane-of-glass dashboard</span>
+                <span>Automated setup via <a class="blog-content-link" href="laravel-logging-dashboard.html#setup">Composer or npm</a></span>
               </li>
             </ul>
           </div>
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="5" cy="12" r="2"></circle><circle cx="19" cy="5" r="2"></circle><circle cx="19" cy="19" r="2"></circle>
+                <path d="M7 12h5m0-7v14m0-14h5m-5 14h5"></path>
+              </svg>
+            </div>
+            <h3>W3C Trace Context</h3>
+            <p>Follow requests across services using standard <code>traceparent</code> and <code>tracestate</code> headers. Correlate HTTP events and application logs by trace ID.</p>
+            <p>Configure which baggage keys are forwarded or redacted, and cap the size of baggage headers.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v11h14V9m-9 4h4"></path>
+              </svg>
+            </div>
+            <h3>Scheduled NDJSON Archives</h3>
+            <p>Archive expired logs to newline-delimited JSON before removing them from live storage. Choose hourly, daily, or weekly runs with optional gzip compression.</p>
+            <p>Records are streamed in batches. With the default verification setting, TracerNest checks the archive before deleting source rows. Run <code>tracer.archiveNow()</code> to archive on demand.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12h4l3-7 5 14 3-7h5"></path>
+              </svg>
+            </div>
+            <h3>Node.js Runtime Monitoring</h3>
+            <p>Track V8 heap use, RSS, and event-loop lag percentiles in the dashboard. A configurable sampling interval and rolling history help surface memory pressure and latency spikes.</p>
+            <p>Use the public <code>/tracernest/api/health</code> probe for liveness checks. Authenticated operators can see storage health, buffer utilization, and log throughput.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"></path>
+              </svg>
+            </div>
+            <h3>PostgreSQL &amp; TimescaleDB</h3>
+            <p>Use the built-in PostgreSQL connection pool or supply an existing <code>pg</code> pool or client. Migrate from SQLite while preserving your encryption key, and use TimescaleDB hypertables and retention policies where available.</p>
+            <p><a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger#7-postgresql--timescaledb-integration">See PostgreSQL and TimescaleDB setup</a></p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"></path>
+              </svg>
+            </div>
+            <h3>SMTP &amp; Microsoft Teams Alerts</h3>
+            <p>Send incident alerts by email over TLS or as Adaptive Cards through Microsoft Teams Workflows. Test each channel from dashboard settings.</p>
+            <p>A 30-second cooldown per channel limits repeated notifications during an incident.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>Opt-in Usage Telemetry</h3>
+            <p>Package adoption reporting is off by default. Opt in with <code>telemetry: true</code> in Node.js or <code>TRACERNEST_TELEMETRY=true</code> in Laravel.</p>
+            <p>Reporting uses a random installation ID and basic package and runtime metadata. The <a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/developer/docs/telemetry.md">telemetry guide</a> covers the exact fields and how to delete installation data.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="m7 9 3 3-3 3m6 0h4"></path>
+              </svg>
+            </div>
+            <h3>Structured Application Logs</h3>
+            <p>Capture stdout and stderr while retaining normal terminal output. TracerNest reads structured logs from Pino, Winston, and Bunyan and maps their severity levels.</p>
+            <p>Search by text, regular expression, or severity as new records stream into the dashboard.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 4h18l-7 8v6l-4 2v-8L3 4Z"></path>
+              </svg>
+            </div>
+            <h3>HTTP Capture Controls</h3>
+            <p>Redact sensitive query parameters and payload fields, cap body capture, and exclude routes through dashboard settings or application configuration.</p>
+            <p>Configure trusted proxies so recorded client IPs reflect your deployment.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8m-4-4v4"></path>
+              </svg>
+            </div>
+            <h3>Dashboard Access &amp; Themes</h3>
+            <p>Switch between light and dark themes and assign Admin, Developer, or Viewer roles to dashboard users.</p>
+            <p>For emergency admin recovery, use <code>npx tracernest-reset-admin</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quick-start" class="quick-start-section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Quick Start</h2>
+          <p>Install <code>tracernest-logger</code> on Node.js 22.5+ and open <code>/tracernest</code> on your application port. The package includes TypeScript definitions.</p>
+        </div>
+
+        <div class="quick-start-grid">
+          <article class="quick-start-card" aria-labelledby="quick-start-express">
+            <div class="quick-start-card-heading">
+              <h3 id="quick-start-express">Express</h3>
+              <p>Mount TracerNest before CORS, body parsers, and routes.</p>
+            </div>
+            <div class="quick-start-code">
+              <div class="quick-start-code-toolbar">
+                <span>server.js</span>
+                <button type="button" class="copy-btn" data-copy-snippet aria-describedby="quick-start-express" hidden><span aria-live="polite">Copy code</span></button>
+              </div>
+              <pre><code>import express from 'express';
+import { TracerNestLogger } from 'tracernest-logger';
+
+const app = express();
+const tracer = new TracerNestLogger({
+  path: '/tracernest'
+});
+
+app.use(tracer.middleware());
+app.use(express.json());
+app.listen(3000);</code></pre>
+            </div>
+          </article>
+
+          <article class="quick-start-card" aria-labelledby="quick-start-fastify">
+            <div class="quick-start-card-heading">
+              <h3 id="quick-start-fastify">Fastify</h3>
+              <p>Register the plugin to mount the dashboard and capture requests in its scope.</p>
+            </div>
+            <div class="quick-start-code">
+              <div class="quick-start-code-toolbar">
+                <span>server.js</span>
+                <button type="button" class="copy-btn" data-copy-snippet aria-describedby="quick-start-fastify" hidden><span aria-live="polite">Copy code</span></button>
+              </div>
+              <pre><code>import Fastify from 'fastify';
+import {
+  TracerNestLogger,
+  tracernestFastify
+} from 'tracernest-logger';
+
+const app = Fastify();
+const tracer = new TracerNestLogger({
+  path: '/tracernest'
+});
+
+app.register(tracernestFastify(tracer));
+app.listen({ port: 3000 });</code></pre>
+            </div>
+          </article>
+
+          <article class="quick-start-card" aria-labelledby="quick-start-nestjs">
+            <div class="quick-start-card-heading">
+              <h3 id="quick-start-nestjs">NestJS</h3>
+              <p>In an Express-backed app, add the middleware before <code>app.listen()</code>.</p>
+            </div>
+            <div class="quick-start-code">
+              <div class="quick-start-code-toolbar">
+                <span>main.ts</span>
+                <button type="button" class="copy-btn" data-copy-snippet aria-describedby="quick-start-nestjs" hidden><span aria-live="polite">Copy code</span></button>
+              </div>
+              <pre><code>import {
+  TracerNestLogger,
+  TracerNestMiddleware
+} from 'tracernest-logger';
+
+// Inside your existing bootstrap function
+const tracer = new TracerNestLogger({
+  path: '/tracernest'
+});
+const middleware = new TracerNestMiddleware(tracer);
+app.use(middleware.use.bind(middleware));</code></pre>
+            </div>
+          </article>
+
+          <article class="quick-start-card" aria-labelledby="quick-start-options">
+            <div class="quick-start-card-heading">
+              <h3 id="quick-start-options">Logger Options</h3>
+              <p>Add a baggage limit, daily log archives, and runtime metrics.</p>
+            </div>
+            <div class="quick-start-code">
+              <div class="quick-start-code-toolbar">
+                <span>Logger configuration</span>
+                <button type="button" class="copy-btn" data-copy-snippet aria-describedby="quick-start-options" hidden><span aria-live="polite">Copy code</span></button>
+              </div>
+              <pre><code>const tracer = new TracerNestLogger({
+  traceContext: {
+    enabled: true,
+    baggage: { maxBytes: 8192 }
+  },
+  archive: {
+    enabled: true,
+    interval: 'daily',
+    compression: 'gzip'
+  },
+  runtimeMonitor: {
+    enabled: true,
+    samplingIntervalMs: 2000
+  }
+});</code></pre>
+            </div>
+          </article>
+        </div>
+
+        <p class="quick-start-deployment">The deployment guide includes Docker Compose, a sidecar example, and a Helm chart. For containers, configure a persistent <code>masterKey</code> and mount a volume for local SQLite storage. From the package checkout, run <code>node scripts/benchmark.js</code> after building to measure throughput.</p>
+        <div class="hero-cta-buttons">
+          <a href="laravel-logging-dashboard.html#setup" class="btn btn-outline">Laravel setup</a>
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger#3-native-nodejs-http-server" class="btn btn-outline">Native Node.js HTTP setup</a>
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/DEPLOYMENT.md" class="btn btn-outline">Docker &amp; Kubernetes / Helm</a>
+          <a href="benchmarks.html" class="btn btn-outline">View benchmarks</a>
         </div>
       </div>
     </section>
@@ -1157,7 +1385,7 @@
                       stroke-width="2.5">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
-                    <span>Express, Fastify &amp; Native Laravel Monolog 3</span>
+                    <span>Express, Fastify, NestJS &amp; Laravel Monolog 3</span>
                   </span>
                 </td>
                 <td>Node.js Only</td>
@@ -2030,7 +2258,7 @@
   </aside>
 
   <!-- Client-Side JavaScript -->
-  <script src="app.js?v=3.9"></script>
+  <script src="app.js?v=4.0"></script>
 </body>
 
 </html>
