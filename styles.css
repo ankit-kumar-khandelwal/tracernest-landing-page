@@ -5167,6 +5167,14 @@ html:not([data-theme="dark"]) .badge-launch-light {
   margin-top: auto;
 }
 
+.funding-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
 .funding-manifest-link {
   text-decoration: underline;
 }

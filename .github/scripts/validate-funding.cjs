@@ -39,17 +39,21 @@ function validateBudget(plan) {
   const amount = String(plan.amount);
   assert(new RegExp(`^${amountPattern}$`).test(amount), `Invalid requested amount for ${plan.guid}`);
 
-  const request = new RegExp(`\\bseeks ([A-Z]{3}) (${amountPattern}) in funding\\b`).exec(description);
+  const request = new RegExp(`\\bseeks ([A-Z]{3}) (${amountPattern}) (?:in funding|to support)\\b`).exec(description);
   assert(request && request[1] === plan.currency && toMinorUnits(request[2]) === toMinorUnits(amount),
     `The requested amount in the description must match amount and currency for ${plan.guid}`);
 
   const budget = /(?:^|\n)Proposed funding allocation:\s*\n([^\n]+(?:\n[^\n]+)*)/.exec(description);
-  assert(budget, `Missing proposed funding allocation for ${plan.guid}`);
-  const linePattern = new RegExp(`^- .+: ([A-Z]{3}) (${amountPattern})\\.$`);
+  const inlineBudget = /(?:^|\.\s+)Budget: ([^\n]+?\))\.(?:\s|$)/.exec(description);
+  assert(budget || inlineBudget, `Missing proposed funding allocation for ${plan.guid}`);
+  const lines = budget ? budget[1].split('\n') : inlineBudget[1].split(/(?<=\)), (?:and )?/);
+  const linePattern = budget
+    ? new RegExp(`^- .+: ([A-Z]{3}) (${amountPattern})\\.$`)
+    : new RegExp(`^[^()]+ \\((?:([A-Z]{3}) )?(${amountPattern})\\)$`);
   let total = 0n;
-  for (const line of budget[1].split('\n')) {
+  for (const line of lines) {
     const allocation = linePattern.exec(line);
-    assert(allocation && allocation[1] === plan.currency, `Invalid allocation line for ${plan.guid}`);
+    assert(allocation && (allocation[1] ?? plan.currency) === plan.currency, `Invalid allocation line for ${plan.guid}`);
     total += toMinorUnits(allocation[2]);
   }
   assert(total === toMinorUnits(amount), `Budget allocation must total the requested amount for ${plan.guid}`);
