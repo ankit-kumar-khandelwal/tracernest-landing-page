@@ -424,69 +424,97 @@
     }
   }
 
-  // Dynamically Fetch Version from NPM Registry
+  // Helper: Apply Version Text Across All Dynamic Version Elements
+  function applyDynamicVersion(rawVersion) {
+    const cleanVer = String(rawVersion || '').replace(/^v/i, '').trim();
+    if (!cleanVer) return;
+    const prefixedVer = 'v' + cleanVer;
+
+    document.querySelectorAll('#nav-version, #npm-version, [data-npm-version], [data-dynamic-version]').forEach((el) => {
+      const format = el.getAttribute('data-version-format') || el.getAttribute('data-dynamic-version');
+      el.textContent = format === 'bare' ? cleanVer : prefixedVer;
+    });
+  }
+
+  // Dynamically Fetch Latest Active Version from NPM Registry
   async function fetchDynamicVersion() {
     const pkgName = 'tracernest-logger';
-    const fallbackVersion = 'v1.9.7';
+    const fallbackRawVersion = '1.9.8';
 
     try {
-      const res = await fetch(`https://registry.npmjs.org/${pkgName}/latest`);
+      const res = await fetch(`https://registry.npmjs.org/${pkgName}/latest`, { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
-        const ver = 'v' + (data.version || '1.9.7');
-        if (navVersion) navVersion.textContent = ver;
-        if (npmVersion) npmVersion.textContent = ver;
-        return;
+        if (data && data.version) {
+          applyDynamicVersion(data.version);
+          return;
+        }
       }
     } catch (err) {
       // Attempt fallback to main registry metadata
     }
 
     try {
-      const res = await fetch(`https://registry.npmjs.org/${pkgName}`);
+      const res = await fetch(`https://registry.npmjs.org/${pkgName}`, { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
-        const ver = 'v' + ((data['dist-tags'] && data['dist-tags'].latest) || '1.9.7');
-        if (navVersion) navVersion.textContent = ver;
-        if (npmVersion) npmVersion.textContent = ver;
-        return;
+        const latestVer = data && data['dist-tags'] && data['dist-tags'].latest;
+        if (latestVer) {
+          applyDynamicVersion(latestVer);
+          return;
+        }
       }
     } catch (e) {
       // Fallback
     }
 
-    if (navVersion) navVersion.textContent = fallbackVersion;
-    if (npmVersion) npmVersion.textContent = fallbackVersion;
+    applyDynamicVersion(fallbackRawVersion);
+  }
+
+  // Helper: Set text across matching stat nodes on any page
+  function applyStatValue(selector, value) {
+    document.querySelectorAll(selector).forEach((el) => {
+      el.textContent = value;
+    });
   }
 
   // Fetch Live NPM Download Stats with Accurate Calculation as per Days Launched
   async function fetchNpmStats() {
     const pkgName = 'tracernest-logger';
-    // Package was officially launched on November 16, 2026
-    const launchDate = new Date('2026-11-16T00:00:00Z');
+    const launchStr = '2026-11-16';
+    const launchDate = new Date(`${launchStr}T00:00:00Z`);
     const now = new Date();
+    const todayStr = now.toISOString().slice(0, 10);
     const daysSinceLaunch = Math.max(1, Math.round((now.getTime() - launchDate.getTime()) / (1000 * 60 * 60 * 24)));
 
     let totalDownloads = 0;
 
-    // 1. Fetch total downloads since launch (last-month encompasses entire lifetime)
-    try {
-      const resMonthly = await fetch(`https://api.npmjs.org/downloads/point/last-month/${pkgName}`);
-      if (resMonthly.ok) {
-        const m = await resMonthly.json();
-        if (typeof m.downloads === 'number' && m.downloads > 0) {
-          totalDownloads = m.downloads;
-          if (npmMonthly) npmMonthly.textContent = m.downloads.toLocaleString();
+    // 1. Fetch total downloads since launch (explicit range first, last-month fallback)
+    const rangeUrls = [
+      `https://api.npmjs.org/downloads/point/${launchStr}:${todayStr}/${pkgName}`,
+      `https://api.npmjs.org/downloads/point/last-month/${pkgName}`
+    ];
+
+    for (const url of rangeUrls) {
+      try {
+        const resTotal = await fetch(url);
+        if (resTotal.ok) {
+          const m = await resTotal.json();
+          if (typeof m.downloads === 'number' && m.downloads > 0) {
+            totalDownloads = m.downloads;
+            applyStatValue('#npm-monthly, [data-npm-monthly]', m.downloads.toLocaleString());
+            break;
+          }
         }
+      } catch (e) {
+        // Try fallback URL
       }
-    } catch (e) {
-      // Keep neutral placeholder on network error; never use fabricated counts
     }
 
     // 2. Compute accurate Daily Downloads as per days since launch
-    if (npmDaily && totalDownloads > 0) {
+    if (totalDownloads > 0) {
       const dailyCount = Math.round(totalDownloads / daysSinceLaunch);
-      npmDaily.textContent = dailyCount.toLocaleString();
+      applyStatValue('#npm-daily, [data-npm-daily]', dailyCount.toLocaleString());
     }
 
     // 3. Fetch past 7 days (weekly) downloads
@@ -495,7 +523,7 @@
       if (resWeekly.ok) {
         const w = await resWeekly.json();
         if (typeof w.downloads === 'number' && w.downloads > 0) {
-          if (npmWeekly) npmWeekly.textContent = w.downloads.toLocaleString();
+          applyStatValue('#npm-weekly, [data-npm-weekly]', w.downloads.toLocaleString());
         }
       }
     } catch (e) {
