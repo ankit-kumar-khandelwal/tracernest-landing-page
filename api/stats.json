@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-05T07:50:11.003Z",
+  "refreshIntervalHours": 6,
+  "package": "tracernest-logger",
+  "metrics": {
+    "npmDownloads": {
+      "source": {
+        "name": "npm Downloads API",
+        "url": "https://api.npmjs.org/downloads/range/last-month/tracernest-logger"
+      },
+      "status": "fresh",
+      "lastSuccessAt": "2026-12-05T07:50:11.003Z",
+      "freshUntil": "2026-12-05T19:50:11.003Z",
+      "value": {
+        "daily": {
+          "count": 192,
+          "start": "2026-12-03",
+          "end": "2026-12-03"
+        },
+        "weekly": {
+          "count": 2423,
+          "start": "2026-11-27",
+          "end": "2026-12-03"
+        },
+        "monthly": {
+          "count": 8112,
+          "start": "2026-11-04",
+          "end": "2026-12-03"
+        },
+        "total": {
+          "count": 8112,
+          "start": "2026-11-16",
+          "end": "2026-12-03"
+        },
+        "timeZone": "UTC"
+      }
+    },
+    "npmVersion": {
+      "source": {
+        "name": "npm Registry",
+        "url": "https://registry.npmjs.org/tracernest-logger"
+      },
+      "status": "fresh",
+      "lastSuccessAt": "2026-12-05T07:50:11.003Z",
+      "freshUntil": "2026-12-05T19:50:11.003Z",
+      "value": {
+        "version": "2.1.2",
+        "firstPublished": "2026-11-16"
+      }
+    },
+    "github": {
+      "source": {
+        "name": "GitHub REST API",
+        "url": "https://api.github.com/repos/ankit-kumar-khandelwal/tracernest-logger"
+      },
+      "status": "fresh",
+      "lastSuccessAt": "2026-12-05T07:50:11.003Z",
+      "freshUntil": "2026-12-05T19:50:11.003Z",
+      "value": {
+        "stars": 7,
+        "forks": 0,
+        "subscribers": 0,
+        "openIssuesAndPullRequests": 0
+      }
+    },
+    "website": {
+      "source": {
+        "name": "Google Analytics 4 Data API",
+        "url": "https://developers.google.com/analytics/devguides/reporting/data/v1"
+      },
+      "status": "unavailable",
+      "lastSuccessAt": null,
+      "freshUntil": null,
+      "value": null
+    }
+  }
+}

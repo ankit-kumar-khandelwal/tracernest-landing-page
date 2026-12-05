@@ -3,6 +3,9 @@
 
 User-agent: *
 Allow: /
+Allow: /stats/
+Allow: /api/stats.json
+Allow: /api/stats-history.json
 
 # OpenAI Crawlers & Search Discovery
 # GPTBot: Potential model training & knowledge retrieval

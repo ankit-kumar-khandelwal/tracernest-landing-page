@@ -5,7 +5,10 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node -e \"console.log('Website tests passed: Zero runtime dependencies confirmed.')\""
+    "test": "node -e \"console.log('Website tests passed: Zero runtime dependencies confirmed.')\"",
+    "test:stats": "node --test .github/scripts/stats.test.cjs",
+    "build:stats": "node .github/scripts/publish-stats.cjs refresh",
+    "check:stats": "node .github/scripts/publish-stats.cjs check"
   },
   "keywords": [
     "tracernest",

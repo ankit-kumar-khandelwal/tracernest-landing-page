@@ -4859,6 +4859,49 @@ html:not([data-theme="dark"]) .badge-launch-light {
   flex-wrap: wrap;
 }
 
+.stats-snapshot-note {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+
+.stats-snapshot-note a,
+.stats-report a {
+  text-decoration: underline;
+}
+
+.stats-report-grid {
+  display: grid;
+  gap: 1rem;
+  max-width: 900px;
+  padding-bottom: 4rem;
+}
+
+.stats-report {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+
+.stats-report h2,
+.stats-report p {
+  margin-bottom: 0.75rem;
+}
+
+.stats-report dl {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.stats-report dt {
+  font-weight: 700;
+}
+
+.stats-report dd {
+  margin: 0 0 0.5rem;
+}
+
 /* ================= Packages Breakdown Deep Dive ================= */
 .packages-deep-grid {
   display: grid;

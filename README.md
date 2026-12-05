@@ -1,6 +1,27 @@
 # TracerNest website
 
-The static site is published by GitHub Pages from the root of `main`. The repository root is the publish directory. Keep `.nojekyll` in that directory so Pages publishes the static files, including `.well-known`. The existing `CNAME` identifies `tracernest.info`. Run `npm start` for a local preview and `npm test` for the repository test command.
+The TracerNest site uses GitHub Pages. The existing branch deployment publishes the repository root from `main`. The scheduled statistics workflow uses a static Pages artifact after it is enabled. Keep `.nojekyll` and `CNAME` at the root. Run `npm start` for a local preview and `npm test` for the repository test command.
+
+## Project statistics
+
+The homepage shows a generated npm snapshot and can still refresh its cards from npm in the browser. The [statistics page](https://tracernest.info/stats/) renders the published snapshot without JavaScript. Its source is `stats/stats.html`. The Pages workflow copies it to `stats/index.html` in the deployment artifact so the canonical `/stats/` URL resolves. The [current JSON](https://tracernest.info/api/stats.json) contains the source, observations, timestamps and freshness for each metric group. The [history JSON](https://tracernest.info/api/stats-history.json) stores one observation per metric group and date. A later success replaces the observation for that date. Failed requests keep the previous values and timestamps, mark them stale, and leave the history intact. Missing observations have a null value.
+
+- npm periods end on the latest completed day reported by npm. The weekly and monthly windows cover seven and 30 UTC days respectively. The lifetime total starts at the first publication date from the npm Registry. The history groups downloads by the end of their reporting window and registry versions and GitHub counts by observation date (UTC). Download counts include package downloads from automated processes and should not be treated as user counts.
+- GitHub stars, forks, subscribers, and open issues plus pull requests are point-in-time observations from the repository API. Website users, when enabled, are a seven-day GA4 active-user aggregate for `tracernest.info` in the property’s time zone. That window ends three days before the report date to allow for processing. Sampled or thresholded GA4 results stay out of the dataset.
+- Status reflects the result at `generatedAt`. Treat a `fresh` result as stale once it reaches `freshUntil`, even if a refresh could not run. The default freshness deadline is 12 hours after observation, with an additional source-age check for npm download data.
+- `npm run build:stats` refreshes the JSON and both HTML pages in the working tree. `npm run check:stats` checks the JSON and the corresponding rendered HTML without networking. `npm run test:stats` exercises data collection, failure recovery, exact periods, and history deduplication against fixtures. The scripts use Node’s standard library.
+
+### Enable scheduled publishing
+
+1. Merge the workflow to the default branch after review. In **Settings → Pages**, switch the publishing source to **GitHub Actions**. Preserve the `tracernest.info` custom domain and HTTPS settings. Confirm that the `github-pages` environment allows deployments from `main`.
+2. Set the repository Actions variable `ENABLE_STATS_PAGES_DEPLOY` to `true`, then run **Publish statistics and GitHub Pages** manually once. Existing required environment approvals still apply to scheduled jobs. The workflow also runs for pushes to `main` and every six hours at minute 17 UTC. It has no branch write permission and needs no branch protection bypass.
+3. Verify `/stats/`, `/api/stats.json`, and `/api/stats-history.json` on the custom domain. Also check `/funding.json` and `/.well-known/funding-manifest-urls`. The artifact includes the hidden verification file.
+
+The workflow restores its last validated snapshot and history from the Actions cache. If the cache is absent, it restores both public JSON files from the last Pages deployment. A first deployment can start from the checked-in seed. If the published endpoints are only partially available and no cache exists, the run fails to avoid overwriting history. Keep a copy of both JSON files before intentionally resetting both the Pages artifact and Actions cache.
+
+### Optional website active users
+
+Enable the Google Analytics Data API and grant a dedicated service account **Viewer** access to the GA4 property. Configure Google Cloud Workload Identity Federation for this repository’s `main` publishing workflow and allow that identity to impersonate the service account. Set repository Actions variables `GA4_PROPERTY_ID` (numeric GA4 property ID), `GA4_TIME_ZONE` (the property’s IANA time zone), `GA4_WORKLOAD_IDENTITY_PROVIDER` (full provider resource name), and `GA4_SERVICE_ACCOUNT` (service account email). The workflow requests a short-lived Analytics read-only token. Keep service-account keys and access tokens out of the repository. This feature reads an existing aggregate without installing any new tracking. [Google Analytics Data API](https://developers.google.com/analytics/devguides/reporting/data/v1) · [Google’s GitHub Actions authentication setup](https://github.com/google-github-actions/auth#workload-identity-federation)
 
 ## Funding manifest
 

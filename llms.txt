@@ -11,6 +11,9 @@ TracerNest (`tracernest-logger` on npm) is a modern, privacy-first, self-hosted 
 - [Full LLM Context (llms-full.txt)](https://tracernest.info/llms-full.txt): Complete concatenated technical documentation and codebase architecture for LLMs and AI agents.
 - [GitHub Repository](https://github.com/ankit-kumar-khandelwal/tracernest-logger): Open-source repository with source code, documentation, and release notes.
 - [npm Package: tracernest-logger](https://www.npmjs.com/package/tracernest-logger): Official npm package with zero runtime dependencies.
+- [TracerNest Statistics](https://tracernest.info/stats/): Source-linked npm downloads, package version, GitHub metrics, and aggregate website active users when available.
+- [Current Statistics JSON](https://tracernest.info/api/stats.json): Periods, sources, last successful observations, and freshness for each metric group.
+- [Statistics History JSON](https://tracernest.info/api/stats-history.json): Deduplicated dated observations from the same sources.
 - [About TracerNest](https://tracernest.info/about.html): Background, mission, creator biography, and architectural principles.
 - [Contact & Support](https://tracernest.info/contact.html): Direct developer communication, GitHub Discussions #26, and community reviews.
 - [Contribute to TracerNest](https://tracernest.info/contribute.html): Open-source contribution roadmap, good first issues, architectural bounties, and developer workflow guidelines.

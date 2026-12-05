@@ -64,6 +64,12 @@ const server = http.createServer((req, res) => {
 
   if (pathname === '/') {
     pathname = '/index.html';
+  } else if (pathname === '/stats') {
+    res.writeHead(301, { ...SECURITY_HEADERS, Location: '/stats/' + parsedUrl.search });
+    res.end();
+    return;
+  } else if (pathname === '/stats/') {
+    pathname = '/stats/stats.html';
   } else if (pathname !== FUNDING_VERIFICATION_PATH && !path.extname(pathname)) {
     // If no file extension, map to .html if it exists
     if (fs.existsSync(path.join(BASE_DIR, pathname + '.html'))) {
@@ -111,11 +117,13 @@ const server = http.createServer((req, res) => {
     const contentType = pathname === FUNDING_VERIFICATION_PATH
       ? MIME_TYPES['.txt']
       : MIME_TYPES[ext] || 'application/octet-stream';
+    const isStatsJson = pathname === '/api/stats.json' || pathname === '/api/stats-history.json';
 
     const headers = Object.assign({}, SECURITY_HEADERS, {
       'Content-Type': contentType,
       'Content-Length': stats.size,
-      'Cache-Control': ext === '.html' || ext === '.css' || ext === '.js' ? 'no-cache, must-revalidate' : 'public, max-age=86400'
+      'Cache-Control': isStatsJson ? 'public, max-age=300'
+        : ext === '.html' || ext === '.css' || ext === '.js' ? 'no-cache, must-revalidate' : 'public, max-age=86400'
     });
 
     if (safePath === path.join(BASE_DIR, 'index.html') || safePath === path.join(BASE_DIR, 'contact.html')) {

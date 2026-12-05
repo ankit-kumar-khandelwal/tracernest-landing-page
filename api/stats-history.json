@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-05T07:50:11.003Z",
+  "sources": {
+    "npmDownloads": {
+      "name": "npm Downloads API",
+      "url": "https://api.npmjs.org/downloads/range/last-month/tracernest-logger"
+    },
+    "npmVersion": {
+      "name": "npm Registry",
+      "url": "https://registry.npmjs.org/tracernest-logger"
+    },
+    "github": {
+      "name": "GitHub REST API",
+      "url": "https://api.github.com/repos/ankit-kumar-khandelwal/tracernest-logger"
+    },
+    "website": {
+      "name": "Google Analytics 4 Data API",
+      "url": "https://developers.google.com/analytics/devguides/reporting/data/v1"
+    }
+  },
+  "entries": [
+    {
+      "date": "2026-12-03",
+      "metrics": {
+        "npmDownloads": {
+          "lastSuccessAt": "2026-12-05T07:50:11.003Z",
+          "value": {
+            "daily": {
+              "count": 192,
+              "start": "2026-12-03",
+              "end": "2026-12-03"
+            },
+            "weekly": {
+              "count": 2423,
+              "start": "2026-11-27",
+              "end": "2026-12-03"
+            },
+            "monthly": {
+              "count": 8112,
+              "start": "2026-11-04",
+              "end": "2026-12-03"
+            },
+            "total": {
+              "count": 8112,
+              "start": "2026-11-16",
+              "end": "2026-12-03"
+            },
+            "timeZone": "UTC"
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "metrics": {
+        "github": {
+          "lastSuccessAt": "2026-12-05T07:50:11.003Z",
+          "value": {
+            "stars": 7,
+            "forks": 0,
+            "subscribers": 0,
+            "openIssuesAndPullRequests": 0
+          }
+        },
+        "npmVersion": {
+          "lastSuccessAt": "2026-12-05T07:50:11.003Z",
+          "value": {
+            "version": "2.1.2",
+            "firstPublished": "2026-11-16"
+          }
+        }
+      }
+    }
+  ]
+}

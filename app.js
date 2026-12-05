@@ -439,7 +439,6 @@
   // Dynamically Fetch Latest Active Version from NPM Registry
   async function fetchDynamicVersion() {
     const pkgName = 'tracernest-logger';
-    const fallbackRawVersion = '1.9.8';
 
     try {
       const res = await fetch(`https://registry.npmjs.org/${pkgName}/latest`, { cache: 'no-store' });
@@ -465,10 +464,8 @@
         }
       }
     } catch (e) {
-      // Fallback
+      // Preserve the version already published in the HTML.
     }
-
-    applyDynamicVersion(fallbackRawVersion);
   }
 
   // Helper: Set text across matching stat nodes on any page
@@ -478,56 +475,46 @@
     });
   }
 
-  // Fetch Live NPM Download Stats with Accurate Calculation as per Days Launched
+  // Refresh the existing cards from npm without replacing a snapshot on failure.
   async function fetchNpmStats() {
+    const totalCard = document.getElementById('npm-monthly');
+    if (!totalCard) return;
+    const { reportStart, reportEnd, reportCount } = totalCard.dataset;
+    const api = 'https://api.npmjs.org/downloads';
     const pkgName = 'tracernest-logger';
-    const launchStr = '2026-11-16';
-    const launchDate = new Date(`${launchStr}T00:00:00Z`);
-    const now = new Date();
-    const todayStr = now.toISOString().slice(0, 10);
-    const daysSinceLaunch = Math.max(1, Math.round((now.getTime() - launchDate.getTime()) / (1000 * 60 * 60 * 24)));
-
-    let totalDownloads = 0;
-
-    // 1. Fetch total downloads since launch (explicit range first, last-month fallback)
-    const rangeUrls = [
-      `https://api.npmjs.org/downloads/point/${launchStr}:${todayStr}/${pkgName}`,
-      `https://api.npmjs.org/downloads/point/last-month/${pkgName}`
-    ];
-
-    for (const url of rangeUrls) {
-      try {
-        const resTotal = await fetch(url);
-        if (resTotal.ok) {
-          const m = await resTotal.json();
-          if (typeof m.downloads === 'number' && m.downloads > 0) {
-            totalDownloads = m.downloads;
-            applyStatValue('#npm-monthly, [data-npm-monthly]', m.downloads.toLocaleString());
-            break;
-          }
-        }
-      } catch (e) {
-        // Try fallback URL
-      }
-    }
-
-    // 2. Compute accurate Daily Downloads as per days since launch
-    if (totalDownloads > 0) {
-      const dailyCount = Math.round(totalDownloads / daysSinceLaunch);
-      applyStatValue('#npm-daily, [data-npm-daily]', dailyCount.toLocaleString());
-    }
-
-    // 3. Fetch past 7 days (weekly) downloads
+    const dayMs = 86400000;
     try {
-      const resWeekly = await fetch(`https://api.npmjs.org/downloads/point/last-week/${pkgName}`);
-      if (resWeekly.ok) {
-        const w = await resWeekly.json();
-        if (typeof w.downloads === 'number' && w.downloads > 0) {
-          applyStatValue('#npm-weekly, [data-npm-weekly]', w.downloads.toLocaleString());
+      const response = await fetch(`${api}/range/last-month/${pkgName}`);
+      if (!response.ok) return;
+      const { package: reportedPackage, downloads, end } = await response.json();
+      const today = new Date().toISOString().slice(0, 10);
+      if (reportedPackage !== pkgName || !Array.isArray(downloads) || downloads.length !== 30
+        || !/^\d{4}-\d{2}-\d{2}$/.test(end) || end >= today || (reportEnd && end < reportEnd)) return;
+      const endTime = Date.parse(end);
+      const sum = rows => rows.reduce((total, row) => total + row.downloads, 0);
+      if (!Number.isFinite(endTime) || !downloads.every((row, index) =>
+        Number.isSafeInteger(row?.downloads) && row.downloads >= 0
+        && row.day === new Date(endTime - (29 - index) * dayMs).toISOString().slice(0, 10))) return;
+      applyStatValue('#npm-daily, [data-npm-daily]', downloads[29].downloads.toLocaleString());
+      applyStatValue('#npm-weekly, [data-npm-weekly]', sum(downloads.slice(-7)).toLocaleString());
+
+      let total;
+      if (reportStart && reportStart >= downloads[0].day && reportStart <= end) {
+        total = sum(downloads.filter(row => row.day >= reportStart));
+      } else if (reportStart && endTime - Date.parse(reportStart) < 365 * dayMs) {
+        const lifetime = await fetch(`${api}/point/${reportStart}:${end}/${pkgName}`);
+        if (lifetime.ok) {
+          const point = await lifetime.json();
+          if (point.package === pkgName && point.start === reportStart && point.end === end) total = point.downloads;
         }
+      } else if (reportEnd && Date.parse(reportEnd) >= Date.parse(downloads[0].day) - dayMs) {
+        total = Number(reportCount) + sum(downloads.filter(row => row.day > reportEnd));
+      }
+      if (Number.isSafeInteger(total) && total >= 0) {
+        applyStatValue('#npm-monthly, [data-npm-monthly]', total.toLocaleString());
       }
     } catch (e) {
-      // Keep neutral placeholder on network error; never use fabricated counts
+      // Keep the values from the published snapshot.
     }
   }
 
