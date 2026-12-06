@@ -22,7 +22,8 @@
         "wellKnown": "https://tracernest.info/.well-known/funding-manifest-urls"
       },
       "repositoryUrl": {
-        "url": "https://github.com/ankit-kumar-khandelwal/tracernest-logger"
+        "url": "https://github.com/ankit-kumar-khandelwal/tracernest-logger",
+        "wellKnown": "https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/.well-known/funding-manifest-urls"
       },
       "licenses": [
         "spdx:Apache-2.0"

@@ -7,6 +7,10 @@ const origin = 'https://tracernest.info';
 const manifestUrl = origin + '/funding.json';
 const verificationPath = '/.well-known/funding-manifest-urls';
 const verificationUrl = origin + verificationPath;
+const repositorySlug = 'ankit-kumar-khandelwal/tracernest-logger';
+const repositoryUrl = 'https://github.com/' + repositorySlug;
+const repositoryProofUrl = repositoryUrl + '/blob/main' + verificationPath;
+const repositoryProofRawUrl = 'https://raw.githubusercontent.com/' + repositorySlug + '/main' + verificationPath;
 const schemaUrl = 'https://fundingjson.org/schema/v1.1.0.json';
 
 function validatePublicData(value) {
@@ -67,6 +71,10 @@ function validateManifest(manifest) {
     if (new URL(project.webpageUrl.url).origin === origin) {
       assert.equal(project.webpageUrl.wellKnown, verificationUrl);
     }
+    if (project.guid === 'tracernest') {
+      assert.equal(project.repositoryUrl.url, repositoryUrl);
+      assert.equal(project.repositoryUrl.wellKnown, repositoryProofUrl);
+    }
   }
   validatePublicData(manifest);
 
@@ -116,7 +124,8 @@ async function main() {
       fetchEndpoint(manifestUrl, 'application/json', body => {
         assert(isDeepStrictEqual(JSON.parse(body), expected), 'The published manifest differs from funding.json');
       }),
-      fetchEndpoint(verificationUrl, 'text/plain', validateVerification)
+      fetchEndpoint(verificationUrl, 'text/plain', validateVerification),
+      fetchEndpoint(repositoryProofRawUrl, 'text/plain', validateVerification)
     ]);
     for (const result of checks) {
       if (result.status === 'rejected') {
