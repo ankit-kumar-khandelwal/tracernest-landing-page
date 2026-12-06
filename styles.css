@@ -3960,7 +3960,9 @@ a.btn-secondary-outline:hover {
 .launch-badge-wrap a.badge-launch-light,
 .launch-badge-wrap a.badge-launch-dark,
 .launch-badge-wrap a.badge-launchnest,
-.footer-devtool-badge a.badge-launchnest {
+.launch-badge-wrap a.badge-saascity,
+.footer-devtool-badge a.badge-launchnest,
+.footer-devtool-badge a.badge-saascity {
   display: inline-block;
   line-height: 0;
   transition: transform var(--transition-fast), opacity var(--transition-fast), box-shadow var(--transition-fast);
@@ -3969,7 +3971,8 @@ a.btn-secondary-outline:hover {
 }
 
 .launch-badge-wrap a:hover,
-.footer-devtool-badge a.badge-launchnest:hover {
+.footer-devtool-badge a.badge-launchnest:hover,
+.footer-devtool-badge a.badge-saascity:hover {
   transform: translateY(-2px);
   opacity: 0.96;
 }
