@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXGDCY9J38"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EXGDCY9J38');
+  </script>
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+  <!-- Primary SEO Meta Tags -->
+  <title>TracerNest Security Issues &amp; Vulnerability Reporting</title>
+  <meta name="title" content="TracerNest Security Issues &amp; Vulnerability Reporting">
+  <meta name="description" content="Learn how TracerNest uses CodeQL, automated tests, Socket checks, and ongoing security testing. Report vulnerabilities privately to the maintainers.">
+  <meta name="author" content="Ankit Khandelwal">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://tracernest.info/security.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tracernest.info/security.html">
+  <meta property="og:title" content="TracerNest Security Issues &amp; Vulnerability Reporting">
+  <meta property="og:description" content="Learn how TracerNest finds and fixes package vulnerabilities and how to report a security issue privately.">
+  <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="TracerNest">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://tracernest.info/security.html">
+  <meta name="twitter:title" content="TracerNest Security Issues &amp; Vulnerability Reporting">
+  <meta name="twitter:description" content="Learn how TracerNest finds and fixes package vulnerabilities and how to report a security issue privately.">
+  <meta name="twitter:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
+  <meta name="twitter:creator" content="@ankitkhandelwal">
+
+  <!-- Favicon & Stylesheet -->
+  <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
+  <link rel="stylesheet" href="styles.css?v=4.2">
+
+  <!-- Early theme script to prevent flash of wrong theme -->
+  <script>
+    (function() {
+      const saved = localStorage.getItem('tracernest-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Top Announcement & Fast Star Bar -->
+  <aside class="top-announcement-bar" aria-label="Announcement">
+    <div class="container announcement-inner">
+      <div class="announcement-left">
+        <span class="announcement-pill">Community Reviews</span>
+        <span class="announcement-text">Have feedback or review? Share in our <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank" rel="noopener noreferrer" class="announcement-contribute-link">GitHub Discussion #26 &rarr;</a></span>
+      </div>
+      <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="fast-star-btn" title="Star TracerNest on GitHub">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        <span class="star-label">Star on GitHub</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Clean, Minimalist Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-logo" aria-label="TracerNest Home">
+        <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="28" height="28" class="brand-logo-img">
+        <span class="logo-text">Tracer<strong>Nest</strong></span>
+        <!-- Dynamically Fetched Version Badge -->
+        <span class="version-badge" id="nav-version">v1.9.8</span>
+      </a>
+
+      <!-- Streamlined Desktop & Responsive Nav Links -->
+      <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <a href="/#demo" class="nav-link-item">Demo</a>
+        <a href="/#features" class="nav-link-item">Features</a>
+        <a href="/#architecture" class="nav-link-item">Architecture</a>
+        <a href="benchmarks.html" class="nav-link-item">Benchmarks</a>
+        <a href="about.html" class="nav-link-item">About Us</a>
+        <a href="blogs.html" class="nav-link-item">Blogs</a>
+        <a href="security.html" class="nav-link-item active" aria-current="page">Security</a>
+        <a href="contact.html" class="nav-link-item">Contact Us</a>
+        <a href="/#credits" class="nav-link-item">Credits</a>
+        <div class="mobile-nav-footer">
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span>Star on GitHub</span>
+          </a>
+          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary mobile-btn-full">
+            <span>Install tracernest-logger</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Dark / Light Mode Toggle Button -->
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Switch between dark and light theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Star on GitHub Button -->
+        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github btn-nav-star" title="Star on GitHub">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span>Star</span>
+        </a>
+
+        <!-- Install Link -->
+        <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-install-nav" title="View tracernest-logger on NPM">
+          <span>npm install</span>
+        </a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links" title="Menu">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+      <!-- Mobile Backdrop -->
+    <div class="mobile-nav-backdrop" id="mobile-backdrop"></div>
+  </header>
+
+  <main>
+    <section class="subpage-hero" aria-labelledby="security-title">
+      <div class="container">
+        <h1 class="subpage-title" id="security-title">Security Issues</h1>
+        <p class="subpage-subtitle">How we find and fix security issues in <code>tracernest-logger</code>, and how to report a suspected vulnerability privately.</p>
+        <div class="subpage-hero-actions">
+          <a class="btn btn-primary" href="mailto:security@tracernest.online">Report a vulnerability</a>
+          <a class="btn btn-secondary-outline" href="#reporting">What to include in a report</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section section-alt" aria-labelledby="checks-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="checks-title">How we find and fix security issues</h2>
+          <p>We check code changes before release and keep monitoring the package after it ships.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3>CodeQL on every commit and build</h3>
+            <p>We run GitHub CodeQL analysis on every commit and every build to identify potentially vulnerable code before release.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Required automated tests</h3>
+            <p>Automated tests are mandatory in CI. They catch regressions in package behavior and help verify that fixes work.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Required Socket checks</h3>
+            <p>Socket security checks are mandatory in CI. They flag suspicious package behavior and other software supply chain risks for review.</p>
+          </article>
+          <article class="feature-card">
+            <h3>OpenSSF security practices</h3>
+            <p>We follow Open Source Security Foundation (OpenSSF) guidance in our development and maintenance practices.</p>
+            <a href="https://baseline.openssf.org/" class="blog-content-link">Open Source Project Security Baseline <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="feature-card">
+            <h3>Continuous penetration testing</h3>
+            <p>We continuously test <code>tracernest-logger</code> for weaknesses that automated checks may miss. We prioritize the findings and verify fixes through follow-up testing.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Monitoring and security updates</h3>
+            <p>We monitor security alerts, advisories, and incoming reports. When an issue affects the package, we assess its impact, apply fixes or upgrades, and publish security updates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section" id="reporting" aria-labelledby="reporting-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="reporting-title">Report a vulnerability privately</h2>
+          <p>Email <a href="mailto:security@tracernest.online" class="blog-content-link">security@tracernest.online</a> before sharing vulnerability details publicly.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3>What to include</h3>
+            <p>Share the affected package version, runtime and relevant configuration, the behavior you observed, and the potential impact. Include steps to reproduce the issue in a test environment if you have them. Remove secrets and personal data from any logs or screenshots.</p>
+          </article>
+          <article class="feature-card">
+            <h3>What happens next</h3>
+            <p>We review the report, confirm which versions are affected, and prioritize a fix based on impact. We use the private email thread to request details and coordinate disclosure with you.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="24" height="24">
+          <span class="logo-text">Tracer<strong>Nest</strong></span>
+        </div>
+        <p>The zero-dependency, zero-port self-hosted telemetry flight recorder &amp; log vault for Node.js and Laravel 13.</p>
+        <div class="footer-badges">
+          <span class="badge-pill">Apache 2.0 License</span>
+          <span class="badge-pill">Zero Dependencies</span>
+          <span class="badge-pill">Zero Extra Ports</span>
+        </div>
+        <div class="launch-badge-wrap footer-launch-badge">
+          <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener" class="badge-launch-light" aria-label="Established online - Public launch record">
+            <img src="https://websitelaunches.com/badge/tracernest.info.svg" alt="Established online - Public launch record" width="255" height="55">
+          </a>
+          <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener" class="badge-launch-dark" aria-label="Established online - Public launch record">
+            <img src="https://websitelaunches.com/badge/tracernest.info.svg?theme=dark" alt="Established online - Public launch record" width="255" height="55">
+          </a>
+                  <a href="https://devtool.io" target="_blank" rel="noopener" class="devtool-badge"
+            aria-label="Listed on DevTool.io">
+            <span class="devtool-badge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </span>
+            <span class="devtool-badge-text">
+              <span class="devtool-badge-kicker">LISTED ON</span>
+              <span class="devtool-badge-title">DevTool.io</span>
+            </span>
+          </a>
+          <a href="https://launchnest.io/p/tracernest-self-hosted-node-js-logging-library-amp-log-vi" target="_blank"
+            rel="noopener" class="badge-launchnest"
+            aria-label="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Vi on LaunchNest">
+            <img src="https://launchnest.io/badge/tracernest-self-hosted-node-js-logging-library-amp-log-vi.svg?variant=featured"
+              alt="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Vi on LaunchNest" width="220" height="56">
+          </a>
+          <a href="https://saascity.io" target="_blank" rel="noopener nofollow" class="badge-saascity">
+            <img src="https://saascity.io/badges/featured-dark.svg" alt="Featured on SaaSCity" width="150" height="54" loading="lazy">
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="/#demo">Live Demo</a>
+          <a href="/#features">Features</a>
+          <a href="/#comparison">Comparison</a>
+          <a href="benchmarks.html">Benchmarks</a>
+          <a href="about.html">About Us</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="security.html" aria-current="page">Security</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="/#credits">Credits</a>
+          <a href="contribute.html">Contributing</a>
+        </div>
+        <!-- Dedicated Footer-only Country Pages -->
+        <div class="footer-col">
+          <h4>Global Telemetry</h4>
+          <a href="united-states.html">United States 🇺🇸</a>
+          <a href="india.html">India 🇮🇳</a>
+          <a href="netherlands.html">Netherlands 🇳🇱</a>
+          <a href="poland.html">Poland 🇵🇱</a>
+          <a href="canada.html">Canada 🇨🇦</a>
+          <a href="germany.html">Germany 🇩🇪</a>
+          <a href="united-kingdom.html">United Kingdom 🇬🇧</a>
+          <a href="brazil.html">Brazil 🇧🇷</a>
+          <a href="ireland.html">Ireland 🇮🇪</a>
+        </div>
+        <div class="footer-col">
+          <h4>Ecosystem</h4>
+          <a href="laravel-logging-dashboard.html">Laravel Logging Dashboard</a>
+          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer">NPM Registry</a>
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank" rel="noopener noreferrer">Reviews (#26)</a>
+          <a href="llms.txt" target="_blank">llms.txt (AI Docs)</a>
+          <a href="sitemap.xml" target="_blank">Sitemap</a>
+        </div>
+        <div class="footer-col">
+          <h4>Maintainer &amp; Contact</h4>
+          <a href="mailto:ankit@tracernest.online">ankit@tracernest.online</a>
+          <a href="mailto:info@tracernest.online">info@tracernest.online</a>
+          <a href="mailto:support@tracernest.online">support@tracernest.online</a>
+          <a href="mailto:security@tracernest.online">security@tracernest.online</a>
+          <a href="https://www.linkedin.com/in/ankit-khandelwal-3068a9194/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+          <a href="https://github.com/ankit-kumar-khandelwal" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div class="footer-bottom-left">
+          <p>&copy; 2026 Ankit Khandelwal. Released under the Apache 2.0 License.</p>
+          <p style="color: var(--text-dim); font-size: 0.775rem; margin-top: 0.25rem;">Security Hardened &bull; Zero External Ports &bull; 100% Free &amp; Open Source</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client-Side JavaScript -->
+  <script src="app.js?v=4.2"></script>
+</body>
+</html>
