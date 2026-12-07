@@ -68,8 +68,8 @@ const server = http.createServer((req, res) => {
     res.writeHead(301, { ...SECURITY_HEADERS, Location: '/stats/' + parsedUrl.search });
     res.end();
     return;
-  } else if (pathname === '/stats/') {
-    pathname = '/stats/stats.html';
+  } else if (pathname === '/stats/' || pathname === '/stats/stats.html') {
+    pathname = '/stats/index.html';
   } else if (pathname !== FUNDING_VERIFICATION_PATH && !path.extname(pathname)) {
     // If no file extension, map to .html if it exists
     if (fs.existsSync(path.join(BASE_DIR, pathname + '.html'))) {

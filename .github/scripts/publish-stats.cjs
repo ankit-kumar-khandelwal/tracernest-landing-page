@@ -249,7 +249,7 @@ async function main() {
   const [command, root = '.', checkpoint] = process.argv.slice(2);
   assert(['refresh', 'check'].includes(command), 'Usage: publish-stats.cjs refresh|check [site-root] [checkpoint-root]');
   const old = await readState(root);
-  const [home, page] = await Promise.all([read(root, 'index.html'), read(root, 'stats/stats.html')]);
+  const [home, page] = await Promise.all([read(root, 'index.html'), read(root, 'stats/index.html')]);
   if (command === 'check') assert(old, 'No stats snapshots found');
   const prior = command === 'refresh' && checkpoint
     ? await readState(checkpoint) ?? await publishedState() ?? old : old;
@@ -263,7 +263,7 @@ async function main() {
     await Promise.all([
       ...files.map((file, index) => fs.writeFile(path.join(root, 'api', file), json(state[index]))),
       fs.writeFile(path.join(root, 'index.html'), rendered[0]),
-      fs.writeFile(path.join(root, 'stats/stats.html'), rendered[1])
+      fs.writeFile(path.join(root, 'stats/index.html'), rendered[1])
     ]);
   }
   console.log('Validated statistics, history, and static HTML.');

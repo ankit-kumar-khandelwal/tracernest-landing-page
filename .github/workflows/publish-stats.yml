@@ -80,7 +80,7 @@ jobs:
           node .github/scripts/publish-stats.cjs refresh "$site" "$checkpoint"
           node .github/scripts/publish-stats.cjs check "$site"
           node .github/scripts/validate-funding.cjs "$site"
-          cp "$site/stats/stats.html" "$site/stats/index.html"
+          cp "$site/stats/index.html" "$site/stats/stats.html"
           cp "$site"/api/stats*.json "$checkpoint/api/"
       - uses: actions/cache/save@v4
         with:

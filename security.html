@@ -17,7 +17,7 @@
   <!-- Primary SEO Meta Tags -->
   <title>TracerNest Security Issues &amp; Vulnerability Reporting</title>
   <meta name="title" content="TracerNest Security Issues &amp; Vulnerability Reporting">
-  <meta name="description" content="Learn how TracerNest uses CodeQL, automated tests, Socket checks, and ongoing security testing. Report vulnerabilities privately to the maintainers.">
+  <meta name="description" content="See how TracerNest checks every code change, secures captured payloads and dashboard access, and responds to privately reported vulnerabilities.">
   <meta name="author" content="Ankit Khandelwal">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://tracernest.info/security.html">
@@ -42,6 +42,7 @@
   <!-- Favicon & Stylesheet -->
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
   <link rel="stylesheet" href="styles.css?v=4.2">
+  <link rel="stylesheet" href="security.css">
 
   <!-- Early theme script to prevent flash of wrong theme -->
   <script>
@@ -148,69 +149,123 @@
     <div class="mobile-nav-backdrop" id="mobile-backdrop"></div>
   </header>
 
-  <main>
-    <section class="subpage-hero" aria-labelledby="security-title">
-      <div class="container">
-        <h1 class="subpage-title" id="security-title">Security Issues</h1>
-        <p class="subpage-subtitle">How we find and fix security issues in <code>tracernest-logger</code>, and how to report a suspected vulnerability privately.</p>
-        <div class="subpage-hero-actions">
-          <a class="btn btn-primary" href="mailto:security@tracernest.online">Report a vulnerability</a>
-          <a class="btn btn-secondary-outline" href="#reporting">What to include in a report</a>
+  <main class="security-page">
+    <section class="security-hero" aria-labelledby="security-title">
+      <div class="container security-hero-inner">
+        <div>
+          <h1 id="security-title">How TracerNest manages security</h1>
+          <p>We check every code change, test the package for weaknesses, and monitor it after release. See how we protect <code>tracernest-logger</code> and respond when someone finds a problem.</p>
+          <div class="security-actions">
+            <a class="btn btn-primary" href="#reporting">Report a vulnerability</a>
+            <a class="btn btn-secondary-outline" href="#security-process">Explore our security process</a>
+          </div>
         </div>
+        <nav class="security-overview" aria-label="Security page shortcuts">
+          <a href="#security-process">
+            <strong>On every commit and build</strong>
+            <span>GitHub CodeQL analysis</span>
+          </a>
+          <a href="#package-protections">
+            <strong>In your deployment</strong>
+            <span>Encryption and dashboard access controls</span>
+          </a>
+          <a href="#reporting">
+            <strong>When you find a vulnerability</strong>
+            <span>Private reporting and coordinated disclosure</span>
+          </a>
+        </nav>
       </div>
     </section>
 
-    <section class="features-section section-alt" aria-labelledby="checks-title">
+    <section class="section-alt" id="security-process" aria-labelledby="checks-title">
       <div class="container">
-        <div class="section-header">
-          <h2 id="checks-title">How we find and fix security issues</h2>
-          <p>We check code changes before release and keep monitoring the package after it ships.</p>
+        <header class="security-section-heading">
+          <h2 id="checks-title">From code change to security update</h2>
+          <p>Each stage catches a different kind of problem, from vulnerable code in a new commit to issues discovered after release.</p>
+        </header>
+        <div class="security-grid">
+          <article class="security-card">
+            <h3>Check every change</h3>
+            <dl>
+              <dt>GitHub CodeQL</dt>
+              <dd>We analyze every commit and every build for patterns that can lead to vulnerabilities.</dd>
+              <dt>Automated tests</dt>
+              <dd>CI requires the test suite to run. The tests catch regressions and help verify that security fixes keep working.</dd>
+            </dl>
+          </article>
+          <article class="security-card">
+            <h3>Test the package</h3>
+            <dl>
+              <dt>Socket security checks</dt>
+              <dd>Required checks flag suspicious package behavior and other supply chain risks for review. The npm package has zero runtime dependencies, which limits exposure to third-party runtime code.</dd>
+              <dt>Continuous penetration testing</dt>
+              <dd>We test the package regularly to find weaknesses that automated checks can miss. We prioritize findings by impact and retest fixes.</dd>
+            </dl>
+          </article>
+          <article class="security-card">
+            <h3>Monitor and patch releases</h3>
+            <dl>
+              <dt>Monitor for new issues</dt>
+              <dd>We review security alerts, advisories, and private reports to determine which versions and configurations are affected.</dd>
+              <dt>Publish and verify fixes</dt>
+              <dd>We apply fixes or upgrades, verify them with follow-up testing, and publish security updates for affected users.</dd>
+              <dt>Verify where releases came from</dt>
+              <dd>npm provenance lets users trace published packages back to the source repository and build workflow.</dd>
+            </dl>
+          </article>
         </div>
-        <div class="features-grid">
-          <article class="feature-card">
-            <h3>CodeQL on every commit and build</h3>
-            <p>We run GitHub CodeQL analysis on every commit and every build to identify potentially vulnerable code before release.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Required automated tests</h3>
-            <p>Automated tests are mandatory in CI. They catch regressions in package behavior and help verify that fixes work.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Required Socket checks</h3>
-            <p>Socket security checks are mandatory in CI. They flag suspicious package behavior and other software supply chain risks for review.</p>
-          </article>
-          <article class="feature-card">
-            <h3>OpenSSF security practices</h3>
-            <p>We follow Open Source Security Foundation (OpenSSF) guidance in our development and maintenance practices.</p>
-            <a href="https://baseline.openssf.org/" class="blog-content-link">Open Source Project Security Baseline <span aria-hidden="true">&rarr;</span></a>
-          </article>
-          <article class="feature-card">
-            <h3>Continuous penetration testing</h3>
-            <p>We continuously test <code>tracernest-logger</code> for weaknesses that automated checks may miss. We prioritize the findings and verify fixes through follow-up testing.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Monitoring and security updates</h3>
-            <p>We monitor security alerts, advisories, and incoming reports. When an issue affects the package, we assess its impact, apply fixes or upgrades, and publish security updates.</p>
-          </article>
-        </div>
+        <aside class="security-reference" aria-labelledby="standards-title">
+          <div>
+            <h3 id="standards-title">OpenSSF security practices</h3>
+            <p>We use OpenSSF guidance to inform how we maintain the project, review changes, and handle vulnerability reports.</p>
+          </div>
+          <a class="blog-content-link" href="https://baseline.openssf.org/">Open Source Project Security Baseline <span aria-hidden="true">&rarr;</span></a>
+        </aside>
       </div>
     </section>
 
-    <section class="features-section" id="reporting" aria-labelledby="reporting-title">
+    <section id="package-protections" aria-labelledby="protections-title">
       <div class="container">
-        <div class="section-header">
-          <h2 id="reporting-title">Report a vulnerability privately</h2>
-          <p>Email <a href="mailto:security@tracernest.online" class="blog-content-link">security@tracernest.online</a> before sharing vulnerability details publicly.</p>
+        <header class="security-section-heading">
+          <h2 id="protections-title">Protections built into the package</h2>
+          <p>TracerNest includes controls for captured payloads, dashboard access, and network exposure.</p>
+        </header>
+        <div class="security-grid">
+          <article class="security-card">
+            <h3>Encrypt captured payloads</h3>
+            <p>TracerNest uses AES-256-GCM to encrypt captured HTTP request and response bodies with the encryption key you configure.</p>
+          </article>
+          <article class="security-card">
+            <h3>Protect dashboard access</h3>
+            <p>The dashboard hashes passwords with scrypt and unique salts. Login throttling limits repeated attempts by account and IP address. Admin, Developer, and Viewer roles control dashboard permissions.</p>
+          </article>
+          <article class="security-card">
+            <h3>Limit network exposure</h3>
+            <p>When mounted as middleware, the dashboard runs on your existing application port. You can keep the dashboard route behind your existing network access controls.</p>
+          </article>
         </div>
-        <div class="features-grid">
-          <article class="feature-card">
+        <p class="security-source"><a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger#security--privacy">Read the package security and supply chain documentation <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </section>
+
+    <section class="section-alt" id="reporting" aria-labelledby="reporting-title">
+      <div class="container">
+        <div class="security-report">
+          <header>
+            <h2 id="reporting-title">Report a vulnerability privately</h2>
+            <p>Send suspected security issues to our dedicated inbox before sharing details publicly.</p>
+            <a class="btn btn-primary security-email" href="mailto:security@tracernest.online">security@tracernest.online</a>
+          </header>
+          <div class="security-report-details">
             <h3>What to include</h3>
-            <p>Share the affected package version, runtime and relevant configuration, the behavior you observed, and the potential impact. Include steps to reproduce the issue in a test environment if you have them. Remove secrets and personal data from any logs or screenshots.</p>
-          </article>
-          <article class="feature-card">
+            <ul>
+              <li>The affected package version, runtime, and relevant configuration</li>
+              <li>What you observed, the potential impact, and reproduction steps if available</li>
+              <li>Relevant logs or screenshots with secrets and personal data removed</li>
+            </ul>
             <h3>What happens next</h3>
-            <p>We review the report, confirm which versions are affected, and prioritize a fix based on impact. We use the private email thread to request details and coordinate disclosure with you.</p>
-          </article>
+            <p>We review your report, identify affected versions, and prioritize a fix based on impact. We use the private email thread to ask for details and coordinate disclosure with you.</p>
+          </div>
         </div>
       </div>
     </section>
