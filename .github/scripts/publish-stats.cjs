@@ -201,6 +201,7 @@ function renderPage(html, snapshot, history) {
         name: 'TracerNest project statistics',
         description: 'Reported npm downloads, latest npm package version, GitHub repository metrics, and aggregate website active users when available.',
         url: site + '/stats/',
+        license: 'https://opensource.org/licenses/Apache-2.0',
         isAccessibleForFree: true,
         creator: { '@type': 'Person', '@id': site + '/#author', name: 'Ankit Khandelwal' },
         citation: Object.values(sources).map(source => source.url),
