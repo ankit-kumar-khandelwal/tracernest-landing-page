@@ -1,6 +1,10 @@
+.security-page section,
+#dashboard-security {
+  scroll-margin-top: 5rem;
+}
+
 .security-page section {
   padding-block: clamp(3rem, 7vw, 6rem);
-  scroll-margin-top: 5rem;
 }
 
 .security-hero {

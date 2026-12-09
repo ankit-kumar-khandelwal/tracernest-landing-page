@@ -131,14 +131,17 @@
       <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
         <a href="/#demo" class="nav-link-item">Demo</a>
         <a href="/#features" class="nav-link-item">Features</a>
+        <a href="/#architecture" class="nav-link-item">Architecture</a>
         <a href="/#comparison" class="nav-link-item">Comparison</a>
-        <a href="benchmarks.html" class="nav-link-item">Benchmarks</a>
-        <a href="about.html" class="nav-link-item">About Us</a>
-        <a href="blogs.html" class="nav-link-item">Blogs</a>
-        <a href="security.html" class="nav-link-item">Security</a>
-        <a href="contact.html" class="nav-link-item">Contact Us</a>
+        <a href="/laravel-logging-dashboard.html" class="nav-link-item">Laravel</a>
+        <a href="/benchmarks.html" class="nav-link-item">Benchmarks</a>
+        <a href="/stats/" class="nav-link-item">Statistics</a>
+        <a href="/about.html" class="nav-link-item">About Us</a>
+        <a href="/blogs.html" class="nav-link-item">Blogs</a>
+        <a href="/security.html" class="nav-link-item">Security</a>
+        <a href="/contact.html" class="nav-link-item">Contact Us</a>
         <a href="/#credits" class="nav-link-item">Credits</a>
-        <a href="contribute.html" class="nav-link-item active" aria-current="page">Contribute</a>
+        <a href="/contribute.html" class="nav-link-item active" aria-current="page">Contribute</a>
         <div class="mobile-nav-footer">
           <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -221,243 +224,30 @@
         <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
           <div class="badge-subtitle">Open Roadmap &amp; Bounties</div>
           <h2>Open Issues &amp; Contribution Opportunities</h2>
-          <p>Explore complete active tracks, beginner-friendly good first issues, and core architectural enhancements below.</p>
+          <p>Find open issues and contribution opportunities from the TracerNest repository. <a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues?q=is%3Aissue+is%3Aopen">View open issues on GitHub</a>.</p>
         </div>
 
-        <!-- Issue Category Filter Buttons -->
-        <div class="issue-filters-bar" id="issue-filters" role="tablist">
-          <button class="issue-filter-btn active" data-filter="all">All Tracks (8)</button>
-          <button class="issue-filter-btn" data-filter="good-first-issue">Good First Issue (3)</button>
-          <button class="issue-filter-btn" data-filter="storage">Storage Drivers (2)</button>
-          <button class="issue-filter-btn" data-filter="framework">Framework Bridges (2)</button>
-          <button class="issue-filter-btn" data-filter="devops">DevOps &amp; Docs (2)</button>
+        <div class="issue-filters-bar" id="issue-filters" hidden>
+          <label for="issue-label">Filter by GitHub label</label>
+          <select class="issue-filter-select" id="issue-label"></select>
         </div>
+        <p class="issues-status" id="issues-status" role="status"></p>
+        <div class="contribute-tracks-grid" id="issues-grid"></div>
 
-        <!-- Comprehensive Issues Grid -->
-        <div class="contribute-tracks-grid" id="issues-grid">
-          <!-- Issue 1: PostgreSQL & TimescaleDB -->
-          <div class="track-card is-claimed" data-category="storage" data-issue="22">
+        <template id="issue-card-template">
+          <article class="track-card">
             <div class="track-top">
-              <div class="track-icon-box" title="Database Storage Driver">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-              </div>
               <div class="track-pills">
-                <span class="track-pill pill-category">Storage Driver</span>
-                <span class="track-pill pill-difficulty">Intermediate</span>
-                <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/22" target="_blank" rel="noopener noreferrer" class="track-pill pill-issue" title="View Issue #22 on GitHub">#22</a>
-                <span class="track-pill pill-claimed">Issue Claimed by @vishalnawal</span>
+                <span class="track-pill pill-issue"></span>
               </div>
             </div>
-            <h4 class="track-title">PostgreSQL &amp; TimescaleDB Adapter</h4>
-            <p class="track-desc">Extend our zero-dependency SQL layer to support native PostgreSQL connection strings and hypertable partitioning for high-throughput enterprise logs.</p>
+            <h3 class="track-title"></h3>
+            <p class="track-desc" hidden></p>
             <div class="track-meta">
-              <div class="track-tech-tags">
-                <span class="tech-tag">Pure Node.js</span>
-                <span class="tech-tag">SQL Wire</span>
-                <span class="tech-tag">TimescaleDB</span>
-              </div>
-              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/22" target="_blank" rel="noopener noreferrer" class="btn-track-claim is-claimed" title="Issue Claimed by @vishalnawal (Issue #22 on GitHub)">
-                <span>Issue Claimed by @vishalnawal</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </a>
+              <a class="btn-track-claim" target="_blank" rel="noopener noreferrer">View issue on GitHub &nearr;</a>
             </div>
-          </div>
-
-          <!-- Issue 2: NestJS & Hono Adapters -->
-          <div class="track-card is-claimed" data-category="framework good-first-issue" data-issue="23">
-            <div class="track-top">
-              <div class="track-icon-box" title="Framework Middleware">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-              </div>
-              <div class="track-pills">
-                <span class="track-pill pill-category">Framework Bridge</span>
-                <span class="track-pill pill-difficulty">Good First Issue</span>
-                <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/23" target="_blank" rel="noopener noreferrer" class="track-pill pill-issue" title="View Issue #23 on GitHub">#23</a>
-                <span class="track-pill pill-claimed">Issue Claimed by @vishalnawal</span>
-              </div>
-            </div>
-            <h4 class="track-title">NestJS &amp; Hono Middleware Adapters</h4>
-            <p class="track-desc">Build plug-and-play interceptors and middleware wrappers for NestJS and Hono microservices, expanding on TracerNest's native Express and Fastify support.</p>
-            <div class="track-meta">
-              <div class="track-tech-tags">
-                <span class="tech-tag">NestJS</span>
-                <span class="tech-tag">Hono</span>
-                <span class="tech-tag">Interceptors</span>
-              </div>
-              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/23" target="_blank" rel="noopener noreferrer" class="btn-track-claim is-claimed" title="Issue Claimed by @vishalnawal (Issue #23 on GitHub)">
-                <span>Issue Claimed by @vishalnawal</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Issue 3: Real-Time V8 Memory & Event-Loop Widget -->
-          <div class="track-card is-claimed" data-category="framework" data-issue="24">
-            <div class="track-top">
-              <div class="track-icon-box" title="Dashboard UI & Visualizer">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-              </div>
-              <div class="track-pills">
-                <span class="track-pill pill-category">Dashboard UI</span>
-                <span class="track-pill pill-difficulty">Intermediate</span>
-                <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/24" target="_blank" rel="noopener noreferrer" class="track-pill pill-issue" title="View Issue #24 on GitHub">#24</a>
-                <span class="track-pill pill-claimed">Issue Claimed by @vishalnawal</span>
-              </div>
-            </div>
-            <h4 class="track-title">Real-Time V8 Memory &amp; Event-Loop Widget</h4>
-            <p class="track-desc">Add lightweight SVG charts and event-loop lag percentiles (p50/p95/p99) to the embedded console to spot latency spikes before users notice.</p>
-            <div class="track-meta">
-              <div class="track-tech-tags">
-                <span class="tech-tag">Vanilla JS</span>
-                <span class="tech-tag">SVG Charts</span>
-                <span class="tech-tag">V8 Perf</span>
-              </div>
-              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/24" target="_blank" rel="noopener noreferrer" class="btn-track-claim is-claimed" title="Issue Claimed by @vishalnawal (Issue #24 on GitHub)">
-                <span>Issue Claimed by @vishalnawal</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Issue 4: Docker Compose & Helm Production Recipes -->
-          <div class="track-card is-claimed" data-category="devops good-first-issue" data-issue="25">
-            <div class="track-top">
-              <div class="track-icon-box" title="DevOps, K8s & Docker">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-              </div>
-              <div class="track-pills">
-                <span class="track-pill pill-category">DevOps &amp; Docs</span>
-                <span class="track-pill pill-difficulty">Beginner Friendly</span>
-                <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/25" target="_blank" rel="noopener noreferrer" class="track-pill pill-issue" title="View Issue #25 on GitHub">#25</a>
-                <span class="track-pill pill-claimed">Issue Claimed by @vishalnawal</span>
-              </div>
-            </div>
-            <h4 class="track-title">Docker Compose &amp; Helm Production Recipes</h4>
-            <p class="track-desc">Contribute battle-tested cluster configurations, Docker sidecars, and automated throughput benchmark scripts for 50k+ logs/sec.</p>
-            <div class="track-meta">
-              <div class="track-tech-tags">
-                <span class="tech-tag">Docker</span>
-                <span class="tech-tag">Helm</span>
-                <span class="tech-tag">Kubernetes</span>
-              </div>
-              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/25" target="_blank" rel="noopener noreferrer" class="btn-track-claim is-claimed" title="Issue Claimed by @vishalnawal (Issue #25 on GitHub)">
-                <span>Issue Claimed by @vishalnawal</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Issue 5: Discussion & Review RFC #26 -->
-          <div class="track-card" data-category="devops">
-            <div class="track-top">
-              <div class="track-icon-box" title="Community RFC">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-              </div>
-              <div class="track-pills">
-                <span class="track-pill pill-category">RFC &amp; Review</span>
-                <span class="track-pill pill-difficulty">Open Discussion</span>
-                <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank" rel="noopener noreferrer" class="track-pill pill-issue" title="View Discussion #26 on GitHub">#26</a>
-              </div>
-            </div>
-            <h4 class="track-title">Community Review &amp; Telemetry Feedback RFC</h4>
-            <p class="track-desc">Share your production experience, propose custom storage adapters, or provide testimonials in our official GitHub Discussion thread.</p>
-            <div class="track-meta">
-              <div class="track-tech-tags">
-                <span class="tech-tag">User Feedback</span>
-                <span class="tech-tag">Architecture</span>
-                <span class="tech-tag">RFC</span>
-              </div>
-              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank" rel="noopener noreferrer" class="btn-track-claim" title="Join GitHub Discussion #26">
-                <span>Join RFC #26</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Issue 6: NDJSON Cold-Storage Log Exporter (#45) -->
-          <div class="track-card is-claimed" data-category="storage" data-issue="45">
-            <div class="track-top">
-              <div class="track-icon-box" title="Data Pipeline">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
-              </div>
-              <div class="track-pills">
-                <span class="track-pill pill-category">Data Pipeline</span>
-                <span class="track-pill pill-difficulty">Intermediate</span>
-                <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/45" target="_blank" rel="noopener noreferrer" class="track-pill pill-issue" title="View Issue #45 on GitHub">#45</a>
-                <span class="track-pill pill-claimed">Issue Claimed by @vishalnawal</span>
-              </div>
-            </div>
-            <h4 class="track-title">Streaming NDJSON Archival &amp; Log Compaction</h4>
-            <p class="track-desc">Implement a zero-dependency daily log compaction script that streams expired SQLite records into gzip-compressed newline-delimited JSON for long-term audit storage.</p>
-            <div class="track-meta">
-              <div class="track-tech-tags">
-                <span class="tech-tag">Node Streams</span>
-                <span class="tech-tag">Zlib</span>
-                <span class="tech-tag">Compaction</span>
-              </div>
-              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/45" target="_blank" rel="noopener noreferrer" class="btn-track-claim is-claimed" title="Issue Claimed by @vishalnawal (Issue #45 on GitHub)">
-                <span>Issue Claimed by @vishalnawal</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Issue 7: W3C Trace Context & Baggage Headers (#46) -->
-          <div class="track-card is-claimed" data-category="framework" data-issue="46">
-            <div class="track-top">
-              <div class="track-icon-box" title="Distributed Tracing">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-              </div>
-              <div class="track-pills">
-                <span class="track-pill pill-category">Distributed Tracing</span>
-                <span class="track-pill pill-difficulty">Intermediate</span>
-                <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/46" target="_blank" rel="noopener noreferrer" class="track-pill pill-issue" title="View Issue #46 on GitHub">#46</a>
-                <span class="track-pill pill-claimed">Issue Claimed by @vishalnawal</span>
-              </div>
-            </div>
-            <h4 class="track-title">OpenTelemetry W3C Trace Context &amp; Baggage</h4>
-            <p class="track-desc">Add support for W3C <code>traceparent</code>, <code>tracestate</code>, and baggage header serialization to enable seamless distributed tracing across polyglot microservice boundaries.</p>
-            <div class="track-meta">
-              <div class="track-tech-tags">
-                <span class="tech-tag">W3C Tracing</span>
-                <span class="tech-tag">Baggage</span>
-                <span class="tech-tag">OTel Interop</span>
-              </div>
-              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/46" target="_blank" rel="noopener noreferrer" class="btn-track-claim is-claimed" title="Issue Claimed by @vishalnawal (Issue #46 on GitHub)">
-                <span>Issue Claimed by @vishalnawal</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Issue 8: TypeScript Type Definitions (#47) -->
-          <div class="track-card is-claimed" data-category="devops good-first-issue" data-issue="47">
-            <div class="track-top">
-              <div class="track-icon-box" title="TypeScript Ergonomics">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-              </div>
-              <div class="track-pills">
-                <span class="track-pill pill-category">Developer Ergonomics</span>
-                <span class="track-pill pill-difficulty">Good First Issue</span>
-                <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/47" target="_blank" rel="noopener noreferrer" class="track-pill pill-issue" title="View Issue #47 on GitHub">#47</a>
-                <span class="track-pill pill-claimed">Issue Claimed by @vishalnawal</span>
-              </div>
-            </div>
-            <h4 class="track-title">Comprehensive TypeScript Definitions (<code>index.d.ts</code>)</h4>
-            <p class="track-desc">Expand TypeScript type definitions for all logger methods, Express/Fastify middleware options, database configuration dictionaries, and custom storage adapters.</p>
-            <div class="track-meta">
-              <div class="track-tech-tags">
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">index.d.ts</span>
-                <span class="tech-tag">Autocomplete</span>
-              </div>
-              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/47" target="_blank" rel="noopener noreferrer" class="btn-track-claim is-claimed" title="Issue Claimed by @vishalnawal (Issue #47 on GitHub)">
-                <span>Issue Claimed by @vishalnawal</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </a>
-            </div>
-          </div>
-        </div>
+          </article>
+        </template>
       </div>
     </section>
 
@@ -726,27 +516,6 @@ npm run build</pre>
     </div>
   </aside>
 
-  <script src="app.js?v=4.2"></script>
-  <script>
-    // Issue filter tab switching
-    document.addEventListener('DOMContentLoaded', () => {
-      const filterBtns = document.querySelectorAll('.issue-filter-btn');
-      const cards = document.querySelectorAll('#issues-grid .track-card');
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const filter = btn.getAttribute('data-filter');
-          cards.forEach(card => {
-            if (filter === 'all' || card.getAttribute('data-category').includes(filter)) {
-              card.style.display = 'flex';
-            } else {
-              card.style.display = 'none';
-            }
-          });
-        });
-      });
-    });
-  </script>
+  <script src="app.js?v=4.4"></script>
 </body>
 </html>

@@ -985,6 +985,7 @@
           mobileBackdrop.classList.add('open');
         }
         document.body.style.overflow = 'hidden';
+        navLinks?.querySelector('.nav-link-item')?.focus();
       }
     }
 
@@ -1009,6 +1010,7 @@
       if (e.key === 'Escape') {
         if (navLinks && navLinks.classList.contains('open')) {
           closeMobileMenu();
+          mobileMenuToggle?.focus();
         }
         if (logModal && logModal.style.display === 'flex') {
           closeModal();
@@ -1017,7 +1019,7 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 960 && navLinks && navLinks.classList.contains('open')) {
+      if (!window.matchMedia('(max-width: 1140px)').matches && navLinks?.classList.contains('open')) {
         closeMobileMenu();
       }
     });
@@ -1546,133 +1548,101 @@
   }
 
 
-  // Sync GitHub issue status on contribute.html (marks Done/closed issues as "Issue Claimed")
-  async function syncContributeIssues() {
-    const issuesGrid = document.getElementById('issues-grid');
-    if (!issuesGrid) return;
-
-    const issueCards = issuesGrid.querySelectorAll('.track-card[data-issue]');
-    if (!issueCards.length) return;
-
-    const checkIconSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-    const arrowIconSvg = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>';
+  async function loadContributeIssues(issuesGrid) {
+    const template = document.getElementById('issue-card-template');
+    const filters = document.getElementById('issue-filters');
+    const labelFilter = document.getElementById('issue-label');
+    const status = document.getElementById('issues-status');
+    const repository = 'ankit-kumar-khandelwal/tracernest-logger';
+    const api = 'https://api.github.com/repos/' + repository + '/issues';
+    const issues = new Map();
+    status.textContent = 'Loading open issues from GitHub?';
+    issuesGrid.setAttribute('aria-busy', 'true');
 
     try {
-      const res = await fetch('https://api.github.com/repos/ankit-kumar-khandelwal/tracernest-logger/issues?state=all&per_page=100');
-      if (!res.ok) return;
-      const items = await res.json();
-      if (!Array.isArray(items)) return;
+      let page = 1;
+      let hasNextPage;
+      do {
+        const response = await fetch(api + '?state=open&per_page=100&page=' + page, {
+          headers: { Accept: 'application/vnd.github.text+json' },
+          cache: 'no-cache',
+          signal: AbortSignal.timeout(10000)
+        });
+        if (!response.ok) throw new Error('GitHub issues request failed');
+        const items = await response.json();
+        if (!Array.isArray(items)) throw new Error('Invalid GitHub issues response');
 
-      const issueMap = new Map();
-      items.forEach((item) => {
-        if (!item.pull_request && typeof item.number === 'number') {
-          issueMap.set(item.number, item);
+        for (const issue of items) {
+          if (issue.state === 'open' && !issue.pull_request && Number.isInteger(issue.number)) {
+            issues.set(issue.number, issue);
+          }
         }
+        hasNextPage = response.headers.get('link')?.includes('rel="next"');
+        page += 1;
+      } while (hasNextPage);
+
+      const labelCounts = new Map();
+      const cards = [];
+      const fragment = document.createDocumentFragment();
+
+      for (const issue of issues.values()) {
+        const card = template.content.firstElementChild.cloneNode(true);
+        const pills = card.querySelector('.track-pills');
+        const link = card.querySelector('.btn-track-claim');
+        const description = card.querySelector('.track-desc');
+        const labels = new Set(issue.labels.map(label => label.name));
+        const assignees = issue.assignees.map(assignee => '@' + assignee.login);
+        const excerpt = (issue.body_text ?? issue.body ?? '').replace(/\s+/g, ' ').trim();
+
+        card.querySelector('.pill-issue').textContent = '#' + issue.number;
+        card.querySelector('.track-title').textContent = issue.title;
+        description.textContent = excerpt.length > 240 ? excerpt.slice(0, 240).trimEnd() + '?' : excerpt;
+        description.hidden = !excerpt;
+        link.href = 'https://github.com/' + repository + '/issues/' + issue.number;
+        link.setAttribute('aria-label', 'View issue #' + issue.number + ' on GitHub');
+
+        for (const label of labels) {
+          const pill = document.createElement('span');
+          pill.className = 'track-pill pill-category';
+          pill.textContent = label;
+          pills.append(pill);
+          labelCounts.set(label, (labelCounts.get(label) ?? 0) + 1);
+        }
+
+        if (assignees.length) {
+          const assigned = document.createElement('span');
+          assigned.className = 'track-pill pill-claimed';
+          assigned.textContent = 'Assigned to ' + assignees.join(', ');
+          card.classList.add('is-claimed');
+          card.querySelector('.track-meta').prepend(assigned);
+        }
+
+        cards.push({ card, labels });
+        fragment.append(card);
+      }
+
+      labelFilter.append(new Option('All open issues (' + issues.size + ')', ''));
+      for (const [label, count] of [...labelCounts].sort(([a], [b]) => a.localeCompare(b))) {
+        labelFilter.append(new Option(label + ' (' + count + ')', label));
+      }
+      labelFilter.addEventListener('change', () => {
+        const label = labelFilter.value;
+        for (const { card, labels } of cards) {
+          card.hidden = Boolean(label) && !labels.has(label);
+        }
+        const count = label ? labelCounts.get(label) : issues.size;
+        status.textContent = count + (count === 1 ? ' open issue' : ' open issues');
       });
 
-      for (const card of issueCards) {
-        const issueNum = Number(card.getAttribute('data-issue'));
-        const issue = issueMap.get(issueNum);
-        if (!issue) continue;
-
-        const isDone =
-          issue.state === 'closed' ||
-          issue.state_reason === 'completed' ||
-          (Array.isArray(issue.labels) &&
-            issue.labels.some((lbl) => /^(done|claimed|completed|resolved)$/i.test(lbl.name || '')));
-
-        const pillsWrap = card.querySelector('.track-pills');
-        const claimBtn = card.querySelector('.btn-track-claim');
-        const existingClaimedPill = card.querySelector('.pill-claimed');
-
-        if (isDone) {
-          let assignees = Array.isArray(issue.assignees)
-            ? issue.assignees.map((a) => a && a.login).filter(Boolean)
-            : [];
-          if (!assignees.length && issue.assignee && issue.assignee.login) {
-            assignees = [issue.assignee.login];
-          }
-          if (!assignees.length) {
-            try {
-              const tlRes = await fetch(
-                `https://api.github.com/repos/ankit-kumar-khandelwal/tracernest-logger/issues/${issueNum}/timeline?per_page=100`,
-                { headers: { Accept: 'application/vnd.github+json' } }
-              );
-              if (tlRes.ok) {
-                const timeline = await tlRes.json();
-                if (Array.isArray(timeline)) {
-                  const mergedPrAuthors = [];
-                  const referencedAuthors = [];
-                  for (const ev of timeline) {
-                    const prInfo = ev && ev.source && ev.source.issue && ev.source.issue.pull_request;
-                    const prUser = ev && ev.source && ev.source.issue && ev.source.issue.user && ev.source.issue.user.login;
-                    if (ev && ev.event === 'cross-referenced' && prInfo && prUser) {
-                      if (prInfo.merged_at) {
-                        if (!mergedPrAuthors.includes(prUser)) mergedPrAuthors.push(prUser);
-                      } else if (!referencedAuthors.includes(prUser)) {
-                        referencedAuthors.push(prUser);
-                      }
-                    } else if (ev && ev.event === 'referenced' && ev.actor && ev.actor.login) {
-                      if (!referencedAuthors.includes(ev.actor.login)) referencedAuthors.push(ev.actor.login);
-                    }
-                  }
-                  if (mergedPrAuthors.length) {
-                    assignees = mergedPrAuthors;
-                  } else if (referencedAuthors.length) {
-                    assignees = referencedAuthors;
-                  }
-                }
-              }
-            } catch {}
-          }
-
-          if (!assignees.length) {
-            try {
-              const singleRes = await fetch(`https://api.github.com/repos/ankit-kumar-khandelwal/tracernest-logger/issues/${issueNum}`);
-              if (singleRes.ok) {
-                const singleIssue = await singleRes.json();
-                if (singleIssue && singleIssue.closed_by && singleIssue.closed_by.login) {
-                  assignees = [singleIssue.closed_by.login];
-                }
-              }
-            } catch {}
-          }
-
-          const staticClaimedText = existingClaimedPill ? existingClaimedPill.textContent.trim() : '';
-          const claimedText = assignees.length
-            ? `Issue Claimed by @${assignees.join(', @')}`
-            : (staticClaimedText && staticClaimedText.startsWith('Issue Claimed by @') ? staticClaimedText : 'Issue Claimed');
-
-          card.classList.add('is-claimed');
-          if (pillsWrap) {
-            const pill = existingClaimedPill || document.createElement('span');
-            pill.className = 'track-pill pill-claimed';
-            pill.textContent = claimedText;
-            if (!existingClaimedPill) pillsWrap.appendChild(pill);
-          }
-          if (claimBtn) {
-            claimBtn.classList.add('is-claimed');
-            claimBtn.setAttribute('title', `${claimedText} (Issue #${issueNum} on GitHub)`);
-            claimBtn.setAttribute('aria-label', claimedText);
-            claimBtn.textContent = '';
-            const spanEl = document.createElement('span');
-            spanEl.textContent = claimedText;
-            claimBtn.appendChild(spanEl);
-            claimBtn.insertAdjacentHTML('beforeend', checkIconSvg);
-          }
-        } else {
-          card.classList.remove('is-claimed');
-          if (existingClaimedPill) existingClaimedPill.remove();
-          if (claimBtn) {
-            claimBtn.classList.remove('is-claimed');
-            claimBtn.setAttribute('title', `Claim Issue #${issueNum} on GitHub`);
-            claimBtn.setAttribute('aria-label', `Claim Issue #${issueNum}`);
-            claimBtn.innerHTML = `<span>Claim Issue #${issueNum}</span>${arrowIconSvg}`;
-          }
-        }
-      }
+      issuesGrid.replaceChildren(fragment);
+      filters.hidden = !labelCounts.size;
+      status.textContent = issues.size
+        ? issues.size + (issues.size === 1 ? ' open issue' : ' open issues')
+        : 'There are no open issues in the TracerNest repository.';
     } catch {
-      // Silent fallback to static HTML state on network/rate-limit errors
+      status.textContent = 'Could not load open issues. Use the GitHub link above to view them.';
+    } finally {
+      issuesGrid.removeAttribute('aria-busy');
     }
   }
 
@@ -1689,9 +1659,8 @@
     if (document.getElementById('contributors-grid')) {
       fetchContributors();
     }
-    if (document.getElementById('issues-grid')) {
-      syncContributeIssues();
-    }
+    const issuesGrid = document.getElementById('issues-grid');
+    if (issuesGrid) loadContributeIssues(issuesGrid);
     if (document.getElementById('credits-grid')) {
       fetchCredits();
     }

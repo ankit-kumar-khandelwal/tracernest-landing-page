@@ -15,9 +15,9 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
   <!-- Primary SEO Meta Tags -->
-  <title>TracerNest Security Issues &amp; Vulnerability Reporting</title>
-  <meta name="title" content="TracerNest Security Issues &amp; Vulnerability Reporting">
-  <meta name="description" content="See how TracerNest checks every code change, secures captured payloads and dashboard access, and responds to privately reported vulnerabilities.">
+  <title>TracerNest Security | Dashboard Login &amp; RBAC</title>
+  <meta name="title" content="TracerNest Security | Dashboard Login &amp; RBAC">
+  <meta name="description" content="Learn how TracerNest protects its self-hosted logging dashboard with user login and role-based access control (RBAC), and how to report a vulnerability privately.">
   <meta name="author" content="Ankit Khandelwal">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://tracernest.info/security.html">
@@ -25,8 +25,8 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tracernest.info/security.html">
-  <meta property="og:title" content="TracerNest Security Issues &amp; Vulnerability Reporting">
-  <meta property="og:description" content="Learn how TracerNest finds and fixes package vulnerabilities and how to report a security issue privately.">
+  <meta property="og:title" content="TracerNest Security | Dashboard Login &amp; RBAC">
+  <meta property="og:description" content="Learn how TracerNest protects its self-hosted logging dashboard with user login and role-based access control (RBAC), and how to report a vulnerability privately.">
   <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="TracerNest">
@@ -34,14 +34,14 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://tracernest.info/security.html">
-  <meta name="twitter:title" content="TracerNest Security Issues &amp; Vulnerability Reporting">
-  <meta name="twitter:description" content="Learn how TracerNest finds and fixes package vulnerabilities and how to report a security issue privately.">
+  <meta name="twitter:title" content="TracerNest Security | Dashboard Login &amp; RBAC">
+  <meta name="twitter:description" content="Learn how TracerNest protects its self-hosted logging dashboard with user login and role-based access control (RBAC), and how to report a vulnerability privately.">
   <meta name="twitter:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
   <meta name="twitter:creator" content="@ankitkhandelwal">
 
   <!-- Favicon & Stylesheet -->
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
-  <link rel="stylesheet" href="styles.css?v=4.2">
+  <link rel="stylesheet" href="styles.css?v=4.3">
   <link rel="stylesheet" href="security.css">
 
   <!-- Early theme script to prevent flash of wrong theme -->
@@ -86,12 +86,16 @@
         <a href="/#demo" class="nav-link-item">Demo</a>
         <a href="/#features" class="nav-link-item">Features</a>
         <a href="/#architecture" class="nav-link-item">Architecture</a>
-        <a href="benchmarks.html" class="nav-link-item">Benchmarks</a>
-        <a href="about.html" class="nav-link-item">About Us</a>
-        <a href="blogs.html" class="nav-link-item">Blogs</a>
-        <a href="security.html" class="nav-link-item active" aria-current="page">Security</a>
-        <a href="contact.html" class="nav-link-item">Contact Us</a>
+        <a href="/#comparison" class="nav-link-item">Comparison</a>
+        <a href="/laravel-logging-dashboard.html" class="nav-link-item">Laravel</a>
+        <a href="/benchmarks.html" class="nav-link-item">Benchmarks</a>
+        <a href="/stats/" class="nav-link-item">Statistics</a>
+        <a href="/about.html" class="nav-link-item">About Us</a>
+        <a href="/blogs.html" class="nav-link-item">Blogs</a>
+        <a href="/security.html" class="nav-link-item active" aria-current="page">Security</a>
+        <a href="/contact.html" class="nav-link-item">Contact Us</a>
         <a href="/#credits" class="nav-link-item">Credits</a>
+        <a href="/contribute.html" class="nav-link-item">Contribute</a>
         <div class="mobile-nav-footer">
           <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
@@ -153,8 +157,8 @@
     <section class="security-hero" aria-labelledby="security-title">
       <div class="container security-hero-inner">
         <div>
-          <h1 id="security-title">How TracerNest manages security</h1>
-          <p>We check every code change, test the package for weaknesses, and monitor it after release. See how we protect <code>tracernest-logger</code> and respond when someone finds a problem.</p>
+          <h1 id="security-title">TracerNest security</h1>
+          <p>See how TracerNest protects your self-hosted logging dashboard with user login and role-based access control (RBAC), checks code for vulnerabilities, and handles private security reports.</p>
           <div class="security-actions">
             <a class="btn btn-primary" href="#reporting">Report a vulnerability</a>
             <a class="btn btn-secondary-outline" href="#security-process">Explore our security process</a>
@@ -165,9 +169,9 @@
             <strong>On every commit and build</strong>
             <span>GitHub CodeQL analysis</span>
           </a>
-          <a href="#package-protections">
-            <strong>In your deployment</strong>
-            <span>Encryption and dashboard access controls</span>
+          <a href="#dashboard-security">
+            <strong>Dashboard security</strong>
+            <span>User authentication and role-based permissions</span>
           </a>
           <a href="#reporting">
             <strong>When you find a vulnerability</strong>
@@ -235,9 +239,14 @@
             <h3>Encrypt captured payloads</h3>
             <p>TracerNest uses AES-256-GCM to encrypt captured HTTP request and response bodies with the encryption key you configure.</p>
           </article>
-          <article class="security-card">
-            <h3>Protect dashboard access</h3>
-            <p>The dashboard hashes passwords with scrypt and unique salts. Login throttling limits repeated attempts by account and IP address. Admin, Developer, and Viewer roles control dashboard permissions.</p>
+          <article class="security-card" id="dashboard-security">
+            <h3>Dashboard login and role-based access control</h3>
+            <dl>
+              <dt>User authentication</dt>
+              <dd>Users sign in to access the dashboard. TracerNest hashes passwords with scrypt and unique salts and limits repeated login attempts by account and IP address.</dd>
+              <dt>Role-based access control (RBAC)</dt>
+              <dd>Once users sign in, their assigned Admin, Developer, or Viewer role determines what they can see and do across the dashboard.</dd>
+            </dl>
           </article>
           <article class="security-card">
             <h3>Limit network exposure</h3>
@@ -377,6 +386,6 @@
   </footer>
 
   <!-- Client-Side JavaScript -->
-  <script src="app.js?v=4.2"></script>
+  <script src="app.js?v=4.3"></script>
 </body>
 </html>

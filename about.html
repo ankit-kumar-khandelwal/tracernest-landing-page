@@ -17,7 +17,7 @@
   <!-- Primary SEO Meta Tags -->
   <title>About TracerNest: Self-Hosted Node.js &amp; Laravel Logging</title>
   <meta name="title" content="About TracerNest: Self-Hosted Node.js &amp; Laravel Logging">
-  <meta name="description" content="Learn about TracerNest: zero-dependency, zero-port self-hosted observability and AES-256-GCM encrypted logging for Node.js and Laravel 13.">
+  <meta name="description" content="TracerNest is an open-source, self-hosted logging tool for Node.js and Laravel 13 with encrypted logs and a dashboard with user login and role-based access control.">
   <meta name="author" content="Ankit Khandelwal">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://tracernest.info/about.html">
@@ -26,8 +26,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tracernest.info/about.html">
   <meta property="og:title" content="About TracerNest: Self-Hosted Node.js &amp; Laravel Logging">
-  <meta property="og:description" content="Open-source, self-hosted Node.js and Laravel 13 telemetry with native AES-256-GCM encryption, zero extra ports, and zero runtime dependencies.">
-  <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-banner.png">
+  <meta property="og:description" content="TracerNest is an open-source, self-hosted logging tool for Node.js and Laravel 13 with encrypted logs and a dashboard with user login and role-based access control.">
+  <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="TracerNest">
 
@@ -35,13 +35,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://tracernest.info/about.html">
   <meta name="twitter:title" content="About TracerNest: Self-Hosted Node.js &amp; Laravel Logging">
-  <meta name="twitter:description" content="Zero-port, zero-dependency self-hosted telemetry flight recorder &amp; AES-256-GCM log vault for Node.js &amp; Laravel 13. Active adoption across US, India, Netherlands, Poland, Canada, Germany, UK, Brazil, Ireland.">
-  <meta name="twitter:image" content="https://tracernest.info/assets/tracernest-logger-banner.png">
+  <meta name="twitter:description" content="TracerNest is an open-source, self-hosted logging tool for Node.js and Laravel 13 with encrypted logs and a dashboard with user login and role-based access control.">
+  <meta name="twitter:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
   <meta name="twitter:creator" content="@ankitkhandelwal">
 
   <!-- Favicon & Stylesheet -->
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
-  <link rel="stylesheet" href="styles.css?v=4.2">
+  <link rel="stylesheet" href="styles.css?v=4.3">
 
   <!-- Early theme script to prevent flash of wrong theme -->
   <script>
@@ -83,7 +83,7 @@
         "@id": "https://tracernest.info/about.html#webpage",
         "url": "https://tracernest.info/about.html",
         "name": "About TracerNest - Open-Source Zero-Port Telemetry & Encrypted Log Vault",
-        "description": "Detailed background, package descriptions, engineering philosophy, and architecture for TracerNest open-source telemetry engine.",
+        "description": "Learn how TracerNest delivers self-hosted logging for Node.js and Laravel 13, including encrypted logs, dashboard login, and role-based access control (RBAC).",
         "isPartOf": { "@id": "https://tracernest.info/#website" },
         "author": { "@id": "https://tracernest.info/#author" }
       },
@@ -136,14 +136,17 @@
       <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
         <a href="/#demo" class="nav-link-item">Demo</a>
         <a href="/#features" class="nav-link-item">Features</a>
+        <a href="/#architecture" class="nav-link-item">Architecture</a>
         <a href="/#comparison" class="nav-link-item">Comparison</a>
-        <a href="benchmarks.html" class="nav-link-item">Benchmarks</a>
-        <a href="about.html" class="nav-link-item active" aria-current="page">About Us</a>
-        <a href="blogs.html" class="nav-link-item">Blogs</a>
-        <a href="security.html" class="nav-link-item">Security</a>
-        <a href="contact.html" class="nav-link-item">Contact Us</a>
+        <a href="/laravel-logging-dashboard.html" class="nav-link-item">Laravel</a>
+        <a href="/benchmarks.html" class="nav-link-item">Benchmarks</a>
+        <a href="/stats/" class="nav-link-item">Statistics</a>
+        <a href="/about.html" class="nav-link-item active" aria-current="page">About Us</a>
+        <a href="/blogs.html" class="nav-link-item">Blogs</a>
+        <a href="/security.html" class="nav-link-item">Security</a>
+        <a href="/contact.html" class="nav-link-item">Contact Us</a>
         <a href="/#credits" class="nav-link-item">Credits</a>
-        <a href="contribute.html" class="nav-link-item">Contribute</a>
+        <a href="/contribute.html" class="nav-link-item">Contribute</a>
         <div class="mobile-nav-footer">
           <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -393,6 +396,10 @@
               <li>
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span><strong>Embedded Real-Time Dashboard:</strong> Built-in live streaming, instant regex search, level filters, latency breakdown, memory telemetry, and payload inspector.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Dashboard login and role-based access control (RBAC).</strong> Team members sign in with individual accounts and use the self-hosted logging dashboard with the permissions assigned to their Admin, Developer, or Viewer role. <a class="blog-content-link" href="security.html#dashboard-security">Explore dashboard security <span aria-hidden="true">&rarr;</span></a></span>
               </li>
             </ul>
             <div class="pkg-footer">
@@ -703,6 +710,6 @@
   </aside>
 
   <!-- Client-Side JavaScript -->
-  <script src="app.js?v=4.2"></script>
+  <script src="app.js?v=4.3"></script>
 </body>
 </html>
