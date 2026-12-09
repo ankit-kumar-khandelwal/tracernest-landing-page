@@ -954,8 +954,14 @@
       });
     });
 
-    // Mobile Navigation Menu Toggle & Handlers
+    function closeNavGroups() {
+      navLinks?.querySelectorAll('.nav-group[open]').forEach(group => {
+        group.open = false;
+      });
+    }
+
     function closeMobileMenu() {
+      closeNavGroups();
       if (mobileMenuToggle) {
         mobileMenuToggle.classList.remove('open');
         mobileMenuToggle.setAttribute('aria-expanded', 'false');
@@ -985,7 +991,7 @@
           mobileBackdrop.classList.add('open');
         }
         document.body.style.overflow = 'hidden';
-        navLinks?.querySelector('.nav-link-item')?.focus();
+        navLinks?.querySelector('summary')?.focus();
       }
     }
 
@@ -1000,15 +1006,21 @@
       mobileBackdrop.addEventListener('click', closeMobileMenu);
     }
 
-    if (navLinks) {
-      navLinks.querySelectorAll('.nav-link-item').forEach((link) => {
-        link.addEventListener('click', closeMobileMenu);
-      });
-    }
+    navLinks?.addEventListener('click', event => {
+      if (event.target.closest('.nav-link-item')) closeMobileMenu();
+    });
+
+    document.addEventListener('click', event => {
+      if (!navLinks?.contains(event.target)) closeNavGroups();
+    });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (navLinks && navLinks.classList.contains('open')) {
+        const openGroup = navLinks?.querySelector('.nav-group[open]');
+        if (openGroup) {
+          openGroup.open = false;
+          openGroup.querySelector('summary').focus();
+        } else if (navLinks?.classList.contains('open')) {
           closeMobileMenu();
           mobileMenuToggle?.focus();
         }
@@ -1019,9 +1031,7 @@
     });
 
     window.addEventListener('resize', () => {
-      if (!window.matchMedia('(max-width: 1140px)').matches && navLinks?.classList.contains('open')) {
-        closeMobileMenu();
-      }
+      if (!window.matchMedia('(max-width: 1140px)').matches && navLinks?.classList.contains('open')) closeMobileMenu();
     });
 
     // Theme Toggle Handler
@@ -1548,102 +1558,134 @@
   }
 
 
+  async function fetchContributeIssues(repository) {
+    const issues = new Map();
+    const api = 'https://api.github.com/repos/' + repository + '/issues';
+    let page = 1;
+    let hasNextPage;
+    do {
+      const response = await fetch(api + '?state=all&per_page=100&page=' + page, {
+        headers: { Accept: 'application/vnd.github.text+json' },
+        cache: 'no-cache',
+        signal: AbortSignal.timeout(10000)
+      });
+      if (!response.ok) throw new Error('GitHub issues request failed');
+      const items = await response.json();
+      if (!Array.isArray(items)) throw new Error('Invalid GitHub issues response');
+
+      for (const issue of items) {
+        if (!issue.pull_request && Number.isInteger(issue.number)) issues.set(issue.number, issue);
+      }
+      hasNextPage = response.headers.get('link')?.includes('rel="next"');
+      page += 1;
+    } while (hasNextPage);
+    return issues;
+  }
+
   async function loadContributeIssues(issuesGrid) {
     const template = document.getElementById('issue-card-template');
     const filters = document.getElementById('issue-filters');
     const labelFilter = document.getElementById('issue-label');
+    const stateFilter = document.getElementById('issue-state');
     const status = document.getElementById('issues-status');
+    const notice = document.getElementById('issues-notice');
     const repository = 'ankit-kumar-khandelwal/tracernest-logger';
-    const api = 'https://api.github.com/repos/' + repository + '/issues';
-    const issues = new Map();
-    status.textContent = 'Loading open issues from GitHub?';
+    // These roadmap items were previously recorded as claimed by @vishalnawal.
+    const completedRoadmap = new Map([
+      [22, 'PostgreSQL & TimescaleDB Adapter'],
+      [23, 'NestJS & Hono Middleware Adapters'],
+      [24, 'Real-Time V8 Memory & Event-Loop Widget'],
+      [25, 'Docker Compose & Helm Production Recipes'],
+      [45, 'Streaming NDJSON Archival & Log Compaction'],
+      [46, 'OpenTelemetry W3C Trace Context & Baggage'],
+      [47, 'Comprehensive TypeScript Definitions']
+    ]);
+    status.textContent = 'Loading issues from GitHub…';
     issuesGrid.setAttribute('aria-busy', 'true');
 
+    let issues = new Map();
     try {
-      let page = 1;
-      let hasNextPage;
-      do {
-        const response = await fetch(api + '?state=open&per_page=100&page=' + page, {
-          headers: { Accept: 'application/vnd.github.text+json' },
-          cache: 'no-cache',
-          signal: AbortSignal.timeout(10000)
-        });
-        if (!response.ok) throw new Error('GitHub issues request failed');
-        const items = await response.json();
-        if (!Array.isArray(items)) throw new Error('Invalid GitHub issues response');
-
-        for (const issue of items) {
-          if (issue.state === 'open' && !issue.pull_request && Number.isInteger(issue.number)) {
-            issues.set(issue.number, issue);
-          }
-        }
-        hasNextPage = response.headers.get('link')?.includes('rel="next"');
-        page += 1;
-      } while (hasNextPage);
-
-      const labelCounts = new Map();
-      const cards = [];
-      const fragment = document.createDocumentFragment();
-
-      for (const issue of issues.values()) {
-        const card = template.content.firstElementChild.cloneNode(true);
-        const pills = card.querySelector('.track-pills');
-        const link = card.querySelector('.btn-track-claim');
-        const description = card.querySelector('.track-desc');
-        const labels = new Set(issue.labels.map(label => label.name));
-        const assignees = issue.assignees.map(assignee => '@' + assignee.login);
-        const excerpt = (issue.body_text ?? issue.body ?? '').replace(/\s+/g, ' ').trim();
-
-        card.querySelector('.pill-issue').textContent = '#' + issue.number;
-        card.querySelector('.track-title').textContent = issue.title;
-        description.textContent = excerpt.length > 240 ? excerpt.slice(0, 240).trimEnd() + '?' : excerpt;
-        description.hidden = !excerpt;
-        link.href = 'https://github.com/' + repository + '/issues/' + issue.number;
-        link.setAttribute('aria-label', 'View issue #' + issue.number + ' on GitHub');
-
-        for (const label of labels) {
-          const pill = document.createElement('span');
-          pill.className = 'track-pill pill-category';
-          pill.textContent = label;
-          pills.append(pill);
-          labelCounts.set(label, (labelCounts.get(label) ?? 0) + 1);
-        }
-
-        if (assignees.length) {
-          const assigned = document.createElement('span');
-          assigned.className = 'track-pill pill-claimed';
-          assigned.textContent = 'Assigned to ' + assignees.join(', ');
-          card.classList.add('is-claimed');
-          card.querySelector('.track-meta').prepend(assigned);
-        }
-
-        cards.push({ card, labels });
-        fragment.append(card);
-      }
-
-      labelFilter.append(new Option('All open issues (' + issues.size + ')', ''));
-      for (const [label, count] of [...labelCounts].sort(([a], [b]) => a.localeCompare(b))) {
-        labelFilter.append(new Option(label + ' (' + count + ')', label));
-      }
-      labelFilter.addEventListener('change', () => {
-        const label = labelFilter.value;
-        for (const { card, labels } of cards) {
-          card.hidden = Boolean(label) && !labels.has(label);
-        }
-        const count = label ? labelCounts.get(label) : issues.size;
-        status.textContent = count + (count === 1 ? ' open issue' : ' open issues');
-      });
-
-      issuesGrid.replaceChildren(fragment);
-      filters.hidden = !labelCounts.size;
-      status.textContent = issues.size
-        ? issues.size + (issues.size === 1 ? ' open issue' : ' open issues')
-        : 'There are no open issues in the TracerNest repository.';
+      issues = await fetchContributeIssues(repository);
     } catch {
-      status.textContent = 'Could not load open issues. Use the GitHub link above to view them.';
-    } finally {
-      issuesGrid.removeAttribute('aria-busy');
+      notice.textContent = 'GitHub issues could not load. Showing previously completed roadmap work.';
     }
+
+    for (const [number, title] of completedRoadmap) {
+      if (!issues.has(number)) {
+        issues.set(number, { number, title, state: 'closed', state_reason: 'completed' });
+      }
+    }
+
+    const labelCounts = new Map();
+    const cards = [];
+    const stateNames = { open: 'Open', done: 'Done', closed: 'Closed' };
+    const stateOrder = Object.keys(stateNames);
+
+    for (const issue of issues.values()) {
+      const previouslyClaimed = completedRoadmap.has(issue.number);
+      const state = issue.state === 'open' ? 'open' : issue.state_reason === 'completed' ? 'done' : 'closed';
+
+      const card = template.content.firstElementChild.cloneNode(true);
+      const pills = card.querySelector('.track-pills');
+      const statePill = card.querySelector('.pill-state');
+      const link = card.querySelector('.btn-track-claim');
+      const description = card.querySelector('.track-desc');
+      const labels = new Set(issue.labels?.map(label => label.name));
+      const assignees = issue.assignees?.map(assignee => '@' + assignee.login) ?? [];
+      const excerpt = (issue.body_text ?? issue.body ?? '').replace(/\s+/g, ' ').trim();
+
+      card.querySelector('.pill-issue').textContent = '#' + issue.number;
+      card.querySelector('.track-title').textContent = issue.title;
+      statePill.textContent = stateNames[state];
+      statePill.classList.add('pill-' + state);
+      description.textContent = excerpt.length > 240 ? excerpt.slice(0, 240).trimEnd() + '…' : excerpt;
+      description.hidden = !excerpt;
+      link.href = 'https://github.com/' + repository + '/issues/' + issue.number;
+      link.setAttribute('aria-label', 'View issue #' + issue.number + ' on GitHub');
+
+      for (const label of labels) {
+        const pill = document.createElement('span');
+        pill.className = 'track-pill pill-category';
+        pill.textContent = label;
+        pills.append(pill);
+        labelCounts.set(label, (labelCounts.get(label) ?? 0) + 1);
+      }
+
+      if (previouslyClaimed || assignees.length) {
+        const credit = document.createElement('span');
+        credit.className = 'track-pill';
+        credit.textContent = assignees.length ? 'Assigned to ' + assignees.join(', ') : 'Claimed by @vishalnawal';
+        card.querySelector('.track-meta').prepend(credit);
+      }
+
+      if (state === 'done') card.classList.add('is-claimed');
+      cards.push({ card, labels, state });
+    }
+
+    for (const [label, count] of [...labelCounts].sort(([a], [b]) => a.localeCompare(b))) {
+      labelFilter.append(new Option(label + ' (' + count + ')', label));
+    }
+    labelFilter.disabled = !labelCounts.size;
+
+    function filterIssues() {
+      const label = labelFilter.value;
+      const selectedState = stateFilter.value;
+      let count = 0;
+      for (const { card, labels, state } of cards) {
+        const matches = (!label || labels.has(label)) && (!selectedState || selectedState === state);
+        card.hidden = !matches;
+        if (matches) count += 1;
+      }
+      status.textContent = count ? count + (count === 1 ? ' issue' : ' issues') : 'No issues match these filters.';
+    }
+
+    cards.sort((a, b) => stateOrder.indexOf(a.state) - stateOrder.indexOf(b.state));
+    issuesGrid.replaceChildren(...cards.map(({ card }) => card));
+    issuesGrid.removeAttribute('aria-busy');
+    filters.hidden = false;
+    stateFilter.addEventListener('change', filterIssues);
+    labelFilter.addEventListener('change', filterIssues);
+    filterIssues();
   }
 
   // Initialize Application

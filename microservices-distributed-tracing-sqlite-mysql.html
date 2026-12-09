@@ -38,7 +38,7 @@
   <link rel="apple-touch-icon" href="assets/tracernest-logger-icon-transparent.svg">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=4.3">
+  <link rel="stylesheet" href="styles.css?v=4.5">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -113,19 +113,59 @@
 
       <!-- Streamlined Desktop & Responsive Nav Links -->
       <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
-        <a href="/#demo" class="nav-link-item">Demo</a>
-        <a href="/#features" class="nav-link-item">Features</a>
-        <a href="/#architecture" class="nav-link-item">Architecture</a>
-        <a href="/#comparison" class="nav-link-item">Comparison</a>
-        <a href="/laravel-logging-dashboard.html" class="nav-link-item">Laravel</a>
-        <a href="/benchmarks.html" class="nav-link-item">Benchmarks</a>
-        <a href="/stats/" class="nav-link-item">Statistics</a>
-        <a href="/about.html" class="nav-link-item">About Us</a>
-        <a href="/blogs.html" class="nav-link-item active">Blogs</a>
-        <a href="/security.html" class="nav-link-item">Security</a>
-        <a href="/contact.html" class="nav-link-item">Contact Us</a>
-        <a href="/#credits" class="nav-link-item">Credits</a>
-        <a href="/contribute.html" class="nav-link-item">Contribute</a>
+        <details class="nav-group" name="site-navigation">
+          <summary>Product</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/#demo">Live Demo</a></li>
+            <li><a class="nav-link-item" href="/#features">Features</a></li>
+            <li><a class="nav-link-item" href="/#architecture">Architecture</a></li>
+            <li><a class="nav-link-item" href="/#comparison">Comparison</a></li>
+            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
+            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Dashboard</a></li>
+            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html#setup">Laravel Installation</a></li>
+          </ul>
+        </details>
+        <details class="nav-group" name="site-navigation">
+          <summary>Resources</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/blogs.html">All Blogs</a></li>
+            <li><a class="nav-link-item" href="/node-js-logger-zero-dependencies-guide.html">Zero-Dependency Node.js Logging</a></li>
+            <li><a class="nav-link-item" href="/express-log-viewer-without-extra-ports.html">Express Log Viewer</a></li>
+            <li><a class="nav-link-item" href="/encrypt-application-logs-aes-256-gcm-nodejs.html">Encrypting Application Logs</a></li>
+            <li><a class="nav-link-item" href="/microservices-distributed-tracing-sqlite-mysql.html" aria-current="page">Distributed Tracing</a></li>
+            <li><a class="nav-link-item" href="/zero-downtime-sqlite-to-mysql-migration.html">SQLite to MySQL Migration</a></li>
+            <li><a class="nav-link-item" href="/pino-vs-winston-vs-tracernest-comparison.html">Pino vs. Winston vs. TracerNest</a></li>
+            <li><a class="nav-link-item" href="/errsole-alternative-nodejs-zero-port-telemetry.html">Errsole Alternative</a></li>
+            <li><a class="nav-link-item" href="/self-hosted-logging-laravel-13-monolog-bridge.html">Laravel Logging Guide</a></li>
+            <li><a class="nav-link-item" href="/eliminating-supply-chain-vulnerabilities-nodejs.html">Node.js Supply Chain Security</a></li>
+            <li><a class="nav-link-item" href="/global-telemetry-architecture-self-hosting-logs.html">Global Telemetry Architecture</a></li>
+          </ul>
+        </details>
+        <details class="nav-group" name="site-navigation">
+          <summary>Project</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/about.html">About Us</a></li>
+            <li><a class="nav-link-item" href="/security.html">Security</a></li>
+            <li><a class="nav-link-item" href="/stats/">Statistics</a></li>
+            <li><a class="nav-link-item" href="/contribute.html">Contribute</a></li>
+            <li><a class="nav-link-item" href="/#credits">Credits</a></li>
+            <li><a class="nav-link-item" href="/contact.html">Contact Us</a></li>
+          </ul>
+        </details>
+        <details class="nav-group" name="site-navigation">
+          <summary>Regions</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/brazil.html">Brazil</a></li>
+            <li><a class="nav-link-item" href="/canada.html">Canada</a></li>
+            <li><a class="nav-link-item" href="/germany.html">Germany</a></li>
+            <li><a class="nav-link-item" href="/india.html">India</a></li>
+            <li><a class="nav-link-item" href="/ireland.html">Ireland</a></li>
+            <li><a class="nav-link-item" href="/netherlands.html">Netherlands</a></li>
+            <li><a class="nav-link-item" href="/poland.html">Poland</a></li>
+            <li><a class="nav-link-item" href="/united-kingdom.html">United Kingdom</a></li>
+            <li><a class="nav-link-item" href="/united-states.html">United States</a></li>
+          </ul>
+        </details>
         <div class="mobile-nav-footer">
           <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
@@ -463,6 +503,6 @@ app.get('/orders', async (req, res) => {
   </footer>
 
   <!-- Client-Side JavaScript -->
-  <script src="app.js?v=4.3"></script>
+  <script src="app.js?v=4.5"></script>
 </body>
 </html>

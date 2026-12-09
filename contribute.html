@@ -43,7 +43,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
 
   <!-- Core CSS -->
-  <link rel="stylesheet" href="styles.css?v=4.4">
+  <link rel="stylesheet" href="styles.css?v=4.5">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -129,19 +129,59 @@
 
       <!-- Main Navigation -->
       <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
-        <a href="/#demo" class="nav-link-item">Demo</a>
-        <a href="/#features" class="nav-link-item">Features</a>
-        <a href="/#architecture" class="nav-link-item">Architecture</a>
-        <a href="/#comparison" class="nav-link-item">Comparison</a>
-        <a href="/laravel-logging-dashboard.html" class="nav-link-item">Laravel</a>
-        <a href="/benchmarks.html" class="nav-link-item">Benchmarks</a>
-        <a href="/stats/" class="nav-link-item">Statistics</a>
-        <a href="/about.html" class="nav-link-item">About Us</a>
-        <a href="/blogs.html" class="nav-link-item">Blogs</a>
-        <a href="/security.html" class="nav-link-item">Security</a>
-        <a href="/contact.html" class="nav-link-item">Contact Us</a>
-        <a href="/#credits" class="nav-link-item">Credits</a>
-        <a href="/contribute.html" class="nav-link-item active" aria-current="page">Contribute</a>
+        <details class="nav-group" name="site-navigation">
+          <summary>Product</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/#demo">Live Demo</a></li>
+            <li><a class="nav-link-item" href="/#features">Features</a></li>
+            <li><a class="nav-link-item" href="/#architecture">Architecture</a></li>
+            <li><a class="nav-link-item" href="/#comparison">Comparison</a></li>
+            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
+            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Dashboard</a></li>
+            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html#setup">Laravel Installation</a></li>
+          </ul>
+        </details>
+        <details class="nav-group" name="site-navigation">
+          <summary>Resources</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/blogs.html">All Blogs</a></li>
+            <li><a class="nav-link-item" href="/node-js-logger-zero-dependencies-guide.html">Zero-Dependency Node.js Logging</a></li>
+            <li><a class="nav-link-item" href="/express-log-viewer-without-extra-ports.html">Express Log Viewer</a></li>
+            <li><a class="nav-link-item" href="/encrypt-application-logs-aes-256-gcm-nodejs.html">Encrypting Application Logs</a></li>
+            <li><a class="nav-link-item" href="/microservices-distributed-tracing-sqlite-mysql.html">Distributed Tracing</a></li>
+            <li><a class="nav-link-item" href="/zero-downtime-sqlite-to-mysql-migration.html">SQLite to MySQL Migration</a></li>
+            <li><a class="nav-link-item" href="/pino-vs-winston-vs-tracernest-comparison.html">Pino vs. Winston vs. TracerNest</a></li>
+            <li><a class="nav-link-item" href="/errsole-alternative-nodejs-zero-port-telemetry.html">Errsole Alternative</a></li>
+            <li><a class="nav-link-item" href="/self-hosted-logging-laravel-13-monolog-bridge.html">Laravel Logging Guide</a></li>
+            <li><a class="nav-link-item" href="/eliminating-supply-chain-vulnerabilities-nodejs.html">Node.js Supply Chain Security</a></li>
+            <li><a class="nav-link-item" href="/global-telemetry-architecture-self-hosting-logs.html">Global Telemetry Architecture</a></li>
+          </ul>
+        </details>
+        <details class="nav-group" name="site-navigation">
+          <summary>Project</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/about.html">About Us</a></li>
+            <li><a class="nav-link-item" href="/security.html">Security</a></li>
+            <li><a class="nav-link-item" href="/stats/">Statistics</a></li>
+            <li><a class="nav-link-item" href="/contribute.html" aria-current="page">Contribute</a></li>
+            <li><a class="nav-link-item" href="/#credits">Credits</a></li>
+            <li><a class="nav-link-item" href="/contact.html">Contact Us</a></li>
+          </ul>
+        </details>
+        <details class="nav-group" name="site-navigation">
+          <summary>Regions</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/brazil.html">Brazil</a></li>
+            <li><a class="nav-link-item" href="/canada.html">Canada</a></li>
+            <li><a class="nav-link-item" href="/germany.html">Germany</a></li>
+            <li><a class="nav-link-item" href="/india.html">India</a></li>
+            <li><a class="nav-link-item" href="/ireland.html">Ireland</a></li>
+            <li><a class="nav-link-item" href="/netherlands.html">Netherlands</a></li>
+            <li><a class="nav-link-item" href="/poland.html">Poland</a></li>
+            <li><a class="nav-link-item" href="/united-kingdom.html">United Kingdom</a></li>
+            <li><a class="nav-link-item" href="/united-states.html">United States</a></li>
+          </ul>
+        </details>
         <div class="mobile-nav-footer">
           <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -223,14 +263,28 @@
       <div class="container">
         <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
           <div class="badge-subtitle">Open Roadmap &amp; Bounties</div>
-          <h2>Open Issues &amp; Contribution Opportunities</h2>
-          <p>Find open issues and contribution opportunities from the TracerNest repository. <a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues?q=is%3Aissue+is%3Aopen">View open issues on GitHub</a>.</p>
+          <h2>Contribution Issues</h2>
+          <p>Find work to contribute to and see what the community has completed. <a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues?q=is%3Aissue">View all issues on GitHub</a>.</p>
         </div>
 
         <div class="issue-filters-bar" id="issue-filters" hidden>
-          <label for="issue-label">Filter by GitHub label</label>
-          <select class="issue-filter-select" id="issue-label"></select>
+          <div class="issue-filter-field">
+            <label for="issue-state">Status</label>
+            <select class="issue-filter-select" id="issue-state">
+              <option value="">All statuses</option>
+              <option value="open">Open</option>
+              <option value="done">Done</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+          <div class="issue-filter-field">
+            <label for="issue-label">GitHub label</label>
+            <select class="issue-filter-select" id="issue-label">
+              <option value="">All labels</option>
+            </select>
+          </div>
         </div>
+        <p class="issues-status" id="issues-notice" role="status"></p>
         <p class="issues-status" id="issues-status" role="status"></p>
         <div class="contribute-tracks-grid" id="issues-grid"></div>
 
@@ -239,6 +293,7 @@
             <div class="track-top">
               <div class="track-pills">
                 <span class="track-pill pill-issue"></span>
+                <span class="track-pill pill-state"></span>
               </div>
             </div>
             <h3 class="track-title"></h3>
@@ -516,6 +571,6 @@ npm run build</pre>
     </div>
   </aside>
 
-  <script src="app.js?v=4.4"></script>
+  <script src="app.js?v=4.5"></script>
 </body>
 </html>
