@@ -1560,12 +1560,15 @@
 
   async function fetchContributeIssues(repository) {
     const issues = new Map();
+    const completedByIssue = new Map();
     const api = 'https://api.github.com/repos/' + repository + '/issues';
+    const closingReference = /\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?)[ \t]+(?:(https:\/\/github\.com\/[^/\s]+\/[^/\s]+)\/issues\/|([^/\s#]+\/[^/\s#]+)#|#)(\d+)\b/gi;
+    const repositoryUrl = 'https://github.com/' + repository.toLowerCase();
     let page = 1;
     let hasNextPage;
     do {
       const response = await fetch(api + '?state=all&per_page=100&page=' + page, {
-        headers: { Accept: 'application/vnd.github.text+json' },
+        headers: { Accept: 'application/vnd.github.full+json' },
         cache: 'no-cache',
         signal: AbortSignal.timeout(10000)
       });
@@ -1574,12 +1577,26 @@
       if (!Array.isArray(items)) throw new Error('Invalid GitHub issues response');
 
       for (const issue of items) {
-        if (!issue.pull_request && Number.isInteger(issue.number)) issues.set(issue.number, issue);
+        if (!Number.isInteger(issue.number)) continue;
+        if (!issue.pull_request) {
+          issues.set(issue.number, issue);
+          continue;
+        }
+
+        const author = issue.user?.login;
+        if (!issue.pull_request.merged_at || !author) continue;
+        for (const [, referenceUrl, referenceRepo, number] of (issue.body ?? '').matchAll(closingReference)) {
+          const targetRepo = referenceUrl ?? (referenceRepo ? 'https://github.com/' + referenceRepo : repositoryUrl);
+          if (targetRepo.toLowerCase() !== repositoryUrl) continue;
+          const issueNumber = Number(number);
+          if (!completedByIssue.has(issueNumber)) completedByIssue.set(issueNumber, new Set());
+          completedByIssue.get(issueNumber).add(author);
+        }
       }
       hasNextPage = response.headers.get('link')?.includes('rel="next"');
       page += 1;
     } while (hasNextPage);
-    return issues;
+    return { issues, completedByIssue };
   }
 
   async function loadContributeIssues(issuesGrid) {
@@ -1590,7 +1607,7 @@
     const status = document.getElementById('issues-status');
     const notice = document.getElementById('issues-notice');
     const repository = 'ankit-kumar-khandelwal/tracernest-logger';
-    // These roadmap items were previously recorded as claimed by @vishalnawal.
+    // Keep the completed roadmap available when the GitHub issue list cannot load.
     const completedRoadmap = new Map([
       [22, 'PostgreSQL & TimescaleDB Adapter'],
       [23, 'NestJS & Hono Middleware Adapters'],
@@ -1604,14 +1621,12 @@
     issuesGrid.setAttribute('aria-busy', 'true');
 
     let issues = new Map();
+    let completedByIssue = new Map();
     try {
-      issues = await fetchContributeIssues(repository);
+      ({ issues, completedByIssue } = await fetchContributeIssues(repository));
     } catch {
       notice.textContent = 'GitHub issues could not load. Showing previously completed roadmap work.';
-    }
-
-    for (const [number, title] of completedRoadmap) {
-      if (!issues.has(number)) {
+      for (const [number, title] of completedRoadmap) {
         issues.set(number, { number, title, state: 'closed', state_reason: 'completed' });
       }
     }
@@ -1622,7 +1637,6 @@
     const stateOrder = Object.keys(stateNames);
 
     for (const issue of issues.values()) {
-      const previouslyClaimed = completedRoadmap.has(issue.number);
       const state = issue.state === 'open' ? 'open' : issue.state_reason === 'completed' ? 'done' : 'closed';
 
       const card = template.content.firstElementChild.cloneNode(true);
@@ -1631,7 +1645,10 @@
       const link = card.querySelector('.btn-track-claim');
       const description = card.querySelector('.track-desc');
       const labels = new Set(issue.labels?.map(label => label.name));
-      const assignees = issue.assignees?.map(assignee => '@' + assignee.login) ?? [];
+      const assignees = issue.assignees?.length ? issue.assignees : [issue.assignee];
+      const claimedBy = assignees.map(assignee => assignee?.login).filter(Boolean);
+      const completedBy = state === 'done' ? [...(completedByIssue.get(issue.number) ?? [])] : [];
+      const creditedUsers = claimedBy.length ? claimedBy : completedBy;
       const excerpt = (issue.body_text ?? issue.body ?? '').replace(/\s+/g, ' ').trim();
 
       card.querySelector('.pill-issue').textContent = '#' + issue.number;
@@ -1651,10 +1668,11 @@
         labelCounts.set(label, (labelCounts.get(label) ?? 0) + 1);
       }
 
-      if (previouslyClaimed || assignees.length) {
+      if (creditedUsers.length) {
         const credit = document.createElement('span');
-        credit.className = 'track-pill';
-        credit.textContent = assignees.length ? 'Assigned to ' + assignees.join(', ') : 'Claimed by @vishalnawal';
+        credit.className = 'track-pill pill-claimed';
+        const creditLabel = claimedBy.length ? 'Claimed by ' : 'Completed by ';
+        credit.textContent = creditLabel + creditedUsers.map(login => '@' + login).join(', ');
         card.querySelector('.track-meta').prepend(credit);
       }
 
