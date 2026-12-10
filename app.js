@@ -1599,10 +1599,43 @@
     return { issues, completedByIssue };
   }
 
-  async function loadContributeIssues(openGrid, closedGrid) {
-    const template = document.getElementById('issue-card-template');
+  async function fetchContributeClosingAuthor(repository, number) {
+    const api = 'https://api.github.com/repos/' + repository;
+    const options = () => ({
+      headers: { Accept: 'application/vnd.github+json' },
+      cache: 'no-cache',
+      signal: AbortSignal.timeout(5000)
+    });
+    let closingEvent;
+    let page = 1;
+    let hasNextPage;
+    do {
+      const response = await fetch(api + '/issues/' + number + '/timeline?per_page=100&page=' + page, options());
+      if (!response.ok) throw new Error('GitHub issue timeline request failed');
+      for (const event of await response.json()) {
+        if (event.event === 'closed') closingEvent = event;
+      }
+      hasNextPage = response.headers.get('link')?.includes('rel="next"');
+      page += 1;
+    } while (hasNextPage);
+
+    const sha = closingEvent?.commit_id;
+    if (!sha || !/^[a-f0-9]{40}$/i.test(sha)) return null;
+    const response = await fetch(api + '/commits/' + sha, options());
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error('GitHub closing commit request failed');
+    return (await response.json()).author?.login ?? null;
+  }
+
+  function initContributeIssues(openGrid, closedGrid) {
     const status = document.getElementById('issues-status');
     const repository = 'ankit-kumar-khandelwal/tracernest-logger';
+    const refreshInterval = 90000;
+    const closingAuthors = new Map();
+    let lastAttempt = -Infinity;
+    let lastSnapshot;
+    let refreshing = false;
+    let refreshTimer;
     // Keep the completed roadmap available when the GitHub issue list cannot load.
     const completedRoadmap = new Map([
       [22, 'PostgreSQL & TimescaleDB Adapter'],
@@ -1617,20 +1650,72 @@
     openGrid.setAttribute('aria-busy', 'true');
     closedGrid.setAttribute('aria-busy', 'true');
 
-    let issues = new Map();
-    let completedByIssue = new Map();
-    let loadFailed = false;
-    try {
-      ({ issues, completedByIssue } = await fetchContributeIssues(repository));
-    } catch {
-      loadFailed = true;
-      for (const [number, title] of completedRoadmap) {
-        issues.set(number, { number, title, state: 'closed', state_reason: 'completed' });
+    async function refreshIssues() {
+      if (document.hidden || refreshing || Date.now() - lastAttempt < refreshInterval) return;
+      window.clearTimeout(refreshTimer);
+      lastAttempt = Date.now();
+      refreshing = true;
+      try {
+        const { issues, completedByIssue } = await fetchContributeIssues(repository);
+        // Look up one new closing commit per refresh so attribution stays within the public API budget.
+        let lookedUpClosingCommit = false;
+        for (const issue of issues.values()) {
+          if (issue.state !== 'closed' || issue.state_reason !== 'completed' || completedByIssue.has(issue.number)) continue;
+          const cached = closingAuthors.get(issue.number);
+          if (cached && cached.updatedAt === issue.updated_at) {
+            if (cached.author) completedByIssue.set(issue.number, new Set([cached.author]));
+          } else if (!lookedUpClosingCommit) {
+            lookedUpClosingCommit = true;
+            try {
+              const author = await fetchContributeClosingAuthor(repository, issue.number);
+              closingAuthors.set(issue.number, { updatedAt: issue.updated_at, author });
+              if (author) completedByIssue.set(issue.number, new Set([author]));
+            } catch {
+              // Keep showing the issue and retry the supplemental attribution on a later refresh.
+            }
+          }
+        }
+        const snapshot = JSON.stringify([
+          [...issues.values()], [...completedByIssue].map(([number, authors]) => [number, [...authors]])
+        ]);
+        if (snapshot !== lastSnapshot) {
+          renderContributeIssues(repository, issues, completedByIssue, openGrid, closedGrid);
+          lastSnapshot = snapshot;
+        }
+        status.textContent = '';
+      } catch {
+        if (lastSnapshot !== undefined) {
+          status.textContent = 'GitHub issues could not refresh. Showing the last successful update.';
+        } else {
+          const fallback = new Map([...completedRoadmap].map(([number, title]) => [
+            number, { number, title, state: 'closed', state_reason: 'completed' }
+          ]));
+          renderContributeIssues(repository, fallback, new Map(), openGrid, closedGrid, true);
+          status.textContent = 'GitHub issues could not load. Showing previously completed roadmap work.';
+        }
+      } finally {
+        refreshing = false;
+        refreshTimer = window.setTimeout(refreshIssues, refreshInterval);
       }
     }
 
+    document.addEventListener('visibilitychange', refreshIssues);
+    window.addEventListener('focus', refreshIssues);
+    refreshIssues();
+  }
+
+  function contributeProfileLink(login) {
+    const link = document.createElement('a');
+    link.href = 'https://github.com/' + encodeURIComponent(login);
+    link.textContent = '@' + login;
+    return link;
+  }
+
+  function renderContributeIssues(repository, issues, completedByIssue, openGrid, closedGrid, loadFailed = false) {
+    const template = document.getElementById('issue-card-template');
     const openCards = [];
     const closedCards = [];
+    const contributors = new Set();
     const stateNames = { open: 'Open', done: 'Done', closed: 'Closed' };
 
     for (const issue of issues.values()) {
@@ -1645,7 +1730,7 @@
       const assignees = issue.assignees?.length ? issue.assignees : [issue.assignee];
       const claimedBy = assignees.map(assignee => assignee?.login).filter(Boolean);
       const completedBy = state === 'done' ? [...(completedByIssue.get(issue.number) ?? [])] : [];
-      const creditedUsers = claimedBy.length ? claimedBy : completedBy;
+      const reporter = issue.user?.login;
       const excerpt = (issue.body_text ?? issue.body ?? '').replace(/\s+/g, ' ').trim();
 
       card.querySelector('.issue-number').textContent = '#' + issue.number;
@@ -1665,14 +1750,21 @@
       }
       labelList.hidden = !labels.size;
 
-      if (creditedUsers.length) {
-        const credit = card.querySelector('.issue-card-credit');
-        const names = document.createElement('strong');
-        const creditLabel = claimedBy.length ? 'Claimed by ' : 'Completed by ';
-        names.textContent = creditedUsers.map(login => '@' + login).join(', ');
-        credit.append(creditLabel, names);
-        credit.hidden = false;
+      const credits = card.querySelector('.issue-card-credits');
+      const reportedBy = reporter && !claimedBy.includes(reporter) && !completedBy.includes(reporter) ? [reporter] : [];
+      for (const [role, names] of [['Completed by', completedBy], ['Claimed by', claimedBy], ['Reported by', reportedBy]]) {
+        if (!names.length) continue;
+        const credit = document.createElement('p');
+        credit.className = 'issue-card-credit';
+        credit.append(role + ' ');
+        names.forEach((login, index) => {
+          if (index) credit.append(', ');
+          credit.append(contributeProfileLink(login));
+          contributors.add(login);
+        });
+        credits.append(credit);
       }
+      credits.hidden = !credits.childElementCount;
 
       (state === 'open' ? openCards : closedCards).push(card);
     }
@@ -1688,7 +1780,13 @@
     }
     const openEmpty = document.getElementById('open-issues-empty');
     openEmpty.textContent = loadFailed ? 'Open issues are unavailable.' : 'No open issues.';
-    status.textContent = loadFailed ? 'GitHub issues could not load. Showing previously completed roadmap work.' : '';
+    const contributorList = document.getElementById('issue-contributor-list');
+    contributorList.replaceChildren(...[...contributors].sort((a, b) => a.localeCompare(b)).map(login => {
+      const item = document.createElement('li');
+      item.append(contributeProfileLink(login));
+      return item;
+    }));
+    document.getElementById('issue-contributors').hidden = !contributors.size;
   }
 
   // Initialize Application
@@ -1706,7 +1804,7 @@
     }
     const openIssuesGrid = document.getElementById('open-issues-grid');
     const closedIssuesGrid = document.getElementById('closed-issues-grid');
-    if (openIssuesGrid && closedIssuesGrid) loadContributeIssues(openIssuesGrid, closedIssuesGrid);
+    if (openIssuesGrid && closedIssuesGrid) initContributeIssues(openIssuesGrid, closedIssuesGrid);
     if (document.getElementById('credits-grid')) {
       fetchCredits();
     }

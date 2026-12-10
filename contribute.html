@@ -43,7 +43,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
 
   <!-- Core CSS -->
-  <link rel="stylesheet" href="styles.css?v=4.8">
+  <link rel="stylesheet" href="styles.css?v=4.9">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -270,6 +270,10 @@
         </div>
 
         <p class="issues-status" id="issues-status" role="status"></p>
+        <div class="issue-contributors" id="issue-contributors" hidden>
+          <h3 id="issue-contributors-title">Issue Contributors</h3>
+          <ul id="issue-contributor-list" aria-labelledby="issue-contributors-title"></ul>
+        </div>
         <section class="issue-group issue-group-open" aria-labelledby="open-issues-title">
           <header class="issue-group-header">
             <span class="issue-group-marker" aria-hidden="true"></span>
@@ -296,10 +300,10 @@
               <span class="track-pill pill-state"></span>
             </header>
             <h4 class="issue-card-title"></h4>
+            <div class="issue-card-credits" hidden></div>
             <p class="issue-card-summary" hidden></p>
             <div class="issue-card-labels" hidden></div>
             <footer class="issue-card-footer">
-              <p class="issue-card-credit" hidden></p>
               <a class="issue-link" target="_blank" rel="noopener noreferrer">View issue on GitHub <span aria-hidden="true">&nearr;</span></a>
             </footer>
           </article>
@@ -572,6 +576,6 @@ npm run build</pre>
     </div>
   </aside>
 
-  <script src="app.js?v=4.9"></script>
+  <script src="app.js?v=5.0"></script>
 </body>
 </html>
