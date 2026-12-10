@@ -1599,11 +1599,9 @@
     return { issues, completedByIssue };
   }
 
-  async function loadContributeIssues(issuesGrid) {
+  async function loadContributeIssues(openGrid, closedGrid) {
     const template = document.getElementById('issue-card-template');
-    const filters = document.getElementById('issue-filters');
     const status = document.getElementById('issues-status');
-    const notice = document.getElementById('issues-notice');
     const repository = 'ankit-kumar-khandelwal/tracernest-logger';
     // Keep the completed roadmap available when the GitHub issue list cannot load.
     const completedRoadmap = new Map([
@@ -1616,23 +1614,24 @@
       [47, 'Comprehensive TypeScript Definitions']
     ]);
     status.textContent = 'Loading issues from GitHub…';
-    issuesGrid.setAttribute('aria-busy', 'true');
+    openGrid.setAttribute('aria-busy', 'true');
+    closedGrid.setAttribute('aria-busy', 'true');
 
     let issues = new Map();
     let completedByIssue = new Map();
+    let loadFailed = false;
     try {
       ({ issues, completedByIssue } = await fetchContributeIssues(repository));
     } catch {
-      notice.textContent = 'GitHub issues could not load. Showing previously completed roadmap work.';
+      loadFailed = true;
       for (const [number, title] of completedRoadmap) {
         issues.set(number, { number, title, state: 'closed', state_reason: 'completed' });
       }
     }
 
-    const availableLabels = new Set();
-    const cards = [];
+    const openCards = [];
+    const closedCards = [];
     const stateNames = { open: 'Open', done: 'Done', closed: 'Closed' };
-    const stateOrder = Object.keys(stateNames);
 
     for (const issue of issues.values()) {
       const state = issue.state === 'open' ? 'open' : issue.state_reason === 'completed' ? 'done' : 'closed';
@@ -1663,7 +1662,6 @@
         pill.className = 'track-pill pill-category';
         pill.textContent = label;
         pills.append(pill);
-        availableLabels.add(label);
       }
 
       if (creditedUsers.length) {
@@ -1675,75 +1673,18 @@
       }
 
       if (state === 'done') card.classList.add('is-claimed');
-      cards.push({ card, labels, state });
+      (state === 'open' ? openCards : closedCards).push(card);
     }
 
-    function createFilterTabs(container, options) {
-      const group = { selected: '', tabs: new Map() };
-      for (const [value, label] of options) {
-        const button = document.createElement('button');
-        const title = document.createElement('span');
-        const count = document.createElement('span');
-        button.type = 'button';
-        button.className = 'issue-filter-tab';
-        title.textContent = label;
-        button.setAttribute('aria-controls', issuesGrid.id);
-        button.setAttribute('aria-pressed', String(value === group.selected));
-        count.className = 'issue-filter-count';
-        button.append(title, count);
-        button.addEventListener('click', () => {
-          group.tabs.get(group.selected).button.setAttribute('aria-pressed', 'false');
-          group.selected = value;
-          button.setAttribute('aria-pressed', 'true');
-          filterIssues();
-        });
-        group.tabs.set(value, { button, count });
-        container.append(button);
-      }
-      return group;
-    }
-
-    const stateFilter = createFilterTabs(document.getElementById('issue-state'), [
-      ['', 'All statuses'], ...Object.entries(stateNames)
-    ]);
-    const labelFilter = createFilterTabs(document.getElementById('issue-label'), [
-      ['', 'All labels'], ...[...availableLabels].sort((a, b) => a.localeCompare(b)).map(label => [label, label])
-    ]);
-    document.getElementById('issue-label-row').hidden = !availableLabels.size;
-
-    function filterIssues() {
-      const stateCounts = new Map();
-      const labelCounts = new Map();
-      let allStates = 0;
-      let allLabels = 0;
-      let count = 0;
-      for (const { card, labels, state } of cards) {
-        const matchesLabel = !labelFilter.selected || labels.has(labelFilter.selected);
-        const matchesState = !stateFilter.selected || stateFilter.selected === state;
-        if (matchesLabel) {
-          allStates += 1;
-          stateCounts.set(state, (stateCounts.get(state) ?? 0) + 1);
-        }
-        if (matchesState) {
-          allLabels += 1;
-          for (const label of labels) labelCounts.set(label, (labelCounts.get(label) ?? 0) + 1);
-        }
-        const matches = matchesLabel && matchesState;
-        card.hidden = !matches;
-        if (matches) count += 1;
-      }
-      stateCounts.set('', allStates);
-      labelCounts.set('', allLabels);
-      for (const [value, tab] of stateFilter.tabs) tab.count.textContent = stateCounts.get(value) ?? 0;
-      for (const [value, tab] of labelFilter.tabs) tab.count.textContent = labelCounts.get(value) ?? 0;
-      status.textContent = count ? count + (count === 1 ? ' issue' : ' issues') : 'No issues match these filters.';
-    }
-
-    cards.sort((a, b) => stateOrder.indexOf(a.state) - stateOrder.indexOf(b.state));
-    issuesGrid.replaceChildren(...cards.map(({ card }) => card));
-    issuesGrid.removeAttribute('aria-busy');
-    filters.hidden = false;
-    filterIssues();
+    openGrid.replaceChildren(...openCards);
+    closedGrid.replaceChildren(...closedCards);
+    const openEmpty = document.getElementById('open-issues-empty');
+    openEmpty.textContent = loadFailed ? 'Open issues are unavailable.' : 'No open issues.';
+    openEmpty.hidden = openCards.length > 0;
+    document.getElementById('closed-issues-empty').hidden = closedCards.length > 0;
+    openGrid.removeAttribute('aria-busy');
+    closedGrid.removeAttribute('aria-busy');
+    status.textContent = loadFailed ? 'GitHub issues could not load. Showing previously completed roadmap work.' : '';
   }
 
   // Initialize Application
@@ -1759,8 +1700,9 @@
     if (document.getElementById('contributors-grid')) {
       fetchContributors();
     }
-    const issuesGrid = document.getElementById('issues-grid');
-    if (issuesGrid) loadContributeIssues(issuesGrid);
+    const openIssuesGrid = document.getElementById('open-issues-grid');
+    const closedIssuesGrid = document.getElementById('closed-issues-grid');
+    if (openIssuesGrid && closedIssuesGrid) loadContributeIssues(openIssuesGrid, closedIssuesGrid);
     if (document.getElementById('credits-grid')) {
       fetchCredits();
     }
