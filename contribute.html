@@ -43,7 +43,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
 
   <!-- Core CSS -->
-  <link rel="stylesheet" href="styles.css?v=4.5">
+  <link rel="stylesheet" href="styles.css?v=4.6">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -268,20 +268,13 @@
         </div>
 
         <div class="issue-filters-bar" id="issue-filters" hidden>
-          <div class="issue-filter-field">
-            <label for="issue-state">Status</label>
-            <select class="issue-filter-select" id="issue-state">
-              <option value="">All statuses</option>
-              <option value="open">Open</option>
-              <option value="done">Done</option>
-              <option value="closed">Closed</option>
-            </select>
+          <div class="issue-filter-row">
+            <span class="issue-filter-title" id="issue-state-title">Status</span>
+            <div class="issue-filter-tabs" id="issue-state" role="group" aria-labelledby="issue-state-title"></div>
           </div>
-          <div class="issue-filter-field">
-            <label for="issue-label">GitHub label</label>
-            <select class="issue-filter-select" id="issue-label">
-              <option value="">All labels</option>
-            </select>
+          <div class="issue-filter-row" id="issue-label-row" hidden>
+            <span class="issue-filter-title" id="issue-label-title">GitHub label</span>
+            <div class="issue-filter-tabs" id="issue-label" role="group" aria-labelledby="issue-label-title"></div>
           </div>
         </div>
         <p class="issues-status" id="issues-notice" role="status"></p>
@@ -571,6 +564,6 @@ npm run build</pre>
     </div>
   </aside>
 
-  <script src="app.js?v=4.6"></script>
+  <script src="app.js?v=4.7"></script>
 </body>
 </html>
