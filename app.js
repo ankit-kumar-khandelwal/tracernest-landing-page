@@ -1637,10 +1637,10 @@
       const state = issue.state === 'open' ? 'open' : issue.state_reason === 'completed' ? 'done' : 'closed';
 
       const card = template.content.firstElementChild.cloneNode(true);
-      const pills = card.querySelector('.track-pills');
+      const labelList = card.querySelector('.issue-card-labels');
       const statePill = card.querySelector('.pill-state');
-      const link = card.querySelector('.btn-track-claim');
-      const description = card.querySelector('.track-desc');
+      const link = card.querySelector('.issue-link');
+      const description = card.querySelector('.issue-card-summary');
       const labels = new Set(issue.labels?.map(label => label.name));
       const assignees = issue.assignees?.length ? issue.assignees : [issue.assignee];
       const claimedBy = assignees.map(assignee => assignee?.login).filter(Boolean);
@@ -1648,8 +1648,8 @@
       const creditedUsers = claimedBy.length ? claimedBy : completedBy;
       const excerpt = (issue.body_text ?? issue.body ?? '').replace(/\s+/g, ' ').trim();
 
-      card.querySelector('.pill-issue').textContent = '#' + issue.number;
-      card.querySelector('.track-title').textContent = issue.title;
+      card.querySelector('.issue-number').textContent = '#' + issue.number;
+      card.querySelector('.issue-card-title').textContent = issue.title;
       statePill.textContent = stateNames[state];
       statePill.classList.add('pill-' + state);
       description.textContent = excerpt.length > 240 ? excerpt.slice(0, 240).trimEnd() + '…' : excerpt;
@@ -1661,29 +1661,33 @@
         const pill = document.createElement('span');
         pill.className = 'track-pill pill-category';
         pill.textContent = label;
-        pills.append(pill);
+        labelList.append(pill);
       }
+      labelList.hidden = !labels.size;
 
       if (creditedUsers.length) {
-        const credit = document.createElement('span');
-        credit.className = 'track-pill pill-claimed';
+        const credit = card.querySelector('.issue-card-credit');
+        const names = document.createElement('strong');
         const creditLabel = claimedBy.length ? 'Claimed by ' : 'Completed by ';
-        credit.textContent = creditLabel + creditedUsers.map(login => '@' + login).join(', ');
-        card.querySelector('.track-meta').prepend(credit);
+        names.textContent = creditedUsers.map(login => '@' + login).join(', ');
+        credit.append(creditLabel, names);
+        credit.hidden = false;
       }
 
-      if (state === 'done') card.classList.add('is-claimed');
       (state === 'open' ? openCards : closedCards).push(card);
     }
 
-    openGrid.replaceChildren(...openCards);
-    closedGrid.replaceChildren(...closedCards);
+    for (const [group, grid, cards] of [['open', openGrid, openCards], ['closed', closedGrid, closedCards]]) {
+      const count = document.getElementById(group + '-issues-count');
+      count.textContent = cards.length + (cards.length === 1 ? ' issue' : ' issues');
+      count.hidden = loadFailed;
+      document.getElementById(group + '-issues-empty').hidden = cards.length > 0;
+      grid.replaceChildren(...cards);
+      grid.hidden = !cards.length;
+      grid.removeAttribute('aria-busy');
+    }
     const openEmpty = document.getElementById('open-issues-empty');
     openEmpty.textContent = loadFailed ? 'Open issues are unavailable.' : 'No open issues.';
-    openEmpty.hidden = openCards.length > 0;
-    document.getElementById('closed-issues-empty').hidden = closedCards.length > 0;
-    openGrid.removeAttribute('aria-busy');
-    closedGrid.removeAttribute('aria-busy');
     status.textContent = loadFailed ? 'GitHub issues could not load. Showing previously completed roadmap work.' : '';
   }
 

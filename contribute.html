@@ -43,7 +43,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
 
   <!-- Core CSS -->
-  <link rel="stylesheet" href="styles.css?v=4.7">
+  <link rel="stylesheet" href="styles.css?v=4.8">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -259,39 +259,49 @@
     </section>
 
     <!-- Complete Issues & Roadmap Tracks Section -->
-    <section class="section-alt" style="padding: 3.5rem 0;" id="issues">
+    <section class="section-alt" id="issues" aria-labelledby="issues-title">
       <div class="container">
-        <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
-          <div class="badge-subtitle">Open Roadmap &amp; Bounties</div>
-          <h2>Contribution Issues</h2>
-          <p>Find work to contribute to and see what the community has completed. <a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues?q=is%3Aissue">View all issues on GitHub</a>.</p>
+        <div class="issues-heading">
+          <div>
+            <h2 id="issues-title">Contribution Issues</h2>
+            <p>Find work to contribute to and see what the community has completed.</p>
+          </div>
+          <a class="issue-link issues-all-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues?q=is%3Aissue">View all issues on GitHub <span aria-hidden="true">&nearr;</span></a>
         </div>
 
         <p class="issues-status" id="issues-status" role="status"></p>
-        <section class="issue-group" aria-labelledby="open-issues-title">
-          <h3 id="open-issues-title">Open Issues</h3>
-          <p class="issue-group-empty" id="open-issues-empty" hidden></p>
-          <div class="contribute-tracks-grid" id="open-issues-grid"></div>
+        <section class="issue-group issue-group-open" aria-labelledby="open-issues-title">
+          <header class="issue-group-header">
+            <span class="issue-group-marker" aria-hidden="true"></span>
+            <h3 id="open-issues-title">Open Issues</h3>
+            <span class="issue-group-count" id="open-issues-count" hidden></span>
+          </header>
+          <p class="issue-group-empty" id="open-issues-empty" hidden>No open issues.</p>
+          <div class="issue-grid" id="open-issues-grid" hidden></div>
         </section>
         <section class="issue-group" aria-labelledby="closed-issues-title">
-          <h3 id="closed-issues-title">Closed Issues</h3>
+          <header class="issue-group-header">
+            <span class="issue-group-marker" aria-hidden="true"></span>
+            <h3 id="closed-issues-title">Closed Issues</h3>
+            <span class="issue-group-count" id="closed-issues-count" hidden></span>
+          </header>
           <p class="issue-group-empty" id="closed-issues-empty" hidden>No closed issues.</p>
-          <div class="contribute-tracks-grid" id="closed-issues-grid"></div>
+          <div class="issue-grid" id="closed-issues-grid" hidden></div>
         </section>
 
         <template id="issue-card-template">
-          <article class="track-card">
-            <div class="track-top">
-              <div class="track-pills">
-                <span class="track-pill pill-issue"></span>
-                <span class="track-pill pill-state"></span>
-              </div>
-            </div>
-            <h4 class="track-title"></h4>
-            <p class="track-desc" hidden></p>
-            <div class="track-meta">
-              <a class="btn-track-claim" target="_blank" rel="noopener noreferrer">View issue on GitHub &nearr;</a>
-            </div>
+          <article class="issue-card">
+            <header class="issue-card-header">
+              <span class="issue-number"></span>
+              <span class="track-pill pill-state"></span>
+            </header>
+            <h4 class="issue-card-title"></h4>
+            <p class="issue-card-summary" hidden></p>
+            <div class="issue-card-labels" hidden></div>
+            <footer class="issue-card-footer">
+              <p class="issue-card-credit" hidden></p>
+              <a class="issue-link" target="_blank" rel="noopener noreferrer">View issue on GitHub <span aria-hidden="true">&nearr;</span></a>
+            </footer>
           </article>
         </template>
       </div>
@@ -562,6 +572,6 @@ npm run build</pre>
     </div>
   </aside>
 
-  <script src="app.js?v=4.8"></script>
+  <script src="app.js?v=4.9"></script>
 </body>
 </html>
