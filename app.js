@@ -623,6 +623,18 @@
       return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
 
+    function readProfile(value) {
+      const text = value.trim();
+      const markdownLink = text.match(/^\[[^\]]+\]\(\s*(<[^<>]+>|[^\s)]+)(?:\s+["'][^"']*["'])?\s*\)$/);
+      const address = (markdownLink ? markdownLink[1] : text).replace(/^<([^<>]+)>$/, '$1');
+      try {
+        const url = new URL(address);
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url : null;
+      } catch {
+        return null;
+      }
+    }
+
     // Credits must be fetched always from this file on GitHub not any other
     const CREDITS_URL = 'https://raw.githubusercontent.com/ankit-kumar-khandelwal/tracernest-logger/main/CREDITS.md';
     let raw = '';
@@ -660,7 +672,7 @@
       let role = '';
       let focus = '';
       let quote = '';
-      let profile = '';
+      let profile = null;
 
       for (let i = 1; i < lines.length; i++) {
         const l = lines[i].trim();
@@ -671,7 +683,7 @@
         const mQuote = l.match(/^\*\*Quote:\*\*\s*(.*)$/i);
         if (mQuote) quote = mQuote[1].trim();
         const mProf = l.match(/^\*\*Profile:\*\*\s*(.*)$/i);
-        if (mProf) profile = mProf[1].trim();
+        if (mProf) profile = readProfile(mProf[1]);
       }
 
       if (quote.startsWith('"') && quote.endsWith('"')) {
@@ -703,21 +715,31 @@
       const card = document.createElement('div');
       card.className = 'credit-card';
       const initials = getInitials(adv.name);
-      let footerHtml = '';
-      if (adv.profile && adv.profile.startsWith('http')) {
-        const isLinkedIn = adv.profile.includes('linkedin.com');
-        footerHtml = `
-          <div class="credit-card-footer">
-            <a href="${escapeHtml(adv.profile)}" target="_blank" rel="noopener noreferrer" class="btn-credit-linkedin" title="View ${escapeHtml(adv.name)}'s ${isLinkedIn ? 'LinkedIn Profile' : 'Profile'}">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                ${isLinkedIn 
-                  ? '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle>'
-                  : '<line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline>'
-                }
-              </svg>
-              <span>${isLinkedIn ? 'LinkedIn Profile &nearr;' : 'View Profile &nearr;'}</span>
-            </a>
-          </div>`;
+      const focusTags = adv.focus.split(/,\s*(?:and\s+)?/i)
+        .map(tag => tag.trim())
+        .filter(Boolean)
+        .map(tag => `<li>${escapeHtml(tag)}</li>`)
+        .join('');
+      const focusHtml = focusTags
+        ? `<ul class="credit-focus-tags" role="list" aria-label="Focus areas">${focusTags}</ul>`
+        : '';
+
+      let profileHtml = '';
+      if (adv.profile) {
+        const hostname = adv.profile.hostname;
+        const isLinkedIn = hostname === 'linkedin.com' || hostname.endsWith('.linkedin.com');
+        const profileLabel = isLinkedIn ? 'LinkedIn profile' : 'Profile';
+        profileHtml = `
+          <a href="${escapeHtml(adv.profile.href)}" target="_blank" rel="noopener noreferrer"
+            class="btn-credit-linkedin credit-profile-link" title="${profileLabel}"
+            aria-label="View ${escapeHtml(adv.name)}'s ${profileLabel}">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              ${isLinkedIn
+                ? '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle>'
+                : '<path d="M7 17 17 7M7 7h10v10"></path>'}
+            </svg>
+          </a>`;
       }
       card.innerHTML = `
         <div class="credit-card-top">
@@ -725,11 +747,11 @@
           <div class="credit-person-info">
             <h3 class="credit-name">${escapeHtml(adv.name)}</h3>
             <div class="credit-role">${escapeHtml(adv.role)}</div>
-            ${adv.focus ? `<span class="credit-tag">${escapeHtml(adv.focus)}</span>` : ''}
           </div>
+          ${profileHtml}
         </div>
         <p class="credit-quote">&ldquo;${escapeHtml(adv.quote)}&rdquo;</p>
-        ${footerHtml}
+        ${focusHtml}
       `;
       creditsGrid.appendChild(card);
     });

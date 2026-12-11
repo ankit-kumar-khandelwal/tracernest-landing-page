@@ -126,10 +126,6 @@ const server = http.createServer((req, res) => {
         : ext === '.html' || ext === '.css' || ext === '.js' ? 'no-cache, must-revalidate' : 'public, max-age=86400'
     });
 
-    if (safePath === path.join(BASE_DIR, 'index.html') || safePath === path.join(BASE_DIR, 'contact.html')) {
-      headers['Content-Security-Policy'] += ' frame-src https://github.com/sponsors/ankit-kumar-khandelwal/button;';
-    }
-
     res.writeHead(200, headers);
     const stream = fs.createReadStream(safePath);
     stream.pipe(res);
