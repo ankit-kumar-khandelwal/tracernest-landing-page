@@ -144,6 +144,8 @@
             <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
             <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Dashboard</a></li>
             <li><a class="nav-link-item" href="/laravel-logging-dashboard.html#setup">Laravel Installation</a></li>
+            <li><a class="nav-link-item" href="/go-logging.html">Go Logging</a></li>
+            <li><a class="nav-link-item" href="/python-logging.html">Python Logging</a></li>
           </ul>
         </details>
         <details class="nav-group" name="site-navigation">
@@ -398,7 +400,7 @@
         <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
           <div class="badge-subtitle">Native Ecosystem</div>
           <h2>Complete Package Architecture &amp; Runtimes</h2>
-          <p>TracerNest offers two production-grade packages built to deliver end-to-end telemetry across Node.js microservices and enterprise Laravel applications.</p>
+          <p>Run TracerNest in Node.js or Laravel, or forward application logs from Go and Python to a shared collector.</p>
         </div>
 
         <div class="packages-deep-grid">
@@ -465,7 +467,7 @@
                 </div>
               </div>
             </div>
-            <p class="pkg-desc">Distributed directly via <code>tracernest-logger</code> on npm (and published via <code>npx tracernest-install-laravel</code>), this native PHP middleware and Monolog handler bridge connects Laravel 13, 12, and 11 applications to the TracerNest telemetry engine without opening secondary ports or requiring a separate Composer package repository.</p>
+            <p class="pkg-desc">The PHP middleware and Monolog integration is available through Composer on Packagist and through the npm scaffolding tool. It serves the dashboard on the Laravel application's existing HTTP port.</p>
             <ul class="pkg-features-list">
               <li>
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -488,9 +490,37 @@
               <a href="laravel-logging-dashboard.html" class="btn btn-secondary-outline" title="Dedicated Laravel Page">
                 <span>View Laravel Landing Page &rarr;</span>
               </a>
-              <a href="self-hosted-logging-laravel-13-monolog-bridge.html" class="btn btn-ghost">
-                <span>Read Integration Guide &rarr;</span>
+              <a href="https://packagist.org/packages/tracernest/tracernest-logger#v2.1.7" class="btn btn-ghost">
+                <span>Packagist v2.1.7 &nearr;</span>
               </a>
+            </div>
+          </article>
+
+          <article class="pkg-card">
+            <div class="pkg-header">
+              <div>
+                <h3 class="pkg-name">TracerNest for Go</h3>
+                <span class="pkg-tag">Go 1.21+ &bull; v2.1.7</span>
+              </div>
+            </div>
+            <p class="pkg-desc">Forward structured <code>log/slog</code> records from Go services and workers to a TracerNest collector.</p>
+            <div class="pkg-footer">
+              <a href="go-logging.html" class="btn btn-secondary-outline">Go setup &rarr;</a>
+              <a href="https://pkg.go.dev/github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2" class="btn btn-ghost">pkg.go.dev &nearr;</a>
+            </div>
+          </article>
+
+          <article class="pkg-card">
+            <div class="pkg-header">
+              <div>
+                <h3 class="pkg-name">TracerNest for Python</h3>
+                <span class="pkg-tag">Python 3.9+ &bull; 2.1.7</span>
+              </div>
+            </div>
+            <p class="pkg-desc">Attach a <code>logging.Handler</code> to send log records from Python applications and workers in background batches.</p>
+            <div class="pkg-footer">
+              <a href="python-logging.html" class="btn btn-secondary-outline">Python setup &rarr;</a>
+              <a href="https://pypi.org/project/tracernest-logger/" class="btn btn-ghost">PyPI &nearr;</a>
             </div>
           </article>
         </div>

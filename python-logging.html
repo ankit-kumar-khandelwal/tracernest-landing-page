@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Forward logs from Python apps and workers using the standard logging module. The zero-dependency handler batches records in a background thread and sends them to your self-hosted TracerNest collector.">
+  <title>Python Application Logging with TracerNest | TracerNest</title>
+  <link rel="canonical" href="https://tracernest.info/python-logging.html">
+  <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
+  <link rel="stylesheet" href="styles.css?v=5.8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Python Application Logging with TracerNest">
+  <meta property="og:description" content="Forward logs from Python apps and workers using the standard logging module. The zero-dependency handler batches records in a background thread and sends them to your self-hosted TracerNest collector.">
+  <meta property="og:url" content="https://tracernest.info/python-logging.html">
+  <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-logo" aria-label="TracerNest Home">
+        <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="28" height="28" class="brand-logo-img">
+        <span class="logo-text">Tracer<strong>Nest</strong></span>
+        <span class="version-badge" id="nav-version">v1.9.8</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <details class="nav-group" name="site-navigation">
+          <summary>Product</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/#demo">Live Demo</a></li>
+            <li><a class="nav-link-item" href="/#features">Features</a></li>
+            <li><a class="nav-link-item" href="/#architecture">Architecture</a></li>
+            <li><a class="nav-link-item" href="/#comparison">Comparison</a></li>
+            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
+            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Dashboard</a></li>
+            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html#setup">Laravel Installation</a></li>
+            <li><a class="nav-link-item" href="/go-logging.html">Go Logging</a></li>
+            <li><a class="nav-link-item" href="/python-logging.html" aria-current="page">Python Logging</a></li>
+          </ul>
+        </details>
+        <details class="nav-group" name="site-navigation">
+          <summary>Resources</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/blogs.html">All Blogs</a></li>
+            <li><a class="nav-link-item" href="/node-js-logger-zero-dependencies-guide.html">Zero-Dependency Node.js Logging</a></li>
+            <li><a class="nav-link-item" href="/express-log-viewer-without-extra-ports.html">Express Log Viewer</a></li>
+            <li><a class="nav-link-item" href="/encrypt-application-logs-aes-256-gcm-nodejs.html">Encrypting Application Logs</a></li>
+            <li><a class="nav-link-item" href="/microservices-distributed-tracing-sqlite-mysql.html">Distributed Tracing</a></li>
+            <li><a class="nav-link-item" href="/zero-downtime-sqlite-to-mysql-migration.html">SQLite to MySQL Migration</a></li>
+            <li><a class="nav-link-item" href="/pino-vs-winston-vs-tracernest-comparison.html">Pino vs. Winston vs. TracerNest</a></li>
+            <li><a class="nav-link-item" href="/errsole-alternative-nodejs-zero-port-telemetry.html">Errsole Alternative</a></li>
+            <li><a class="nav-link-item" href="/self-hosted-logging-laravel-13-monolog-bridge.html">Laravel Logging Guide</a></li>
+            <li><a class="nav-link-item" href="/eliminating-supply-chain-vulnerabilities-nodejs.html">Node.js Supply Chain Security</a></li>
+            <li><a class="nav-link-item" href="/global-telemetry-architecture-self-hosting-logs.html">Global Telemetry Architecture</a></li>
+          </ul>
+        </details>
+        <details class="nav-group" name="site-navigation">
+          <summary>Project</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/about.html">About Us</a></li>
+            <li><a class="nav-link-item" href="/security.html">Security</a></li>
+            <li><a class="nav-link-item" href="/stats/">Statistics</a></li>
+            <li><a class="nav-link-item" href="/contribute.html">Contribute</a></li>
+            <li><a class="nav-link-item" href="/#credits">Credits</a></li>
+            <li><a class="nav-link-item" href="/contact.html">Contact Us</a></li>
+          </ul>
+        </details>
+        <details class="nav-group" name="site-navigation">
+          <summary>Regions</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/brazil.html">Brazil</a></li>
+            <li><a class="nav-link-item" href="/canada.html">Canada</a></li>
+            <li><a class="nav-link-item" href="/germany.html">Germany</a></li>
+            <li><a class="nav-link-item" href="/india.html">India</a></li>
+            <li><a class="nav-link-item" href="/ireland.html">Ireland</a></li>
+            <li><a class="nav-link-item" href="/netherlands.html">Netherlands</a></li>
+            <li><a class="nav-link-item" href="/poland.html">Poland</a></li>
+            <li><a class="nav-link-item" href="/united-kingdom.html">United Kingdom</a></li>
+            <li><a class="nav-link-item" href="/united-states.html">United States</a></li>
+          </ul>
+        </details>
+        <div class="mobile-nav-footer">
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
+            <span>Star on GitHub</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Switch between dark and light theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="19.78" y1="4.22" x2="18.36" y2="5.64"></line></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github btn-star-nav">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span>Star</span>
+        </a>
+
+        <a href="https://pypi.org/project/tracernest-logger/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-install-nav">
+          <span>Install</span>
+        </a>
+
+        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links" title="Menu">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-backdrop" id="mobile-backdrop"></div>
+  </header>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="subpage-badge">PyPI package &bull; 2.1.7 &bull; Python 3.9+</div>
+        <h1 class="subpage-title">Python Application Logging with TracerNest</h1>
+        <p class="subpage-subtitle">Forward logs from Python apps and workers using the standard logging module. The zero-dependency handler batches records in a background thread and sends them to your self-hosted TracerNest collector.</p>
+        <div class="subpage-hero-actions">
+          <a class="btn btn-large btn-primary" href="#setup">Try the Python package</a>
+          <a class="btn btn-large btn-outline" href="https://pypi.org/project/tracernest-logger/">View on PyPI &nearr;</a>
+          <a class="btn btn-large btn-outline" href="#contribute">Report an issue or contribute</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup" class="section-alt" aria-labelledby="setup-title">
+      <div class="container blog-article-body" style="max-width: 56rem;">
+        <h2 id="setup-title">Send your first Python log</h2>
+
+        <h3 id="collector">Start a collector</h3>
+        <p>Use an existing TracerNest collector or run this local example. The standalone collector requires Node.js 22.5 or later. Use the ingest URL printed by the server if you change its host, port, or mount path.</p>
+        <div class="quick-start-code">
+          <div class="quick-start-code-toolbar">
+            <span>Start the collector</span>
+            <button type="button" class="copy-btn" data-copy-snippet aria-describedby="collector" hidden><span>Copy</span></button>
+          </div>
+          <pre tabindex="0" aria-label="Start the collector"><code>npx --yes --package=tracernest-logger@2.1.7 tracernest-server --host 127.0.0.1</code></pre>
+        </div>
+        <p>Set <code>TRACERNEST_INGEST_KEY</code> in the environment where you will run the example. Use the collector's configured key. If the local collector generates a key, it is stored in <code>.tracernest/.master.key</code> in the directory where you started it.</p>
+
+        <h3 id="install">Install the package</h3>
+        <p>Run this in your project?s Python environment.</p>
+        <div class="quick-start-code">
+          <div class="quick-start-code-toolbar">
+            <span>Install for Python</span>
+            <button type="button" class="copy-btn" data-copy-snippet aria-describedby="install" hidden><span>Copy</span></button>
+          </div>
+          <pre tabindex="0" aria-label="Install for Python"><code>python -m pip install tracernest-logger==2.1.7</code></pre>
+        </div>
+
+        <h3 id="example">Send a log</h3>
+        <p>Save this example as <code>example.py</code>, then run <code>python example.py</code>. In a long-running application, attach the handler during startup and close it during shutdown.</p>
+        <div class="quick-start-code">
+          <div class="quick-start-code-toolbar">
+            <span>Python example</span>
+            <button type="button" class="copy-btn" data-copy-snippet aria-describedby="example" hidden><span>Copy</span></button>
+          </div>
+          <pre tabindex="0" aria-label="Python example"><code>import logging
+import os
+
+from tracernest_handler import TracerNestHandler
+
+handler = TracerNestHandler(
+    endpoint=&quot;http://127.0.0.1:8001/tracernest/api/logs/ingest&quot;,
+    api_key=os.environ[&quot;TRACERNEST_INGEST_KEY&quot;],
+    service=&quot;python-example&quot;,
+)
+
+logger = logging.getLogger(&quot;example&quot;)
+logger.setLevel(logging.INFO)
+logger.addHandler(handler)
+
+try:
+    logger.info(&quot;Python adapter connected&quot;)
+finally:
+    logger.removeHandler(handler)
+    handler.close()</code></pre>
+        </div>
+        <p>Open <code>http://127.0.0.1:8001/tracernest</code>, sign in after completing setup if prompted, and look for <code>python-example</code>. The handler uses a bounded queue. When testing delivery, check the collector for the record and confirm that the ingest URL and key match your setup.</p>
+      </div>
+    </section>
+
+    <section id="contribute" aria-labelledby="contribute-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="contribute-title">Help improve the Python integration</h2>
+          <p>Try the handler in a CLI, worker, or web app. Framework examples, shutdown tests, and improvements to log record handling are welcome. If something breaks, report the package and runtime versions, a minimal example, and what happened. Remove credentials and private log content before sharing.</p>
+        </div>
+        <div class="hero-cta-buttons">
+          <a class="btn btn-primary" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/new/choose">Report a Python issue &nearr;</a>
+          <a class="btn btn-outline" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/tree/main/integrations/python">Browse the Python source &nearr;</a>
+          <a class="btn btn-outline" href="contribute.html">Read the contribution guide</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt" aria-labelledby="integrations-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="integrations-title">Other integrations</h2>
+        </div>
+        <div class="hero-cta-buttons">
+          <a class="btn btn-outline" href="go-logging.html">Go logging</a>
+          <a class="btn btn-outline" href="laravel-logging-dashboard.html">Laravel logging</a>
+          <a class="btn btn-outline" href="about.html#packages">All packages</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="24" height="24">
+          <span class="logo-text">Tracer<strong>Nest</strong></span>
+        </div>
+        <p>Open-source application logging and a self-hosted dashboard for Node.js, Laravel, Go, and Python.</p>
+        <div class="footer-badges">
+          <span class="badge-pill">Apache 2.0 License</span>
+          <span class="badge-pill">Zero Dependencies</span>
+          <span class="badge-pill">Zero Extra Ports</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="/#demo">Live Demo</a>
+          <a href="/#features">Features</a>
+          <a href="/#comparison">Comparison</a>
+          <a href="benchmarks.html">Benchmarks</a>
+          <a href="about.html">About Us</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="security.html">Security</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="/#credits">Credits</a>
+          <a href="contribute.html">Contributing</a>
+        </div>
+        <!-- Dedicated Footer-only Country Pages -->
+        <div class="footer-col">
+          <h4>Global Telemetry</h4>
+          <a href="united-states.html">United States 🇺🇸</a>
+          <a href="india.html">India 🇮🇳</a>
+          <a href="netherlands.html">Netherlands 🇳🇱</a>
+          <a href="poland.html">Poland 🇵🇱</a>
+          <a href="canada.html">Canada 🇨🇦</a>
+          <a href="germany.html">Germany 🇩🇪</a>
+          <a href="united-kingdom.html">United Kingdom 🇬🇧</a>
+          <a href="brazil.html">Brazil 🇧🇷</a>
+          <a href="ireland.html">Ireland 🇮🇪</a>
+        </div>
+        <div class="footer-col">
+          <h4>Ecosystem</h4>
+          <a href="laravel-logging-dashboard.html">Laravel Logging Dashboard</a>
+          <a href="go-logging.html">Go Logging</a>
+          <a href="python-logging.html">Python Logging</a>
+          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer">NPM Registry</a>
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank" rel="noopener noreferrer">Reviews (#26)</a>
+          <a href="llms.txt" target="_blank">llms.txt (AI Docs)</a>
+          <a href="sitemap.xml" target="_blank">Sitemap</a>
+        </div>
+        <div class="footer-col">
+          <h4>Maintainer &amp; Contact</h4>
+          <a href="mailto:ankit@tracernest.online">ankit@tracernest.online</a>
+          <a href="mailto:info@tracernest.online">info@tracernest.online</a>
+          <a href="mailto:support@tracernest.online">support@tracernest.online</a>
+          <a href="mailto:security@tracernest.online">security@tracernest.online</a>
+          <a href="https://www.linkedin.com/in/ankit-khandelwal-3068a9194/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+          <a href="https://github.com/ankit-kumar-khandelwal" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="container footer-directory" aria-labelledby="footer-directory-heading">
+      <h2 id="footer-directory-heading">Launch &amp; Directory Listings</h2>
+      <ul class="footer-directory-badges" role="list">
+        <li>
+          <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener"
+            aria-label="Established online - Public launch record">
+            <img src="https://websitelaunches.com/badge/tracernest.info.svg?theme=dark"
+              alt="Established online - Public launch record" width="255" height="55">
+          </a>
+        </li>
+        <li>
+          <a href="https://smollaunch.com" target="_blank" rel="noopener">
+            <img src="https://smollaunch.com/badges/featured-dark.svg" alt="TracerNest &mdash; Featured on Smol Launch"
+              loading="lazy" width="250" height="60">
+          </a>
+        </li>
+        <li>
+          <a href="https://launchnest.io/p/tracernest-self-hosted-node-js-logging-library-amp-log-vi" target="_blank"
+            rel="noopener" class="badge-launchnest"
+            aria-label="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Vi on LaunchNest">
+            <img
+              src="https://launchnest.io/badge/tracernest-self-hosted-node-js-logging-library-amp-log-vi.svg?variant=featured"
+              alt="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Vi on LaunchNest" width="220" height="56">
+          </a>
+        </li>
+        <li>
+          <a href="https://saascity.io" target="_blank" rel="noopener nofollow" class="badge-saascity">
+            <img src="https://saascity.io/badges/featured-dark.svg" alt="Featured on SaaSCity" width="150" height="54" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://www.codehype.ai/product/tracernest?utm_source=codehype_badge" target="_blank"
+            rel="noopener noreferrer">
+            <img class="badge-codehype" src="https://www.codehype.ai/badges/tracernest.svg?variant=find-us&amp;v=20"
+              alt="Featured on CodeHype" width="180" height="65" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://devtool.io" target="_blank" rel="noopener" class="devtool-badge"
+            aria-label="Listed on DevTool.io">
+            <span class="devtool-badge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </span>
+            <span class="devtool-badge-text">
+              <span class="devtool-badge-kicker">LISTED ON</span>
+              <span class="devtool-badge-title">DevTool.io</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div class="footer-bottom-left">
+          <p>&copy; 2026 Ankit Khandelwal. Released under the Apache 2.0 License.</p>
+          <p style="color: var(--text-dim); font-size: 0.775rem; margin-top: 0.25rem;">Security Hardened &bull; Zero External Ports &bull; 100% Free &amp; Open Source</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js?v=4.8"></script>
+</body>
+</html>

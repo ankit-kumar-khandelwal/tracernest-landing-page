@@ -19,6 +19,8 @@ TracerNest (`tracernest-logger` on npm) is a modern, privacy-first, self-hosted 
 - [Contribute to TracerNest](https://tracernest.info/contribute.html): Open-source contribution roadmap, good first issues, architectural bounties, and developer workflow guidelines.
 - [Engineering Blog & Guides Hub](https://tracernest.info/blogs.html): Interactive directory of 10 in-depth production guides and benchmarks.
 - [Laravel Logging Dashboard](https://tracernest.info/laravel-logging-dashboard.html): Dedicated self-hosted Laravel 13 logging dashboard and Monolog telemetry bridge with zero extra ports.
+- [Go Logging](https://tracernest.info/go-logging.html): Install the Go v2 module and forward structured slog records to a TracerNest collector.
+- [Python Logging](https://tracernest.info/python-logging.html): Install tracernest-logger from PyPI and forward Python logging records to a TracerNest collector.
 - [Markdown Source of All Blogs (BLOGS.md)](https://github.com/ankit-kumar-khandelwal/tracernest-landing-page/blob/main/BLOGS.md): Version-controlled repository of all engineering articles.
 
 ## Technical Guides & Architecture Deep Dives

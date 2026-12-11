@@ -209,6 +209,8 @@
             <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
             <li><a class="nav-link-item" href="/laravel-logging-dashboard.html" aria-current="page">Laravel Dashboard</a></li>
             <li><a class="nav-link-item" href="/laravel-logging-dashboard.html#setup">Laravel Installation</a></li>
+            <li><a class="nav-link-item" href="/go-logging.html">Go Logging</a></li>
+            <li><a class="nav-link-item" href="/python-logging.html">Python Logging</a></li>
           </ul>
         </details>
         <details class="nav-group" name="site-navigation">
@@ -335,6 +337,9 @@
           <a href="#setup" class="btn btn-large btn-accent">
             <span>View Laravel Setup Guide</span>
           </a>
+          <a href="https://packagist.org/packages/tracernest/tracernest-logger#v2.1.7" class="btn btn-large btn-outline">
+            <span>Packagist v2.1.7 &nearr;</span>
+          </a>
           <a href="/#demo" class="btn btn-large btn-outline">
             <span>Live Interactive Demo</span>
           </a>
@@ -417,11 +422,12 @@
           <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.75rem;">
             Install with Composer or npm
           </h3>
-          <p style="color: var(--text-muted); margin-bottom: 1rem;">Run one of these options from your Laravel project. Composer uses Laravel package auto-discovery. The npm installer scaffolds the PHP integration and registers it with your app.</p>
+          <p style="color: var(--text-muted); margin-bottom: 1rem;">Run one of these options from your Laravel project. The <a class="blog-content-link" href="https://packagist.org/packages/tracernest/tracernest-logger#v2.1.7">v2.1.7 release on Packagist</a> uses Laravel package auto-discovery. The npm installer scaffolds the PHP integration and registers it with your app.</p>
           <div class="blog-code-block">
             <div class="blog-code-header"><span>Composer</span></div>
             <pre tabindex="0" aria-label="Composer install command"><code>composer require tracernest/tracernest-logger</code></pre>
           </div>
+          <p style="color: var(--text-muted);">If the package is already installed, run <code>composer update tracernest/tracernest-logger</code> to install the latest version allowed by your project's Composer constraints.</p>
           <div class="blog-code-block">
             <div class="blog-code-header"><span>npm</span></div>
             <pre tabindex="0" aria-label="npm install and scaffold commands"><code>npm install tracernest-logger
@@ -594,6 +600,19 @@ npx tracernest-install-laravel</code></pre>
               </p>
             </div>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contribute" aria-labelledby="laravel-contribute-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="laravel-contribute-title">Help improve the Laravel integration</h2>
+          <p>Try the Composer release in your Laravel app. If you find a problem, include your Laravel, PHP, and package versions, your install method, and a minimal example.</p>
+        </div>
+        <div class="hero-cta-buttons">
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/issues/new/choose" class="btn btn-primary">Report a Laravel issue &nearr;</a>
+          <a href="contribute.html" class="btn btn-outline">Read the contribution guide</a>
         </div>
       </div>
     </section>
