@@ -7,7 +7,7 @@
   <title>Structured Go Logging with TracerNest | TracerNest</title>
   <link rel="canonical" href="https://tracernest.info/go-logging.html">
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
-  <link rel="stylesheet" href="styles.css?v=5.8">
+  <link rel="stylesheet" href="styles.css?v=5.10">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Structured Go Logging with TracerNest">
   <meta property="og:description" content="Forward logs from Go services and workers with a zero-dependency handler for log/slog. The handler sends records in background batches to your self-hosted TracerNest collector.">
@@ -35,7 +35,9 @@
             <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Dashboard</a></li>
             <li><a class="nav-link-item" href="/laravel-logging-dashboard.html#setup">Laravel Installation</a></li>
             <li><a class="nav-link-item" href="/go-logging.html" aria-current="page">Go Logging</a></li>
+            <li><a class="nav-link-item" href="/go-logging.html#setup">Go Installation</a></li>
             <li><a class="nav-link-item" href="/python-logging.html">Python Logging</a></li>
+            <li><a class="nav-link-item" href="/python-logging.html#setup">Python Installation</a></li>
           </ul>
         </details>
         <details class="nav-group" name="site-navigation">
@@ -114,24 +116,41 @@
   </header>
 
   <main>
-    <section class="subpage-hero">
-      <div class="container">
-        <div class="subpage-badge">Go module &bull; v2.1.7 &bull; Go 1.21+</div>
-        <h1 class="subpage-title">Structured Go Logging with TracerNest</h1>
-        <p class="subpage-subtitle">Forward logs from Go services and workers with a zero-dependency handler for log/slog. The handler sends records in background batches to your self-hosted TracerNest collector.</p>
-        <div class="subpage-hero-actions">
-          <a class="btn btn-large btn-primary" href="#setup">Try the Go package</a>
+    <section class="hero-section integration-hero">
+      <div class="container hero-content">
+        <nav class="integration-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span> <span>Integrations</span>
+          <span aria-hidden="true">/</span> <span aria-current="page">Go Logging</span>
+        </nav>
+        <div class="hero-pill-wrap">
+          <div class="hero-pill">Go 1.21+ &bull; log/slog handler &bull; v2.1.7</div>
+        </div>
+        <h1 class="hero-title">Structured Go Logging with <span class="highlight">TracerNest</span></h1>
+        <p class="hero-subtitle">Send structured logs from Go services and workers to your self-hosted TracerNest collector. The zero-dependency <code>log/slog</code> handler batches records in the background.</p>
+        <div class="quick-start-code integration-install">
+          <div class="quick-start-code-toolbar">
+            <span id="hero-install-command">Install with go get</span>
+            <button type="button" class="copy-btn" data-copy-snippet aria-describedby="hero-install-command"
+              hidden><span aria-live="polite">Copy code</span></button>
+          </div>
+          <pre><code>go get github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2@v2.1.7</code></pre>
+        </div>
+        <div class="hero-cta-buttons">
+          <a class="btn btn-large btn-accent" href="#setup">View Go Setup Guide</a>
           <a class="btn btn-large btn-outline" href="https://pkg.go.dev/github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2">View on pkg.go.dev &nearr;</a>
-          <a class="btn btn-large btn-outline" href="#contribute">Report an issue or contribute</a>
+          <a class="btn btn-large btn-outline" href="/#demo">Live Interactive Demo</a>
         </div>
       </div>
     </section>
 
-    <section id="setup" class="section-alt" aria-labelledby="setup-title">
-      <div class="container blog-article-body" style="max-width: 56rem;">
-        <h2 id="setup-title">Send your first Go log</h2>
+    <section id="setup" class="section-alt integration-setup-section" aria-labelledby="setup-title">
+      <div class="container section-header">
+        <h2 id="setup-title">Go Setup</h2>
+        <p>Start a collector, install the Go handler, and verify your first log in the dashboard.</p>
+      </div>
+      <div class="container blog-article-body integration-setup">
 
-        <h3 id="collector">Start a collector</h3>
+        <h3 id="collector">1. Start a collector</h3>
         <p>Use an existing TracerNest collector or run this local example. The standalone collector requires Node.js 22.5 or later. Use the ingest URL printed by the server if you change its host, port, or mount path.</p>
         <div class="quick-start-code">
           <div class="quick-start-code-toolbar">
@@ -142,7 +161,7 @@
         </div>
         <p>Set <code>TRACERNEST_INGEST_KEY</code> in the environment where you will run the example. Use the collector's configured key. If the local collector generates a key, it is stored in <code>.tracernest/.master.key</code> in the directory where you started it.</p>
 
-        <h3 id="install">Install the package</h3>
+        <h3 id="install">2. Install the package</h3>
         <p>Run this inside your Go module. If you are starting in an empty directory, initialize it with <code>go mod init example.com/tracernest-example</code> first.</p>
         <div class="quick-start-code">
           <div class="quick-start-code-toolbar">
@@ -152,7 +171,7 @@
           <pre tabindex="0" aria-label="Install for Go"><code>go get github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2@v2.1.7</code></pre>
         </div>
 
-        <h3 id="example">Send a log</h3>
+        <h3 id="example">3. Send a log</h3>
         <p>Save this example as <code>main.go</code>, then run <code>go run .</code>. Call <code>Close</code> when shutting down the service so the handler can send queued records.</p>
         <div class="quick-start-code">
           <div class="quick-start-code-toolbar">
@@ -185,6 +204,7 @@ func main() {
     logger.Info(&quot;Go adapter connected&quot;, &quot;component&quot;, &quot;quick-start&quot;)
 }</code></pre>
         </div>
+        <h3 id="dashboard">4. Verify the log in the dashboard</h3>
         <p>Open <code>http://127.0.0.1:8001/tracernest</code>, sign in after completing setup if prompted, and look for <code>go-example</code>. The handler uses a bounded queue. When testing delivery, check the collector for the record and confirm that the ingest URL and key match your setup.</p>
       </div>
     </section>
@@ -219,17 +239,75 @@ func main() {
 
   <footer class="footer">
     <div class="container footer-content">
-      <div class="footer-brand">
-        <div class="footer-logo-row">
-          <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="24" height="24">
-          <span class="logo-text">Tracer<strong>Nest</strong></span>
+      <div class="footer-intro">
+        <div class="footer-brand">
+          <div class="footer-logo-row">
+            <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="24" height="24">
+            <span class="logo-text">Tracer<strong>Nest</strong></span>
+          </div>
+          <p>Open-source application logging and a self-hosted dashboard for Node.js, Laravel, Go, and Python.</p>
+          <div class="footer-badges">
+            <span class="badge-pill">Apache 2.0 License</span>
+            <span class="badge-pill">Zero Dependencies</span>
+            <span class="badge-pill">Zero Extra Ports</span>
+          </div>
         </div>
-        <p>Open-source application logging and a self-hosted dashboard for Node.js, Laravel, Go, and Python.</p>
-        <div class="footer-badges">
-          <span class="badge-pill">Apache 2.0 License</span>
-          <span class="badge-pill">Zero Dependencies</span>
-          <span class="badge-pill">Zero Extra Ports</span>
-        </div>
+
+        <section class="footer-directory" aria-labelledby="footer-directory-heading">
+          <h2 id="footer-directory-heading">Launch &amp; Directory Listings</h2>
+          <ul class="footer-directory-badges" role="list">
+            <li>
+              <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener"
+                aria-label="Established online - Public launch record">
+                <img src="https://websitelaunches.com/badge/tracernest.info.svg?theme=dark"
+                  alt="Established online - Public launch record" width="255" height="55">
+              </a>
+            </li>
+            <li>
+              <a href="https://smollaunch.com" target="_blank" rel="noopener">
+                <img src="https://smollaunch.com/badges/featured-dark.svg" alt="TracerNest &mdash; Featured on Smol Launch"
+                  loading="lazy" width="250" height="60">
+              </a>
+            </li>
+            <li>
+              <a href="https://launchnest.io/p/tracernest-self-hosted-node-js-logging-library-amp-log-vi" target="_blank"
+                rel="noopener" class="badge-launchnest"
+                aria-label="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Vi on LaunchNest">
+                <img
+                  src="https://launchnest.io/badge/tracernest-self-hosted-node-js-logging-library-amp-log-vi.svg?variant=featured"
+                  alt="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Vi on LaunchNest" width="220" height="56">
+              </a>
+            </li>
+            <li>
+              <a href="https://saascity.io" target="_blank" rel="noopener nofollow" class="badge-saascity">
+                <img src="https://saascity.io/badges/featured-dark.svg" alt="Featured on SaaSCity" width="150" height="54" loading="lazy">
+              </a>
+            </li>
+            <li>
+              <a href="https://www.codehype.ai/product/tracernest?utm_source=codehype_badge" target="_blank"
+                rel="noopener noreferrer">
+                <img class="badge-codehype" src="https://www.codehype.ai/badges/tracernest.svg?variant=find-us&amp;v=20"
+                  alt="Featured on CodeHype" width="180" height="65" loading="lazy" decoding="async">
+              </a>
+            </li>
+            <li>
+              <a href="https://devtool.io/tool/tracernest-logger-1" target="_blank" rel="noopener" class="devtool-badge"
+                aria-label="Listed on DevTool.io">
+                <span class="devtool-badge-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </span>
+                <span class="devtool-badge-text">
+                  <span class="devtool-badge-kicker">LISTED ON</span>
+                  <span class="devtool-badge-title">DevTool.io</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
       </div>
 
       <div class="footer-links">
@@ -281,62 +359,6 @@ func main() {
         </div>
       </div>
     </div>
-
-    <section class="container footer-directory" aria-labelledby="footer-directory-heading">
-      <h2 id="footer-directory-heading">Launch &amp; Directory Listings</h2>
-      <ul class="footer-directory-badges" role="list">
-        <li>
-          <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener"
-            aria-label="Established online - Public launch record">
-            <img src="https://websitelaunches.com/badge/tracernest.info.svg?theme=dark"
-              alt="Established online - Public launch record" width="255" height="55">
-          </a>
-        </li>
-        <li>
-          <a href="https://smollaunch.com" target="_blank" rel="noopener">
-            <img src="https://smollaunch.com/badges/featured-dark.svg" alt="TracerNest &mdash; Featured on Smol Launch"
-              loading="lazy" width="250" height="60">
-          </a>
-        </li>
-        <li>
-          <a href="https://launchnest.io/p/tracernest-self-hosted-node-js-logging-library-amp-log-vi" target="_blank"
-            rel="noopener" class="badge-launchnest"
-            aria-label="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Vi on LaunchNest">
-            <img
-              src="https://launchnest.io/badge/tracernest-self-hosted-node-js-logging-library-amp-log-vi.svg?variant=featured"
-              alt="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Vi on LaunchNest" width="220" height="56">
-          </a>
-        </li>
-        <li>
-          <a href="https://saascity.io" target="_blank" rel="noopener nofollow" class="badge-saascity">
-            <img src="https://saascity.io/badges/featured-dark.svg" alt="Featured on SaaSCity" width="150" height="54" loading="lazy">
-          </a>
-        </li>
-        <li>
-          <a href="https://www.codehype.ai/product/tracernest?utm_source=codehype_badge" target="_blank"
-            rel="noopener noreferrer">
-            <img class="badge-codehype" src="https://www.codehype.ai/badges/tracernest.svg?variant=find-us&amp;v=20"
-              alt="Featured on CodeHype" width="180" height="65" loading="lazy" decoding="async">
-          </a>
-        </li>
-        <li>
-          <a href="https://devtool.io" target="_blank" rel="noopener" class="devtool-badge"
-            aria-label="Listed on DevTool.io">
-            <span class="devtool-badge-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
-            </span>
-            <span class="devtool-badge-text">
-              <span class="devtool-badge-kicker">LISTED ON</span>
-              <span class="devtool-badge-title">DevTool.io</span>
-            </span>
-          </a>
-        </li>
-      </ul>
-    </section>
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
         <div class="footer-bottom-left">
