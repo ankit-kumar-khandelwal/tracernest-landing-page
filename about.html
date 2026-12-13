@@ -41,7 +41,7 @@
 
   <!-- Favicon & Stylesheet -->
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
-  <link rel="stylesheet" href="styles.css?v=5.10">
+  <link rel="stylesheet" href="styles.css?v=5.12">
 
   <!-- Early theme script to prevent flash of wrong theme -->
   <script>
@@ -396,30 +396,65 @@
       </div>
     </section>
 
-    <!-- Complete Packages Description Section -->
-    <section class="packages-section section-alt" id="packages" style="padding: 4.5rem 0;">
+    <section class="packages-section section-alt" id="packages" aria-labelledby="packages-title">
       <div class="container">
-        <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
-          <div class="badge-subtitle">Native Ecosystem</div>
-          <h2>Complete Package Architecture &amp; Runtimes</h2>
-          <p>Run TracerNest in Node.js or Laravel, or forward application logs from Go and Python to a shared collector.</p>
+        <div class="section-header">
+          <h2 id="packages-title">Complete Package Architecture &amp; Runtimes</h2>
+          <p>Compare how each TracerNest package runs and where you view its logs.</p>
+        </div>
+
+        <div class="table-responsive package-comparison" role="region" aria-labelledby="packages-title" tabindex="0">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">Runtime</th>
+                <th scope="col">Architecture</th>
+                <th scope="col">Dashboard &amp; storage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="#package-node">Node.js</a></th>
+                <td>Node.js 22.5+</td>
+                <td>Runs in your HTTP server or as a standalone collector.</td>
+                <td>Built-in dashboard with encrypted storage.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#package-laravel">Laravel</a></th>
+                <td>Laravel 13 with PHP 8.3+</td>
+                <td>Runs as middleware and a Monolog handler inside your Laravel app.</td>
+                <td>Built-in dashboard on the app&rsquo;s HTTP port with encrypted storage.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#package-go">Go</a></th>
+                <td>Go 1.21+</td>
+                <td>A <code>log/slog</code> handler batches and sends records over HTTP.</td>
+                <td>Uses the receiving TracerNest collector&rsquo;s dashboard and storage.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#package-python">Python</a></th>
+                <td>Python 3.9+</td>
+                <td>A <code>logging.Handler</code> batches and sends records over HTTP.</td>
+                <td>Uses the receiving TracerNest collector&rsquo;s dashboard and storage.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="packages-deep-grid">
           <!-- Package 1: tracernest-logger (Node.js) -->
-          <article class="pkg-card highlight">
+          <article class="pkg-card highlight" id="package-node">
             <div class="pkg-header">
-              <div class="pkg-title-wrap">
-                <div class="pkg-icon-badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-                </div>
-                <div>
-                  <h3 class="pkg-name">tracernest-logger</h3>
-                  <span class="pkg-tag">Node.js Package &bull; <span data-dynamic-version>v1.9.8</span></span>
-                </div>
+              <div class="pkg-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+              </div>
+              <div>
+                <h3 class="pkg-name">tracernest-logger</h3>
+                <span class="pkg-tag">Node.js 22.5+ &bull; <span data-dynamic-version>v1.9.8</span></span>
               </div>
             </div>
-            <p class="pkg-desc">The core zero-dependency, zero-port telemetry flight recorder and encrypted log vault for Node.js backends. Hooks natively into your HTTP pipeline without exposing new ports or adding third-party security vulnerabilities.</p>
+            <p class="pkg-desc">The core telemetry package captures Node.js application logs and HTTP requests. Mount it on your existing HTTP server or run it as a standalone collector.</p>
             <ul class="pkg-features-list">
               <li>
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -447,26 +482,24 @@
               </li>
             </ul>
             <div class="pkg-footer">
-              <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary" title="Install tracernest-logger">
-                <span>npm install tracernest-logger &nearr;</span>
+              <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                View on npm <span aria-hidden="true">&nearr;</span>
               </a>
               <a href="/#demo" class="btn btn-secondary-outline">
-                <span>Try Live Demo &rarr;</span>
+                Try live demo <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </article>
 
           <!-- Package 2: TracerNest Laravel 13 PHP Bridge -->
-          <article class="pkg-card">
+          <article class="pkg-card" id="package-laravel">
             <div class="pkg-header">
-              <div class="pkg-title-wrap">
-                <div class="pkg-icon-badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
-                </div>
-                <div>
-                  <h3 class="pkg-name">TracerNest Laravel Bridge</h3>
-                  <span class="pkg-tag">Laravel 13 &bull; Monolog PHP Bridge</span>
-                </div>
+              <div class="pkg-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+              </div>
+              <div>
+                <h3 class="pkg-name">TracerNest Laravel Bridge</h3>
+                <span class="pkg-tag">Laravel 13 &bull; PHP 8.3+</span>
               </div>
             </div>
             <p class="pkg-desc">The PHP middleware and Monolog integration is available through Composer on Packagist and through the npm scaffolding tool. It serves the dashboard on the Laravel application's existing HTTP port.</p>
@@ -489,40 +522,66 @@
               </li>
             </ul>
             <div class="pkg-footer">
-              <a href="laravel-logging-dashboard.html" class="btn btn-secondary-outline" title="Dedicated Laravel Page">
-                <span>View Laravel Landing Page &rarr;</span>
+              <a href="laravel-logging-dashboard.html" class="btn btn-secondary-outline">
+                Laravel guide <span aria-hidden="true">&rarr;</span>
               </a>
-              <a href="https://packagist.org/packages/tracernest/tracernest-logger#v2.1.7" class="btn btn-ghost">
-                <span>Packagist v2.1.7 &nearr;</span>
+              <a href="https://packagist.org/packages/tracernest/tracernest-logger#v2.1.7" class="btn btn-secondary-outline">
+                View on Packagist <span aria-hidden="true">&nearr;</span>
               </a>
             </div>
           </article>
 
-          <article class="pkg-card">
+          <article class="pkg-card" id="package-go">
             <div class="pkg-header">
+              <div class="pkg-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4 4-4 4m8 0h10"/></svg>
+              </div>
               <div>
                 <h3 class="pkg-name">TracerNest for Go</h3>
                 <span class="pkg-tag">Go 1.21+ &bull; v2.1.7</span>
               </div>
             </div>
             <p class="pkg-desc">Forward structured <code>log/slog</code> records from Go services and workers to a TracerNest collector.</p>
+            <ul class="pkg-features-list">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Background batching:</strong> The handler queues records and sends them over HTTP without third-party dependencies.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Shared dashboard:</strong> Search and view logs in the receiving collector, which also handles storage.</span>
+              </li>
+            </ul>
             <div class="pkg-footer">
-              <a href="go-logging.html" class="btn btn-secondary-outline">Go setup &rarr;</a>
-              <a href="https://pkg.go.dev/github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2" class="btn btn-ghost">pkg.go.dev &nearr;</a>
+              <a href="go-logging.html" class="btn btn-secondary-outline">Go setup <span aria-hidden="true">&rarr;</span></a>
+              <a href="https://pkg.go.dev/github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2" class="btn btn-secondary-outline">View on pkg.go.dev <span aria-hidden="true">&nearr;</span></a>
             </div>
           </article>
 
-          <article class="pkg-card">
+          <article class="pkg-card" id="package-python">
             <div class="pkg-header">
+              <div class="pkg-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 13h8m-8 4h8"/></svg>
+              </div>
               <div>
                 <h3 class="pkg-name">TracerNest for Python</h3>
-                <span class="pkg-tag">Python 3.9+ &bull; 2.1.7</span>
+                <span class="pkg-tag">Python 3.9+ &bull; v2.1.7</span>
               </div>
             </div>
-            <p class="pkg-desc">Attach a <code>logging.Handler</code> to send log records from Python applications and workers in background batches.</p>
+            <p class="pkg-desc">Forward application and worker logs to a TracerNest collector with a standard Python <code>logging.Handler</code>.</p>
+            <ul class="pkg-features-list">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Background batching:</strong> A background thread sends queued records over HTTP without third-party dependencies.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Shared dashboard:</strong> Search and view logs in the receiving collector, which also handles storage.</span>
+              </li>
+            </ul>
             <div class="pkg-footer">
-              <a href="python-logging.html" class="btn btn-secondary-outline">Python setup &rarr;</a>
-              <a href="https://pypi.org/project/tracernest-logger/" class="btn btn-ghost">PyPI &nearr;</a>
+              <a href="python-logging.html" class="btn btn-secondary-outline">Python setup <span aria-hidden="true">&rarr;</span></a>
+              <a href="https://pypi.org/project/tracernest-logger/" class="btn btn-secondary-outline">View on PyPI <span aria-hidden="true">&nearr;</span></a>
             </div>
           </article>
         </div>
