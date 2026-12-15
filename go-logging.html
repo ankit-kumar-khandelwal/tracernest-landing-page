@@ -7,7 +7,7 @@
   <title>Structured Go Logging with TracerNest | TracerNest</title>
   <link rel="canonical" href="https://tracernest.info/go-logging.html">
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
-  <link rel="stylesheet" href="styles.css?v=5.10">
+  <link rel="stylesheet" href="styles.css?v=5.14">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Structured Go Logging with TracerNest">
   <meta property="og:description" content="Forward logs from Go services and workers with a zero-dependency handler for log/slog. The handler sends records in background batches to your self-hosted TracerNest collector.">
@@ -18,94 +18,90 @@
   <header class="navbar">
     <div class="nav-container">
       <a href="/" class="brand-logo" aria-label="TracerNest Home">
-        <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="28" height="28" class="brand-logo-img">
+        <img src="/assets/tracernest-logger-icon-transparent.svg" alt="" width="28" height="28"
+          class="brand-logo-img">
         <span class="logo-text">Tracer<strong>Nest</strong></span>
-        <span class="version-badge" id="nav-version">v1.9.8</span>
+        <span class="version-badge" id="nav-version">v2.1.9</span>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <a class="nav-link-item" href="/">Home</a>
+        <a class="nav-link-item" href="/#features">Features</a>
+        <a class="nav-link-item" href="/#demo">Live Demo</a>
         <details class="nav-group" name="site-navigation">
-          <summary>Product</summary>
+          <summary>Integrations</summary>
           <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/#demo">Live Demo</a></li>
-            <li><a class="nav-link-item" href="/#features">Features</a></li>
-            <li><a class="nav-link-item" href="/#architecture">Architecture</a></li>
-            <li><a class="nav-link-item" href="/#comparison">Comparison</a></li>
-            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
-            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Dashboard</a></li>
-            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html#setup">Laravel Installation</a></li>
+            <li><a class="nav-link-item" href="/#quick-start">Node.js Setup</a></li>
+            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Logging</a></li>
             <li><a class="nav-link-item" href="/go-logging.html" aria-current="page">Go Logging</a></li>
-            <li><a class="nav-link-item" href="/go-logging.html#setup">Go Installation</a></li>
             <li><a class="nav-link-item" href="/python-logging.html">Python Logging</a></li>
-            <li><a class="nav-link-item" href="/python-logging.html#setup">Python Installation</a></li>
           </ul>
         </details>
+        <a class="nav-link-item" href="/blogs.html">Blogs</a>
+        <a class="nav-link-item" href="/security.html">Security</a>
         <details class="nav-group" name="site-navigation">
-          <summary>Resources</summary>
+          <summary>More</summary>
           <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/blogs.html">All Blogs</a></li>
-            <li><a class="nav-link-item" href="/node-js-logger-zero-dependencies-guide.html">Zero-Dependency Node.js Logging</a></li>
-            <li><a class="nav-link-item" href="/express-log-viewer-without-extra-ports.html">Express Log Viewer</a></li>
-            <li><a class="nav-link-item" href="/encrypt-application-logs-aes-256-gcm-nodejs.html">Encrypting Application Logs</a></li>
-            <li><a class="nav-link-item" href="/microservices-distributed-tracing-sqlite-mysql.html">Distributed Tracing</a></li>
-            <li><a class="nav-link-item" href="/zero-downtime-sqlite-to-mysql-migration.html">SQLite to MySQL Migration</a></li>
-            <li><a class="nav-link-item" href="/pino-vs-winston-vs-tracernest-comparison.html">Pino vs. Winston vs. TracerNest</a></li>
-            <li><a class="nav-link-item" href="/errsole-alternative-nodejs-zero-port-telemetry.html">Errsole Alternative</a></li>
-            <li><a class="nav-link-item" href="/self-hosted-logging-laravel-13-monolog-bridge.html">Laravel Logging Guide</a></li>
-            <li><a class="nav-link-item" href="/eliminating-supply-chain-vulnerabilities-nodejs.html">Node.js Supply Chain Security</a></li>
-            <li><a class="nav-link-item" href="/global-telemetry-architecture-self-hosting-logs.html">Global Telemetry Architecture</a></li>
-          </ul>
-        </details>
-        <details class="nav-group" name="site-navigation">
-          <summary>Project</summary>
-          <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/about.html">About Us</a></li>
-            <li><a class="nav-link-item" href="/security.html">Security</a></li>
+            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
+            <li><a class="nav-link-item" href="/about.html">About</a></li>
             <li><a class="nav-link-item" href="/stats/">Statistics</a></li>
             <li><a class="nav-link-item" href="/contribute.html">Contribute</a></li>
-            <li><a class="nav-link-item" href="/#credits">Credits</a></li>
-            <li><a class="nav-link-item" href="/contact.html">Contact Us</a></li>
-          </ul>
-        </details>
-        <details class="nav-group" name="site-navigation">
-          <summary>Regions</summary>
-          <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/brazil.html">Brazil</a></li>
-            <li><a class="nav-link-item" href="/canada.html">Canada</a></li>
-            <li><a class="nav-link-item" href="/germany.html">Germany</a></li>
-            <li><a class="nav-link-item" href="/india.html">India</a></li>
-            <li><a class="nav-link-item" href="/ireland.html">Ireland</a></li>
-            <li><a class="nav-link-item" href="/netherlands.html">Netherlands</a></li>
-            <li><a class="nav-link-item" href="/poland.html">Poland</a></li>
-            <li><a class="nav-link-item" href="/united-kingdom.html">United Kingdom</a></li>
-            <li><a class="nav-link-item" href="/united-states.html">United States</a></li>
+            <li><a class="nav-link-item" href="/contact.html">Contact</a></li>
           </ul>
         </details>
         <div class="mobile-nav-footer">
-          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank"
+            rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+            </svg>
             <span>Star on GitHub</span>
+          </a>
+          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer"
+            class="btn btn-primary mobile-btn-full">
+            <span>Install tracernest-logger</span>
           </a>
         </div>
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Switch between dark and light theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="19.78" y1="4.22" x2="18.36" y2="5.64"></line></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode"
+          title="Switch between dark and light theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
         </button>
 
-        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github btn-star-nav">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer"
+          class="btn btn-github btn-nav-star" title="Star on GitHub">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
           </svg>
-          <span>Star</span>
+          <span class="nav-star-text">Star</span>
         </a>
 
-        <a href="https://pkg.go.dev/github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-install-nav">
+        <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary btn-install-nav" aria-label="Install tracernest-logger">
           <span>Install</span>
         </a>
 
-        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links" title="Menu">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links" title="Menu">
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
@@ -123,17 +119,17 @@
           <span aria-hidden="true">/</span> <span aria-current="page">Go Logging</span>
         </nav>
         <div class="hero-pill-wrap">
-          <div class="hero-pill">Go 1.21+ &bull; log/slog handler &bull; v2.1.7</div>
+          <div class="hero-pill">Go 1.21+ &bull; log/slog handler &bull; v2.1.9</div>
         </div>
         <h1 class="hero-title">Structured Go Logging with <span class="highlight">TracerNest</span></h1>
-        <p class="hero-subtitle">Send structured logs from Go services and workers to your self-hosted TracerNest collector. The zero-dependency <code>log/slog</code> handler batches records in the background.</p>
+        <p class="hero-subtitle">Inspect HTTP requests and structured <code>log/slog</code> events on your existing Go server port, or batch logs from services and workers to a self-hosted collector.</p>
         <div class="quick-start-code integration-install">
           <div class="quick-start-code-toolbar">
             <span id="hero-install-command">Install with go get</span>
             <button type="button" class="copy-btn" data-copy-snippet aria-describedby="hero-install-command"
               hidden><span aria-live="polite">Copy code</span></button>
           </div>
-          <pre><code>go get github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2@v2.1.7</code></pre>
+          <pre><code>go get github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2@v2.1.9</code></pre>
         </div>
         <div class="hero-cta-buttons">
           <a class="btn btn-large btn-accent" href="#setup">View Go Setup Guide</a>
@@ -146,18 +142,23 @@
     <section id="setup" class="section-alt integration-setup-section" aria-labelledby="setup-title">
       <div class="container section-header">
         <h2 id="setup-title">Go Setup</h2>
-        <p>Start a collector, install the Go handler, and verify your first log in the dashboard.</p>
+        <p>Mount the embedded dashboard on your existing port or ship logs to a standalone collector.</p>
       </div>
       <div class="container blog-article-body integration-setup">
 
-        <h3 id="collector">1. Start a collector</h3>
+        <h3 id="embedded">Embedded dashboard</h3>
+        <p>Wrap your HTTP router with <code>NewServer(...).Middleware(mux)</code> and capture application logs with <code>tn.SlogHandler()</code>. The in-process ring buffer holds 5,000 entries by default. <a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/go.md">See the embedded setup guide</a>.</p>
+
+        <p><a class="blog-content-link" href="go-slog-net-http-dashboard.html">Go net/http and slog walkthrough</a></p>
+
+        <h3 id="collector">1. Start a collector for remote logs</h3>
         <p>Use an existing TracerNest collector or run this local example. The standalone collector requires Node.js 22.5 or later. Use the ingest URL printed by the server if you change its host, port, or mount path.</p>
         <div class="quick-start-code">
           <div class="quick-start-code-toolbar">
             <span>Start the collector</span>
             <button type="button" class="copy-btn" data-copy-snippet aria-describedby="collector" hidden><span>Copy</span></button>
           </div>
-          <pre tabindex="0" aria-label="Start the collector"><code>npx --yes --package=tracernest-logger@2.1.7 tracernest-server --host 127.0.0.1</code></pre>
+          <pre tabindex="0" aria-label="Start the collector"><code>npx --yes --package=tracernest-logger@2.1.9 tracernest-server --host 127.0.0.1</code></pre>
         </div>
         <p>Set <code>TRACERNEST_INGEST_KEY</code> in the environment where you will run the example. Use the collector's configured key. If the local collector generates a key, it is stored in <code>.tracernest/.master.key</code> in the directory where you started it.</p>
 
@@ -168,7 +169,7 @@
             <span>Install for Go</span>
             <button type="button" class="copy-btn" data-copy-snippet aria-describedby="install" hidden><span>Copy</span></button>
           </div>
-          <pre tabindex="0" aria-label="Install for Go"><code>go get github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2@v2.1.7</code></pre>
+          <pre tabindex="0" aria-label="Install for Go"><code>go get github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2@v2.1.9</code></pre>
         </div>
 
         <h3 id="example">3. Send a log</h3>
@@ -374,6 +375,6 @@ func main() {
       </div>
     </div>
   </footer>
-  <script src="app.js?v=4.8"></script>
+  <script src="app.js?v=5.1"></script>
 </body>
 </html>

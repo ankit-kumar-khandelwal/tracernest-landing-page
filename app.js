@@ -982,19 +982,20 @@
       });
     }
 
-    function closeMobileMenu() {
+    function closeMobileMenu(restoreFocus = false) {
       closeNavGroups();
+      if (!navLinks?.classList.contains('open')) return;
+
       if (mobileMenuToggle) {
         mobileMenuToggle.classList.remove('open');
         mobileMenuToggle.setAttribute('aria-expanded', 'false');
       }
-      if (navLinks) {
-        navLinks.classList.remove('open');
-      }
+      navLinks.classList.remove('open');
       if (mobileBackdrop) {
         mobileBackdrop.classList.remove('open');
       }
       document.body.style.overflow = '';
+      if (restoreFocus) mobileMenuToggle?.focus();
     }
 
     function toggleMobileMenu() {
@@ -1013,7 +1014,8 @@
           mobileBackdrop.classList.add('open');
         }
         document.body.style.overflow = 'hidden';
-        navLinks?.querySelector('summary')?.focus();
+        const firstNavControl = navLinks?.querySelector(':scope > .nav-link-item, summary');
+        firstNavControl?.focus();
       }
     }
 
@@ -1025,11 +1027,11 @@
     }
 
     if (mobileBackdrop) {
-      mobileBackdrop.addEventListener('click', closeMobileMenu);
+      mobileBackdrop.addEventListener('click', () => closeMobileMenu(true));
     }
 
     navLinks?.addEventListener('click', event => {
-      if (event.target.closest('.nav-link-item')) closeMobileMenu();
+      if (event.target.closest('a')) closeMobileMenu(true);
     });
 
     document.addEventListener('click', event => {
@@ -1043,8 +1045,7 @@
           openGroup.open = false;
           openGroup.querySelector('summary').focus();
         } else if (navLinks?.classList.contains('open')) {
-          closeMobileMenu();
-          mobileMenuToggle?.focus();
+          closeMobileMenu(true);
         }
         if (logModal && logModal.style.display === 'flex') {
           closeModal();
@@ -1117,168 +1118,308 @@
     }
   }
 
-  // Default Embedded Technical Articles (Derived from BLOGS.md for zero-latency offline/instant readiness)
+  // Article text from BLOGS.md for full-text search and the legacy hash reader.
   const DEFAULT_BLOG_ARTICLES = [
-  {
-    "title": "Errsole Alternative for Node.js: Why Zero-Port Telemetry is Replacing Heavy APM Daemons",
-    "slug": "errsole-alternative-nodejs-zero-port-telemetry",
-    "date": "2026-11-20",
-    "author": "Ankit Khandelwal",
-    "readTime": "6 min read",
-    "tags": [
-      "Node.js",
-      "Errsole Alternative",
-      "Zero-Port",
-      "Observability"
-    ],
-    "summary": "Discover how TracerNest provides an embedded Errsole-style log dashboard directly on your application port with zero extra open ports, zero dependencies, and authenticated AES-256-GCM encryption.",
-    "content": "The Problem with Traditional Log Dashboards\n      When managing production microservices in Node.js, engineering teams frequently rely on logging dashboards like Errsole, Winston with Express-Winston, or SaaS platforms like Datadog and Sentry. However, traditional dashboard tools introduce two significant engineering compromises:\n\n        Secondary TCP Ports: Most self-hosted log viewers spin up an independent HTTP/WebSocket server on a dedicated port (e.g. 8001 or 9200). In containerized Kubernetes, AWS ECS, or Docker environments, opening extra ports requires modifying ingress controllers, updating AWS Security Group ingress rules, and handling cross-origin authentication headers.\n        Heavy Dependency Trees: Many log packages pull 40+ transitive npm packages (Express middleware, database drivers, WebSockets, Lodash, etc.), expanding your attack surface and introducing recurring CVE alerts.\n\n\n      The Zero-Port Architecture Solution\n      TracerNest took a fundamentally different approach. Instead of creating a new server instance, TracerNest hooks natively into your application's existing HTTP request router (Express, Fastify, or vanilla Node.js http).\n      When a client hits your configured dashboard endpoint—such as GET /tracernest—the TracerNest middleware intercepts the request on the exact same port your API is already running on:\n\n      ```javascript\nconst express = require('express');\nconst { TracerNestLogger } = require('tracernest-logger');\n\nconst app = express();\n\nif (!process.env.ADMIN_PASSWORD) {\n  throw new Error('FATAL: ADMIN_PASSWORD environment variable is required');\n}\n\n// Single-line middleware hooks telemetry on your existing port (e.g. 3000)\nconst tracer = new TracerNestLogger({\n  path: '/tracernest',\n  dialect: 'sqlite', // or 'mysql'\n  masterKey: process.env.TRACERNEST_MASTER_KEY,\n  initialAdmin: {\n    username: 'admin',\n    password: process.env.ADMIN_PASSWORD\n  }\n});\n\napp.use(tracer.middleware());\napp.listen(3000, () => console.log('Server and TracerNest Vault running on port 3000'));\n```\n\n\n      Head-to-Head Comparison: Errsole vs. TracerNest\n\n\n\n\n              Feature\n              TracerNest\n              Errsole\n\n\n\n\n              Extra TCP Ports\n              0 (Attaches to App Port)\n              Port 8001 (or 0 via proxy setup)\n\n\n              Runtime Dependencies\n              0 (dependencies: {})\n              45+ npm packages\n\n\n              At-Rest Encryption\n              AES-256-GCM Authenticated\n              Plaintext disk files\n\n\n              Database Migration\n              Automatic SQLite to MySQL\n              Manual SQL scripts\n\n\n              Laravel 13 Bridge\n              First-class PHP Monolog bridge\n              None (Node.js only)\n\n\n\n\n\n      Conclusion & Next Steps\n      By eliminating dedicated ports and third-party dependencies, TracerNest reduces operational overhead, eliminates cloud SaaS egress bills, and keeps telemetry safe inside your own infrastructure.\n\n---"
-  },
-  {
-    "title": "How to Encrypt Application Logs with AES-256-GCM in Node.js (Zero Dependencies)",
-    "slug": "encrypt-application-logs-aes-256-gcm-nodejs",
-    "date": "2026-11-22",
-    "author": "Ankit Khandelwal",
-    "readTime": "7 min read",
-    "tags": [
-      "Security",
-      "Cryptography",
-      "AES-256-GCM",
-      "Node.js"
-    ],
-    "summary": "Step-by-step guide on implementing hardware-accelerated authenticated log encryption at rest using Node's standard crypto module with zero external dependencies.",
-    "content": "Why Plaintext Logs Are a Critical Liability\n      Application logs frequently contain sensitive customer data: PII, authorization tokens, session cookies, database connection strings, and user emails captured in uncaught exception stack traces. If a database backup leaks or an unauthorized actor gains read access to the SQLite file or MySQL replica, plaintext logs immediately expose sensitive customer data and create critical security vulnerabilities.\n\n      Implementing Authenticated AES-256-GCM\n      AES-GCM (Galois/Counter Mode) provides both confidentiality and tamper-proof message authenticity. Unlike legacy CBC or ECB modes, GCM produces a 128-bit authentication tag that immediately detects bit-flipping and tampering:\n\n      ```javascript\nconst crypto = require('node:crypto');\n\nfunction encryptPayload(plaintext, masterKeyHex) {\n  const masterKey = Buffer.from(masterKeyHex, 'hex'); // 32 bytes (256 bits)\n  const iv = crypto.randomBytes(12); // NIST recommended 96-bit nonce\n\n  const cipher = crypto.createCipheriv('aes-256-gcm', masterKey, iv);\n  const encrypted = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);\n  const authTag = cipher.getAuthTag(); // 16 bytes authentication tag\n\n  return {\n    cipherText: encrypted.toString('base64'),\n    iv: iv.toString('hex'),\n    authTag: authTag.toString('hex')\n  };\n}\n```\n\n\n      Vault Decryption Verification\n      Decryption validates both the ciphertext and the authentication tag. If even a single byte of the encrypted payload or header was modified on disk, Node's native crypto engine will reject the record with an authentication tag mismatch:\n\n      ```javascript\nfunction decryptPayload(vaultEntry, masterKeyHex) {\n  const masterKey = Buffer.from(masterKeyHex, 'hex');\n  const decipher = crypto.createDecipheriv(\n    'aes-256-gcm',\n    masterKey,\n    Buffer.from(vaultEntry.iv, 'hex')\n  );\n  decipher.setAuthTag(Buffer.from(vaultEntry.authTag, 'hex'));\n\n  const decrypted = Buffer.concat([\n    decipher.update(Buffer.from(vaultEntry.cipherText, 'base64')),\n    decipher.final()\n  ]);\n  const plaintext = decrypted.toString('utf8');\n  try {\n    return JSON.parse(plaintext);\n  } catch {\n    return plaintext;\n  }\n}\n```\n\n\n      TracerNest incorporates this cryptographic pipeline by default. Plaintext logs never touch physical disk or database storage—only the local .master.key (with strict 0600 file permissions) can decrypt the log stream.\n\n---"
-  },
-  {
-    "title": "Self-Hosted Logging in Laravel 13: Bridging Monolog with Zero Extra Ports",
-    "slug": "self-hosted-logging-laravel-13-monolog-bridge",
-    "date": "2026-11-24",
-    "author": "Ankit Khandelwal",
-    "readTime": "5 min read",
-    "tags": [
-      "Laravel 13",
-      "PHP",
-      "Monolog",
-      "Telemetry"
-    ],
-    "summary": "How to seamlessly correlate PHP request lifecycles, route durations, and exception stack traces in Laravel 13 directly with TracerNest's unified log vault.",
-    "content": "Bridging the Monolog Ecosystem\n      Laravel 13 continues PHP's modern evolution with PHP 8.2+ type safety and lightning-fast route dispatch. However, logging in distributed microservices where PHP backends communicate with Node.js APIs often leads to fragmented log silos.\n      TracerNest provides the TracerNest Laravel bridge, a native Monolog handler and HTTP middleware package that routes Laravel application telemetry into the same encrypted SQLite or MySQL storage as your Node.js services.\n\n      Installation & Middleware Registration\n      In your config/logging.php:\n\n      ```javascript\n'channels' => [\n    'stack' => [\n        'driver' => 'stack',\n        'channels' => ['single', 'tracernest'],\n        'ignore_exceptions' => false,\n    ],\n\n    'tracernest' => [\n        'driver' => 'custom',\n        'via' => \\App\\Logging\\TracerNestMonologHandler::class,\n        'level' => env('LOG_LEVEL', 'debug'),\n    ],\n],\n```\n\n\n      Request Correlation Across Microservices\n      When an HTTP request triggers an exception or database query delay, TracerNest records:\n\n        The correlation ID (x-request-id)\n        Controller execution duration\n        Memory peak consumption\n        SQL query execution plan and duration\n\n      All encrypted at rest without background Redis/RabbitMQ queue workers.\n\n---"
-  },
-  {
-    "title": "Zero-Downtime SQLite to MySQL Auto-Migration: Production Architecture Guide",
-    "slug": "zero-downtime-sqlite-to-mysql-migration",
-    "date": "2026-11-25",
-    "author": "Ankit Khandelwal",
-    "readTime": "8 min read",
-    "tags": [
-      "Databases",
-      "SQLite",
-      "MySQL",
-      "Migrations"
-    ],
-    "summary": "An architectural deep dive into TracerNest's automated database transition pipeline that scales single-node SQLite logging into high-throughput enterprise MySQL clusters.",
-    "content": "Why Start with SQLite WAL?\n      For single-container applications, edge deployments, and development environments, SQLite with Write-Ahead Logging (PRAGMA journal_mode = WAL) offers astonishingly low read/write latency. Readers do not block writers, and zero setup is required.\n\n      The Challenge of Scaling to Multi-Instance Clusters\n      When your application scales out horizontally across multiple Kubernetes pods or autoscaling server groups, SQLite's single-node file lock becomes a bottleneck. Distributed microservices require a centralized storage backend such as MySQL or MariaDB.\n\n      Automated Schema Drift & Data Migration\n      Instead of requiring manual database migration scripts, TracerNest detects when your configuration changes from dialect: 'sqlite' to dialect: 'mysql':\n\n        Schema Verification: Connects to MySQL and checks for table existence and missing columns using information_schema.columns.\n        Non-Destructive DDL: Automatically executes ALTER TABLE logs ADD COLUMN ... for any newly added telemetry fields.\n        Data Transfer: Safely migrates existing records from the local .db SQLite file into MySQL in streaming batches.\n        Vault Preservation: Preserves your existing .master.key, ensuring historical encrypted entries remain readable in the embedded dashboard.\n\n---"
-  },
-  {
-    "title": "Eliminating Supply Chain Vulnerabilities in Node.js Observability Pipelines",
-    "slug": "eliminating-supply-chain-vulnerabilities-nodejs",
-    "date": "2026-11-26",
-    "author": "Ankit Khandelwal",
-    "readTime": "6 min read",
-    "tags": [
-      "Node.js",
-      "AppSec",
-      "Supply Chain",
-      "Zero-Dependencies"
-    ],
-    "summary": "Why minimizing external npm dependencies is the most effective security practice for enterprise production telemetry.",
-    "content": "The State of NPM Dependency Sprawl\n      The modern JavaScript ecosystem is heavily reliant on open-source packages. A standard npm install winston can easily introduce dozens of transitive dependencies. If a single maintainer account is compromised, malicious code can be injected into millions of running servers (as demonstrated in real-world incidents like event-stream and colors.js).\n\n      Zero Runtime Dependencies by Design\n      TracerNest enforces a strict architectural rule: dependencies: {} in package.json.\n\n        Cryptography uses native node:crypto.\n        HTTP routing and dashboard UI delivery use native node:http.\n        Database operations use native node:sqlite (Node.js 22+) and native MySQL protocol implementation.\n\n      By avoiding third-party packages, TracerNest delivers: 0 audit warnings, negligible container image footprint, and instant cold starts for AWS Lambda, Google Cloud Run, and Docker containers.\n\n---"
-  },
-  {
-    "title": "Global Telemetry Architecture: Self-Hosting Logs Across US, EU, and APAC",
-    "slug": "global-telemetry-architecture-self-hosting-logs",
-    "date": "2026-11-27",
-    "author": "Ankit Khandelwal",
-    "readTime": "7 min read",
-    "tags": [
-      "Infrastructure",
-      "Data Sovereignty",
-      "Global",
-      "Data Privacy"
-    ],
-    "summary": "How distributed engineering teams across the North America, Europe, and Asia-Pacific deploy self-hosted TracerNest nodes.",
-    "content": "Observability in a Multi-Region World\n      Modern software organizations rarely deploy to a single datacenter. With traffic spanning North America, Europe, Latin America, and the Asia-Pacific region, data sovereignty and latency considerations dictate where logs must be stored:\n\n        Europe (Netherlands, Germany, Poland, Ireland): Strict local data residency requirements mandate that customer telemetry never leaves European Union borders.\n        North America (United States, Canada): High-throughput microservice clusters require instant query response times without cross-region internet latency.\n        Emerging Tech Hubs (India, Brazil): High-growth platforms experience explosive API volume where third-party SaaS per-gigabyte ingestion fees can exceed server costs.\n\n      By running self-hosted TracerNest instances locally within each regional cluster, organizations maintain complete data sovereignty, eliminate cross-region egress costs, and retain microsecond log capture speeds.\n\n---"
-  },
-  {
-    "title": "How to View Express.js Logs in a Web Dashboard Without Opening Extra Ports",
-    "slug": "express-log-viewer-without-extra-ports",
-    "date": "2026-11-27",
-    "author": "Ankit Khandelwal",
-    "readTime": "6 min read",
-    "tags": [
-      "Express.js",
-      "Node.js",
-      "Web Dashboard",
-      "Zero-Port"
-    ],
-    "summary": "Step-by-step tutorial on mounting TracerNest directly into an existing Express 4 or Express 5 HTTP pipeline to view live encrypted logs without opening firewall ports.",
-    "content": "Why Traditional Log Viewers Create Port Headaches\n      Most self-hosted Node.js log dashboards require a secondary server listening on a different port (such as 8080 or 3001). In cloud environments like AWS ECS, Google Cloud Run, or Kubernetes, exposing an additional port requires modifying load balancer ingress rules, updating target groups, and managing cross-origin CORS headers.\n\n      Mounting Directly into the Express Middleware Pipeline\n      TracerNest solves this by attaching directly to your current Express HTTP pipeline. It routes internal dashboard requests through your standard application port:\n\n      ```javascript\nconst express = require('express');\nconst { TracerNestLogger } = require('tracernest-logger');\n\nconst app = express();\n\nif (!process.env.ADMIN_PASSWORD) {\n  throw new Error('FATAL: ADMIN_PASSWORD environment variable is required');\n}\n\n// Attach TracerNest log viewer on /tracernest\nconst tracer = new TracerNestLogger({\n  path: '/tracernest',\n  dialect: 'sqlite',\n  masterKey: process.env.TRACERNEST_MASTER_KEY,\n  initialAdmin: {\n    username: 'admin',\n    password: process.env.ADMIN_PASSWORD\n  }\n});\n\n// Mount TracerNest before CORS, body parsers, and routes\napp.use(tracer.middleware());\n\napp.get('/api/users', (req, res) => {\n  res.json({ users: ['Alice', 'Bob'] });\n});\n\napp.listen(3000, () => {\n  console.log('App and TracerNest dashboard live on http://localhost:3000/tracernest');\n});\n```\n\n\n      Key Benefits of Zero-Port Mounting\n\n        No Firewall Changes: Uses your existing TLS certificate, reverse proxy, and domain.\n        Zero Port Conflicts: Works in single-port serverless containers (like AWS Fargate or Cloud Run).\n        Authentication Built-In: Protected by HTTP Basic Auth or custom token verification.\n\n---"
-  },
-  {
-    "title": "Winston vs. Pino vs. TracerNest: Choosing the Best Node.js Logger in 2026",
-    "slug": "pino-vs-winston-vs-tracernest-comparison",
-    "date": "2026-11-27",
-    "author": "Ankit Khandelwal",
-    "readTime": "8 min read",
-    "tags": [
-      "Node.js",
-      "Winston",
-      "Pino",
-      "Benchmarks",
-      "Comparison"
-    ],
-    "summary": "Comprehensive architectural comparison of Winston, Pino, and TracerNest examining dependency sprawl, CPU overhead, log viewer UI availability, and at-rest payload encryption.",
-    "content": "The Evolution of Node.js Logging\n      Logging in Node.js has evolved across three major generations:\n\n        Generation 1 (Winston): Flexible transport ecosystem, but heavy dependency footprints and CPU overhead on high-throughput JSON serialization.\n        Generation 2 (Pino): Extremely fast asynchronous streaming, but offers no built-in web viewer or at-rest encryption without external ELK/Grafana stacks.\n        Generation 3 (TracerNest): Zero runtime dependencies, native AES-256-GCM encryption, embedded web dashboard, and zero extra open ports.\n\n\n      Comparison Matrix\n\n\n\n\n              Metric\n              TracerNest\n              Pino\n              Winston\n\n\n\n\n              Built-in UI Viewer\n              Yes (Embedded Web Dashboard)\n              No (CLI only)\n              No (CLI only)\n\n\n              Runtime Dependencies\n              0 dependencies\n              6+ dependencies\n              12+ dependencies\n\n\n              AES-256-GCM Encryption\n              Native Hardware AES-GCM\n              None\n              None\n\n\n              Auto Database Migration\n              SQLite to MySQL Auto\n              External Log Shipper Required\n              External Log Shipper Required\n\n\n\n\n\n      Which Logger Should You Choose?\n      If you already run a massive multi-terabyte ElasticSearch cluster, Pino is an excellent raw stream emitter. But if you want a complete, self-contained, encrypted telemetry flight recorder with an intuitive dashboard and zero external SaaS bills, TracerNest is the definitive choice.\n\n---"
-  },
-  {
-    "title": "Distributed Tracing in Docker & Kubernetes Microservices with Zero SaaS Bills",
-    "slug": "microservices-distributed-tracing-sqlite-mysql",
-    "date": "2026-11-27",
-    "author": "Ankit Khandelwal",
-    "readTime": "7 min read",
-    "tags": [
-      "Microservices",
-      "Docker",
-      "Kubernetes",
-      "MySQL",
-      "Telemetry"
-    ],
-    "summary": "How to architect high-throughput correlation IDs across multi-container Docker and Kubernetes deployments while replacing high Datadog and Sentry SaaS per-gigabyte ingestion fees.",
-    "content": "The Hidden Cost of SaaS Observability\n      As microservice architectures scale, SaaS APM providers (Datadog, New Relic, Dynatrace) charge aggressive per-host and per-gigabyte ingestion fees. A microservices cluster generating 20GB of logs per day can easily rack up $1,000+ monthly in SaaS bills alone.\n\n      Correlation ID Propagation\n      In TracerNest v1.9.7, developers propagate correlation IDs across microservice boundaries by forwarding x-request-id headers between service hops. Full automated W3C traceparent and baggage context propagation is actively on the v2.0.0 Architecture Roadmap. When service A calls service B, the trace identifier flows downstream, enabling complete root-cause drilldowns across containers:\n\n      ```javascript\n// In your service handler\napp.get('/orders', async (req, res) => {\n  const traceId = req.headers['x-request-id'] || crypto.randomUUID();\n\n  // Forward correlation ID to payment microservice\n  const paymentRes = await fetch('http://payment-service:4000/charge', {\n    headers: { 'x-request-id': traceId }\n  });\n\n  res.json({ status: 'ok', traceId });\n});\n```\n\n\n      Scaling from Docker Compose to Enterprise Kubernetes\n      In local Docker environments, TracerNest runs on local SQLite. In Kubernetes production clusters, simply pass your centralized MySQL connection URI via environment variables. TracerNest auto-migrates and centralizes all pod telemetry into MySQL without modifying application code.\n\n---"
-  },
-  {
-    "title": "Building a High-Performance Node.js Logger with Native Standard Libraries",
-    "slug": "node-js-logger-zero-dependencies-guide",
-    "date": "2026-11-27",
-    "author": "Ankit Khandelwal",
-    "readTime": "6 min read",
-    "tags": [
-      "Node.js",
-      "Architecture",
-      "Zero-Dependencies",
-      "Performance"
-    ],
-    "summary": "A deep dive into utilizing node:crypto, node:http, and node:sqlite to craft an enterprise-grade observability engine without installing a single third-party npm package.",
-    "content": "The Modern Node.js Standard Library\n      Modern Node.js runtimes (Node 22.5+ LTS) include powerful standard modules that render third-party npm packages obsolete:\n\n        node:crypto — Hardware-accelerated AES-256-GCM, Scrypt, and cryptographically secure random bytes.\n        node:sqlite — High-performance built-in SQLite engine with synchronous WAL support (introduced in Node.js 22.5.0+).\n        node:http — Native HTTP streaming and header serialization without Express or third-party web framework dependencies.\n\n\n      Zero Runtime Dependencies (dependencies: {})\n      TracerNest's package.json contains an empty dependencies object. This guarantees:\n\n        No Supply Chain Hijacking: Zero transitive dependencies means zero risk of compromised maintainer keys or prototype pollution vulnerabilities.\n        Instant Deployments: npm install completes in under 2 seconds in CI/CD pipelines.\n        Immutable Production Stability: Standard library APIs adhere to strict Node.js Long Term Support (LTS) backward compatibility.\n\n\n      Conclusion\n      By leveraging standard runtime capabilities, TracerNest delivers an enterprise logging vault that is secure by default, blazing fast, and 100% free forever.\n\n---"
-  }
-];
+    {
+      "title": "TracerNest v2.1.9 Release Notes and Upgrade Guide",
+      "slug": "tracernest-2-1-9-release-guide",
+      "date": "2026-12-15",
+      "author": "TracerNest",
+      "readTime": "4 min read",
+      "tags": [
+        "Releases",
+        "Node.js",
+        "Laravel",
+        "Go",
+        "Python",
+        "Security"
+      ],
+      "summary": "See what changed in TracerNest v2.1.9 for Laravel strict CSP, administrator recovery, safe SQLite reopen, and the Go and Python guides.",
+      "content": "### Choose your runtime\n\nTracerNest mounts its dashboard at a path such as `/tracernest` on your existing application port. Use the embedded dashboard for application logs, HTTP request and response inspection, live Server-Sent Events (SSE), and runtime diagnostics. Each first-party integration has zero additional runtime dependencies and defaults to a 5,000-entry buffer or retention limit, depending on its storage model.\n\n- **Node.js 22.5+** supports Express, Fastify, NestJS, and native HTTP. Node.js defaults to encrypted SQLite WAL and also supports MySQL, PostgreSQL, and TimescaleDB. [Node.js getting started guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/getting-started.md)\n- **Laravel 13, 12, and 11** use the native middleware and Monolog 3 handler. Use Laravel-managed MySQL, SQLite, or PostgreSQL, or ship events by HTTP. [Laravel integration guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/laravel.md)\n- **Go 1.21+** uses `NewServer(...).Middleware(mux)` and a `log/slog` handler. The embedded dashboard reads from an in-process ring buffer. [Go integration guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/go.md)\n- **Python 3.9+** uses `TracerNestApp` for WSGI, ASGI, or the standard-library HTTP server. Wire up application logs with `TracerNestHandler`. The embedded dashboard reads from an in-process ring buffer. [Python integration guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/python.md)\n\n### Install TracerNest\n\n```bash\n# Node.js\nnpm install tracernest-logger@2.1.9\n\n# Laravel (Composer)\ncomposer require tracernest/tracernest-logger\n\n# Go\ngo get github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2@v2.1.9\n\n# Python (release wheel)\npython -m pip install https://github.com/ankit-kumar-khandelwal/tracernest-logger/releases/download/integrations%2Fpython%2Fv2.1.9/tracernest_logger-2.1.9-py3-none-any.whl\n```\n\n### Laravel dashboard support for strict CSP\n\nThe Laravel dashboard serves CSS through a same-origin `GET /dashboard.css` route under the dashboard mount path, handled by `TracerNestController::dashboardCss()`. The HTML now loads `<basePath>/dashboard.css?v=2.1.9` through a stylesheet link, which works with `style-src 'self'`.\n\nThe controller forwards the script nonce from `Vite::cspNonce()` and supplies default `Content-Security-Policy` headers for dashboard HTML. `TracerNestMiddleware::ensureDashboardCsp()` harmonizes headers from outer Laravel CSP middleware on those dashboard HTML responses.\n\nIf you installed the Laravel integration with npm, update the package and run `npx tracernest-install-laravel --force` to refresh the published routes, controller, middleware, and dashboard. Review local edits before replacing the published files. [Laravel setup](laravel-logging-dashboard.html#setup)\n\n### Recover a Node.js administrator account\n\nRun `npx tracernest-reset-admin` for interactive recovery. The command uses `resetOrCreateAdmin()`, which can create an administrator even if the existing `users` table is empty.\n\n- `--username` and `--password` set credentials explicitly. `--random` generates a temporary password.\n- `--keep-users` preserves the other users. `--clear` and its alias `--reset-all` remove existing users and sessions before provisioning the administrator.\n- `--yes` skips the interactive confirmation. Reserve `--clear` or `--reset-all` for an intentional reset of all accounts and sessions.\n\n### SQLite reopen and remote write fixes\n\nOn reopen, the SQL store only considers restoring a companion `.sql` dump when the SQLite database file is absent (`!sqliteExists`) and restore is enabled. Recovery uses `skipSqlRestore: true`. This preserves an existing database with an empty user table without reintroducing deleted users from an older dump. The command also awaits `flushPendingWrites()` for pending MySQL and PostgreSQL writes before closing.\n\n### Expanded Go and Python documentation\n\nThe release adds dedicated Go and Python documentation and expands their integration READMEs. The redesigned root README covers Node.js, Laravel PHP, Go, and Python.\n\n- **Go** [Go guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/go.md) · [Go integration README](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/integrations/go/README.md)\n- **Python** [Python guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/python.md) · [Python integration README](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/integrations/python/README.md)\n- **All supported runtimes** [Package README](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/README.md)\n\n### Inspect, stream, and retain logs\n\nUse the dashboard to inspect request and response bodies, monitor health and runtime metrics, and export logs as JSON, NDJSON, or CSV. Live streaming uses an authenticated SSE ticket. Where supported, set TTL rules for expiry, review operator actions in the audit trail, and use daily compressed NDJSON archives on Node.js. Usage telemetry in Node.js and Laravel is opt-in.\n\n### Review access and deployment\n\nThe dashboard offers four roles. **Admin** manages the system and users, **operator** can inspect and stream logs and manage retention, **auditor** can inspect logs and audit history, and **viewer** can read and stream logs. Browser sessions use signed HttpOnly cookies and default to a 30-minute idle timeout and a 24-hour absolute timeout. Logout revokes the active session, and password changes, role changes, or account deactivation invalidate prior sessions. Login attempts are throttled per IP and per account.\n\nUse the deployment guide when setting up the dashboard with Docker or Helm. [Changelog](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/CHANGELOG.md) · [Deployment guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/DEPLOYMENT.md)"
+    },
+    {
+      "title": "Fastify Request Logging and a Self-Hosted Dashboard",
+      "slug": "fastify-request-logging-dashboard",
+      "date": "2026-12-15",
+      "author": "TracerNest",
+      "readTime": "3 min read",
+      "tags": [
+        "Fastify",
+        "Node.js",
+        "HTTP Logging"
+      ],
+      "summary": "Mount TracerNest with the Fastify plugin, verify a request in the dashboard, and decide where Fastify's JSON logs should go.",
+      "content": "### Register the dashboard in your Fastify app\n\nTracerNest's Fastify adapter uses the application listener. A request to `/tracernest` opens the dashboard on the same port as your API. This example assumes you already have Fastify in your project and are using Node.js 22.5 or later. [TracerNest release guide](tracernest-2-1-9-release-guide.html)\n\n```bash\nnpm install tracernest-logger\n```\n\nSave the following as `server.mjs`. Register the adapter at the root of your application so you can verify requests across the routes you want to monitor.\n\n```javascript\nimport Fastify from 'fastify';\nimport { TracerNestLogger, tracernestFastify } from 'tracernest-logger';\n\nconst app = Fastify({ logger: true });\nconst tracer = new TracerNestLogger({ path: '/tracernest' });\n\napp.register(tracernestFastify(tracer));\n\napp.get('/api/catalog', async request => {\n  request.log.info({ route: '/api/catalog' }, 'Catalog requested');\n  return { items: ['notebook', 'pencil'] };\n});\n\nawait app.listen({ host: '127.0.0.1', port: 3000 });\n```\n\n### Verify a real application request\n\nRun `node server.mjs` and open `http://127.0.0.1:3000/api/catalog`. Sign in to the dashboard at `http://127.0.0.1:3000/tracernest` and locate the request. Check the method, route, status code, and duration before relying on payload inspection.\n\nIf you have a larger app with nested plugins, repeat the check for one route from each relevant plugin. Fastify's plugin scope affects where hooks apply. A working dashboard URL and a captured API request are separate checks. [Fastify plugin reference](https://fastify.dev/docs/latest/Reference/Plugins/)\n\n### Keep one path for each application log\n\nFastify's structured logger and TracerNest's HTTP records answer different questions. The HTTP event tells you how the request completed. The application message records what the handler did. If you also connect a log stream to TracerNest, send a test message and count the copies before changing production output. Decide which log destinations need the message and how long each will keep it. [Pino, Winston, and TracerNest comparison](pino-vs-winston-vs-tracernest-comparison.html)"
+    },
+    {
+      "title": "Go net/http Logging with slog and an Embedded Dashboard",
+      "slug": "go-slog-net-http-dashboard",
+      "date": "2026-12-15",
+      "author": "TracerNest",
+      "readTime": "3 min read",
+      "tags": [
+        "Go",
+        "HTTP Logging",
+        "Observability"
+      ],
+      "summary": "Connect Go's slog logger and net/http router to one TracerNest dashboard, then decide when a process-local buffer is enough.",
+      "content": "### Use the same server for your API and dashboard\n\nThe Go integration pairs a `log/slog` handler with HTTP middleware. The handler records application messages. The middleware sees HTTP requests that pass through the wrapped router. Both can use the same embedded TracerNest instance.\n\nFrom your Go module, install the v2 integration. The example uses Go 1.21 or later.\n\n```bash\ngo get github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2@v2.1.9\n```\n\n```go\npackage main\n\nimport (\n    \"log\"\n    \"log/slog\"\n    \"net/http\"\n\n    tracernest \"github.com/ankit-kumar-khandelwal/tracernest-logger/integrations/go/v2\"\n)\n\nfunc main() {\n    dashboard := tracernest.NewServer(tracernest.ServerConfig{\n        BasePath: \"/tracernest\",\n    })\n    handler := dashboard.SlogHandler(\"catalog-api\")\n    defer handler.Close()\n\n    logger := slog.New(handler)\n    mux := http.NewServeMux()\n    mux.HandleFunc(\"/api/catalog\", func(w http.ResponseWriter, r *http.Request) {\n        logger.Info(\"catalog requested\", \"method\", r.Method)\n        w.WriteHeader(http.StatusNoContent)\n    })\n\n    if err := http.ListenAndServe(\"127.0.0.1:8080\", dashboard.Middleware(mux)); err != nil {\n        log.Print(err)\n    }\n}\n```\n\n### Check both kinds of events\n\nRun the application and call `http://127.0.0.1:8080/api/catalog`. Open `http://127.0.0.1:8080/tracernest`. Look for the `204` HTTP event and the separate `catalog requested` application message. If only the HTTP event appears, check which `slog.Logger` instance your handler uses. If only the message appears, check that the listener wraps the router with TracerNest middleware.\n\n### Account for process boundaries\n\nThe embedded Go dashboard reads from a process-local ring buffer with a default capacity of 5,000 entries. Each replica has its own history, and a process restart clears that history. This works for local debugging or inspecting a particular instance. Use the HTTP shipping option with a collector when operators need events from multiple replicas in one place. [Go integration setup](go-logging.html)"
+    },
+    {
+      "title": "FastAPI Request Logging with Python Logging and TracerNest",
+      "slug": "fastapi-request-logging-dashboard",
+      "date": "2026-12-15",
+      "author": "TracerNest",
+      "readTime": "3 min read",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "HTTP Logging"
+      ],
+      "summary": "Wrap a FastAPI application with TracerNest ASGI middleware, add a standard-library logging handler, and verify both event sources.",
+      "content": "### Wrap the ASGI application\n\nUse TracerNest on Python 3.9+ with an existing FastAPI and Uvicorn setup. Install the TracerNest wheel for the release used in this example. [Python integration setup](python-logging.html)\n\n```bash\npython -m pip install https://github.com/ankit-kumar-khandelwal/tracernest-logger/releases/download/integrations%2Fpython%2Fv2.1.9/tracernest_logger-2.1.9-py3-none-any.whl\n```\n\nSave this as `orders_api.py`. Define routes on the FastAPI object and hand Uvicorn the wrapped ASGI application.\n\n```python\nimport logging\n\nfrom fastapi import FastAPI\nfrom tracernest_handler import TracerNestHandler\nfrom tracernest_server import TracerNestApp\n\napi = FastAPI()\ntracer = TracerNestApp(base_path=\"/tracernest\")\n\nlogger = logging.getLogger(\"orders_api\")\nlogger.setLevel(logging.INFO)\nlogger.addHandler(TracerNestHandler(service=\"orders-api\", server=tracer))\n\n@api.get(\"/api/orders\")\ndef list_orders():\n    logger.info(\"orders list requested\")\n    return {\"orders\": []}\n\napp = tracer.asgi_middleware(api)\n```\n\n### Verify the request and application message\n\nStart the app with `python -m uvicorn orders_api:app --host 127.0.0.1 --port 8000`. Call `/api/orders`, then open `/tracernest` on port 8000. Confirm that the request and the message both appear. If the route works and the dashboard returns a 404, check that Uvicorn loaded `orders_api:app`. Use the wrapped ASGI application as the Uvicorn target so TracerNest can handle dashboard requests.\n\nIf the dashboard shows the request but misses the application message, check the logger name, the effective log level, and the handler attached to that logger. [FastAPI middleware documentation](https://fastapi.tiangolo.com/advanced/middleware/)\n\n### Plan for multiple workers\n\nThe local ring buffer belongs to the Python process. With multiple Uvicorn workers, one request can reach a different process from the next dashboard request. Use a single worker to verify the integration. When your service runs multiple workers or replicas and needs one shared history, follow the remote HTTP handler setup and verify that the collector receives records from each worker. [Python collector setup](python-logging.html#collector)"
+    },
+    {
+      "title": "Redact Sensitive Headers and Payload Fields in Node.js Logs",
+      "slug": "redact-sensitive-data-nodejs-logs",
+      "date": "2026-12-15",
+      "author": "TracerNest",
+      "readTime": "3 min read",
+      "tags": [
+        "Security",
+        "Node.js",
+        "Data Privacy",
+        "Operations"
+      ],
+      "summary": "Configure request header and JSON field redaction in TracerNest, then verify the dashboard and exports using synthetic data.",
+      "content": "### Choose what operators need to see\n\nA production request record is usually useful with a route, status code, duration, and correlation ID. Identify which routes require body inspection and which data would be inappropriate to collect. Payroll requests, file uploads, and account recovery are examples to review against your own data inventory.\n\nIn the Node.js integration, `sensitiveHeaders` adds header names, `sensitiveFieldKeys` adds JSON keys, and `excludeRoutes` removes selected routes from HTTP logging. `maxHttpBodyBytes` bounds how much body data the logger captures. A size limit controls capture volume. Redaction and exclusions control what can be retained. [TracerNest configuration reference](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/configuration.md)\n\n```javascript\nconst tracer = new TracerNestLogger({\n  path: '/tracernest',\n  sensitiveHeaders: ['x-partner-session'],\n  sensitiveFieldKeys: ['recoveryAnswer', 'payoutAccount'],\n  excludeRoutes: ['/api/documents/upload'],\n  maxHttpBodyBytes: 64 * 1024\n});\n```\n\n### Verify the outputs people actually use\n\nIn staging, send one request with dummy values in the configured header and fields. Use a different marker in the response body and another for ordinary metadata that operators should see. Check the request and response tabs, the live view, and a fresh export. If you archive logs, inspect a new archive as well. Confirm that the markers meant for redaction are masked and that the route excluded from capture yields no HTTP record.\n\nApplication code can still send values directly to stdout or another logger. Review free-text exceptions, query strings, and alternate log destinations separately. Use a narrowly scoped `customRedactionPatterns` rule for known formats and test it against benign messages too.\n\n### Handle records captured before the change\n\nReview existing records and copies if a field was captured before the redaction rule was deployed. Retention cleanup for the active store, archive expiry, and access to previously generated exports require separate checks. [Log retention and archives](nodejs-log-retention-ttl-archives.html) · [AES-256-GCM payload encryption](encrypt-application-logs-aes-256-gcm-nodejs.html)"
+    },
+    {
+      "title": "Node.js Log Retention with TTL Rules and NDJSON Archives",
+      "slug": "nodejs-log-retention-ttl-archives",
+      "date": "2026-12-15",
+      "author": "TracerNest",
+      "readTime": "3 min read",
+      "tags": [
+        "Node.js",
+        "Databases",
+        "Retention",
+        "Operations"
+      ],
+      "summary": "Combine the buffer size, persisted log limit, TTL rules, and compressed archives to preserve the right amount of investigation history.",
+      "content": "### Start with an event rate and an investigation window\n\nAt a steady 20 records per second, 5,000 records represent about four minutes of traffic. At two records per second, the same count represents about 42 minutes. Treat those numbers as estimates. Peak traffic, the mix of event types, and configured policies can make the history shorter.\n\nStart by measuring your record rate during the busiest investigation window. List which events are useful for the first response and which need longer review. If health checks are filling the store, decide whether to exclude them from HTTP logging or give them their own expiry rule.\n\n### Set capacity and expiry independently\n\nIn Node.js, `bufferSize` controls the in-process ring, while `maxPersistedLogs` bounds the SQL history. Both default to 5,000. A TTL rule makes matching entries eligible for expiration by age. The persisted record limit can remove a record before its TTL expires.\n\n```javascript\nconst tracer = new TracerNestLogger({\n  bufferSize: 5000,\n  maxPersistedLogs: 20000,\n  ttl: [\n    { name: 'Routine probe traffic', pattern: '/healthz', ttlSeconds: 300 },\n    { name: 'Application errors', level: 'error', ttlSeconds: 604800 }\n  ]\n});\n```\n\nThis example expresses a five-minute TTL for probe traffic and a seven-day TTL for error-level records. The persisted count can still shorten how much history is available. Test the rule match and cleanup behavior on your own sample events. [TracerNest configuration reference](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/configuration.md)\n\n### Account for each retained copy\n\nTracerNest's optional Node.js archiver can write daily compressed NDJSON. Record where that archive is stored and how old files are expired. Include database snapshots and exported files when reviewing access and retention. To test the full lifecycle, create a known set of staging records, verify which appear in the dashboard and archive, and check again after the configured cleanup runs. [Release guide](tracernest-2-1-9-release-guide.html)"
+    },
+    {
+      "title": "Troubleshoot TracerNest Live Logs over Server-Sent Events",
+      "slug": "troubleshoot-tracernest-live-logs-sse",
+      "date": "2026-12-15",
+      "author": "TracerNest",
+      "readTime": "3 min read",
+      "tags": [
+        "Streaming",
+        "Infrastructure",
+        "Troubleshooting",
+        "Operations"
+      ],
+      "summary": "Separate capture failures, session problems, and proxy buffering when the dashboard's live log view stalls.",
+      "content": "### Start with a request you can identify\n\nMake one staging request to an ordinary API route and record its route, timestamp, and status. Open the historical log view and look for it. If the event is missing there, start with middleware placement, route exclusions, or a service or worker mismatch. Verify that capture works before investigating the live stream.\n\nWhen the event appears in history, switch to the live view and make the request again. Check that the active filters allow that service and event type.\n\n### Look at the ticket and the stream separately\n\nTracerNest's live view first requests a stream ticket, then opens the Server-Sent Events connection. With the browser's Network panel open, reload the dashboard and inspect the requests under your configured dashboard path.\n\n- A ticket request that returns `401` points to an authentication issue. Sign in again and verify that the browser is using the expected dashboard origin and path.\n- A forbidden response calls for checking the account's streaming permission. Use a role with live-log access and open a fresh session after changing roles.\n- A stream request that stays pending can be operating normally. Inspect whether events arrive when you produce another matching request.\n\n### Check the proxy path with a controlled comparison\n\nIn an approved staging environment, compare the same request through the normal proxy path and against the application listener. If events are prompt at the app and arrive in batches through NGINX, test disabling response buffering on the stream location. If the stream closes after a repeatable idle interval, check the proxy read timeout and any load-balancer idle limit. NGINX measures its read timeout between successive upstream reads. Scope any buffering change to the stream route. [NGINX proxy module reference](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)\n\nRepeat the test after a session expires or a connection is interrupted. A useful result is a fresh authorized connection and new events after the dashboard reconnects. [Dashboard security and access](tracernest-rbac-session-management.html)"
+    },
+    {
+      "title": "TracerNest Dashboard Roles and Session Management",
+      "slug": "tracernest-rbac-session-management",
+      "date": "2026-12-15",
+      "author": "TracerNest",
+      "readTime": "3 min read",
+      "tags": [
+        "Security",
+        "RBAC",
+        "Operations"
+      ],
+      "summary": "Assign the dashboard's four built-in roles by job, then verify access, logout, and account changes with staging accounts.",
+      "content": "### Assign roles by the task someone needs to perform\n\nStart with the operator's actual work. A support engineer who checks error logs may only need the viewer role. An on-call engineer who exports incident data and changes retention rules needs different access. An auditor who reviews historical exports and operator activity uses a separate role.\n\n- **Viewer** can read logs and follow the live stream.\n- **Auditor** can read and export logs and review the audit trail.\n- **Operator** can read, stream, and export logs and manage TTL retention.\n- **Admin** manages the dashboard's users, system settings, and permitted administrative actions.\n\nTreat exported files as a separate data access path. The dashboard can limit who creates an export, while subsequent access depends on where that file is stored and shared. [Dashboard roles in the release guide](tracernest-2-1-9-release-guide.html)\n\n### Check that sessions end when expected\n\nThe dashboard uses signed HttpOnly session cookies. In the documented defaults, a session can time out after 30 minutes of inactivity and has a 24-hour absolute lifetime. Confirm the configured values for the environment you operate.\n\nCreate test accounts for the roles your team uses. With a viewer session, verify log and stream access. With an auditor session, verify audit access and confirm the role lacks user-management permissions. Test sign-out in a separate tab, then repeat with a test account whose role or password has changed. The session should require fresh authentication once it is invalidated.\n\n### Recheck permissions after an operational change\n\nWhen granting export access for an investigation, record who needs it and when it can be removed. After updating the role, sign in as the test account again and verify the new permission set. Use the audit view to review the relevant operator actions. Pair role checks with redaction checks so authorized views and exports contain only the data the job requires. [Redact sensitive data in Node.js logs](redact-sensitive-data-nodejs-logs.html)"
+    },
+    {
+      "title": "Diagnose Slow Node.js API Requests with Logs and Runtime Metrics",
+      "slug": "diagnose-slow-nodejs-api-requests",
+      "date": "2026-12-15",
+      "author": "TracerNest",
+      "readTime": "3 min read",
+      "tags": [
+        "Node.js",
+        "Observability",
+        "Performance",
+        "Operations"
+      ],
+      "summary": "Compare p95 and p99 latency by route, inspect representative requests, and use runtime metrics to narrow down the cause.",
+      "content": "### Identify the affected route and time window\n\nStart with a route, status class, and a time range before and during the slowdown. Compare request volume alongside p95 and p99 latency. A handful of extreme requests can move p99 when traffic is low. A route that suddenly receives more uploads can also change the overall latency picture. Check the count and compare similar request groups before choosing a hypothesis.\n\nFor example, imagine p50 for `POST /api/orders` stays at 85 ms while p99 rises from 420 ms to 1.8 s. Look for a few slow requests and one healthy request from the same period. Compare payload size where available, status code, trace ID, and any application messages logged during the request.\n\n### Use runtime metrics to narrow the investigation\n\nThe optional Node.js runtime monitor samples process behavior. Compare the timing of the slow requests to event-loop delay and memory activity. A rise in event-loop delay across many routes can direct you toward synchronous work in the process. A slowdown isolated to requests calling the same upstream service calls for checking that dependency. Either pattern is a starting point for further measurement.\n\n```javascript\nconst tracer = new TracerNestLogger({\n  path: '/tracernest',\n  runtimeMonitor: {\n    enabled: true,\n    samplingIntervalMs: 2000\n  }\n});\n```\n\nA sample taken every two seconds can miss shorter bursts. Keep the sampling interval in mind when comparing timestamps. [TracerNest release guide](tracernest-2-1-9-release-guide.html)\n\n### Verify the next change with the same comparison\n\nIf a request crosses services, follow its trace ID into the next service and compare application timings there. If the slow path is local, record a specific hypothesis and test it under a comparable request rate. After the change, repeat the same route, status, time-window, and volume comparison and look for improvement in both typical and tail latency. [Distributed request tracing with W3C Trace Context](microservices-distributed-tracing-sqlite-mysql.html)"
+    },
+    {
+      "title": "Errsole Alternative for Node.js with an Embedded Dashboard",
+      "slug": "errsole-alternative-nodejs-zero-port-telemetry",
+      "date": "2026-11-20",
+      "author": "Ankit Khandelwal",
+      "readTime": "3 min read",
+      "tags": [
+        "Node.js",
+        "Errsole Alternative",
+        "Zero-Port",
+        "Observability"
+      ],
+      "summary": "Evaluate TracerNest as an Errsole alternative and mount log search, live streaming, and role-based access on your existing Node.js port.",
+      "content": "### Decide where the dashboard should run\n\nA logging dashboard needs an HTTP route, a storage backend, and a way to control who can see production data. TracerNest v2.1.9 embeds its dashboard in Express, Fastify, NestJS, or native Node.js HTTP. With embedded mode, your application serves the dashboard and the API on the same listener. The package declares zero runtime dependencies and requires Node.js 22.5 or later.\n\nWhen evaluating TracerNest alongside Errsole, compare the deployment topology you would actually run. Check how the dashboard is routed, where logs are persisted, how exports are authorized, and whether your team can delegate read access separately from administrative privileges.\n\n### Mount the dashboard on Express\n\n```javascript\nconst express = require('express');\nconst { TracerNestLogger } = require('tracernest-logger');\n\nconst app = express();\nconst tracer = new TracerNestLogger({ path: '/tracernest' });\n\napp.use(tracer.middleware());\napp.use(express.json());\napp.get('/api/users', (_req, res) => res.json({ status: 'ok' }));\n\napp.listen(3000);\n```\n\nRegister the middleware before body parsers and application routes. Put application error handlers at the end of the middleware chain and keep the dashboard prefix distinct from your catch-all route. Visit `http://localhost:3000/tracernest` on the same port as `/api/users`. [Express log viewer setup](express-log-viewer-without-extra-ports.html)\n\n### Evaluate access and storage\n\nThe dashboard has admin, operator, auditor, and viewer roles, signed HttpOnly session cookies, and explicit session revocation on logout. Use the viewer role for read and live-stream access. Use the auditor role for exports and audit review.\n\nNode.js starts with encrypted SQLite WAL storage. MySQL and PostgreSQL are available for shared storage, with TimescaleDB support for time-based retention. For a dedicated central collector, use the optional standalone listener and the ingestion endpoint. [Deployment guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/DEPLOYMENT.md)"
+    },
+    {
+      "title": "How to Encrypt Application Logs with AES-256-GCM in Node.js",
+      "slug": "encrypt-application-logs-aes-256-gcm-nodejs",
+      "date": "2026-11-22",
+      "author": "Ankit Khandelwal",
+      "readTime": "3 min read",
+      "tags": [
+        "Security",
+        "Cryptography",
+        "AES-256-GCM",
+        "Node.js"
+      ],
+      "summary": "See what TracerNest encrypts at rest, how Node.js authenticates ciphertext, and how to preserve the key used to read historical payloads.",
+      "content": "### Start with the data you capture\n\nAuthorization headers, session cookies, and application credentials can appear in captured HTTP traffic. In TracerNest v2.1.9, Node.js encrypts captured request and response bodies at rest with AES-256-GCM. Configure sensitive header and field redaction before storage, and use dashboard roles to limit who can inspect or export logs. Review application log messages, metadata, and archives separately when deciding what your deployment needs to protect. [Configuration reference](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/configuration.md)\n\n### How authenticated encryption works\n\nThis standalone example shows the Node.js primitives behind authenticated encryption. It uses a 32-byte key, a fresh 12-byte nonce for each encryption, and an authentication tag. Store the nonce and tag with the ciphertext, and keep the key separately.\n\n```javascript\nconst { createCipheriv, createDecipheriv, randomBytes } = require('node:crypto');\n\nfunction encryptPayload(plaintext, key) {\n  const iv = randomBytes(12);\n  const cipher = createCipheriv('aes-256-gcm', key, iv);\n  const ciphertext = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);\n  return { iv, ciphertext, tag: cipher.getAuthTag() };\n}\n\nfunction decryptPayload({ iv, ciphertext, tag }, key) {\n  const decipher = createDecipheriv('aes-256-gcm', key, iv);\n  decipher.setAuthTag(tag);\n  return Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8');\n}\n```\n\nOnly use plaintext after `decipher.final()` succeeds. Authentication covers the encrypted payload and any associated data explicitly supplied to the cipher.\n\n### Keep the storage key available across deployments\n\nNode.js defaults to SQLite WAL in `dataDir`, which defaults to `./.tracernest`. The local `.master.key` uses mode `0600` on systems that support POSIX permissions. Persist the data directory across restarts and preserve the existing key during a storage migration. For Docker or Helm deployments, configure a stable `masterKey` through your secret store. [Security guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/security.md)"
+    },
+    {
+      "title": "Self-Hosted Logging in Laravel 13, 12, and 11 with Monolog",
+      "slug": "self-hosted-logging-laravel-13-monolog-bridge",
+      "date": "2026-11-24",
+      "author": "Ankit Khandelwal",
+      "readTime": "3 min read",
+      "tags": [
+        "Laravel",
+        "PHP",
+        "Monolog",
+        "Telemetry"
+      ],
+      "summary": "Install the native Laravel integration, wire up Monolog 3, and use the embedded dashboard to inspect logs and request telemetry.",
+      "content": "### Install the Laravel integration\n\nTracerNest works inside Laravel's HTTP pipeline. The browser dashboard uses your existing route and port, and the PHP integration runs without `node_modules` in production. Use Composer for the auto-discovered service provider.\n\n```bash\ncomposer require tracernest/tracernest-logger\n```\n\nTo scaffold the integration into an application with the npm installer, run these commands from your Laravel project.\n\n```bash\nnpm install tracernest-logger\nnpx tracernest-install-laravel\n```\n\nFor an existing npm-based install, update the npm package and run `npx tracernest-install-laravel --force` to refresh the published files. Review customizations before overwriting them. [Laravel setup](laravel-logging-dashboard.html#setup)\n\n### Wire application logs into the dashboard\n\nAdd the TracerNest Monolog 3 channel to the logging stack you already use. The documented channel configuration depends on whether you installed the Composer package or published files into the application. With the handler in your stack, application messages appear alongside HTTP method, route, response status, duration, and other captured request metadata. Configure local storage through Laravel's MySQL, SQLite, or PostgreSQL connection, or use remote HTTP mode when sending events to a collector. [Laravel Monolog and storage configuration](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/laravel.md)\n\n### Check the dashboard after upgrading\n\nRun the application and open `http://localhost:8000/tracernest` if you use `php artisan serve`. Verify a request and an application log appear. The integration captures HTTP events through terminable middleware and exposes dashboard API routes without Laravel's session middleware lock.\n\nIn v2.1.9, the dashboard serves `<basePath>/dashboard.css?v=2.1.9` through a same-origin stylesheet link for `style-src 'self'`. It forwards the script nonce from `Vite::cspNonce()`. The controller and middleware coordinate the Content Security Policy on dashboard HTML responses. When checking the upgrade, open the Network panel and confirm the stylesheet loads from the dashboard's origin. [v2.1.9 release notes](tracernest-2-1-9-release-guide.html)\n\nThe metrics and health APIs use a two-second micro-cache and SSE rolls over promptly on the PHP built-in server. Use the dashboard roles to grant operator or auditor access. The default buffer and persisted-log limit are 5,000 entries where configured."
+    },
+    {
+      "title": "Migrating TracerNest Logs from SQLite to MySQL",
+      "slug": "zero-downtime-sqlite-to-mysql-migration",
+      "date": "2026-11-25",
+      "author": "Ankit Khandelwal",
+      "readTime": "3 min read",
+      "tags": [
+        "Node.js",
+        "Databases",
+        "SQLite",
+        "MySQL",
+        "Migrations"
+      ],
+      "summary": "Use TracerNest's SQLite-to-MySQL migration support and verify retention, encryption key continuity, and historical logs before switching production replicas.",
+      "content": "### Choose a storage layout for your deployment\n\nSQLite WAL is the default for Node.js and works well for a single application instance with a persistent local data directory. On multiple replicas, each local database stores the events seen by that replica. A shared MySQL or MariaDB deployment can make those events available through a common backend. PostgreSQL and TimescaleDB are also supported storage options in v2.1.9. [Deployment guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/DEPLOYMENT.md)\n\n### Configure the target and preserve the source\n\nSet `dialect: 'mysql'` and supply an existing `mysql2` pool or MySQL connection details using the documented Node.js options. TracerNest supports automatic migration of existing SQLite logs to MySQL. Keep the source data directory and its `.master.key`, or the same explicitly configured `masterKey`, available so older encrypted payloads can still be read.\n\n- Snapshot the SQLite data and retain the matching key securely before switching configuration.\n- Check `maxPersistedLogs` before importing history. The default SQL retention limit is 5,000 entries.\n- Validate the migration with a copy of production-shaped data. For replicas with separate SQLite files, account for each source explicitly during rollout.\n\n### Verify the cutover\n\nOpen the dashboard against the target database and inspect a recent event and a historical entry. Check that a captured body can still be decrypted and that the retention policy leaves the expected history available. Verify the rollout, rollback, and interruption behavior in your deployment before relying on continuous ingestion during a database switch. [Node.js configuration reference](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/configuration.md)"
+    },
+    {
+      "title": "Reducing Supply Chain Risk in Node.js Observability",
+      "slug": "eliminating-supply-chain-vulnerabilities-nodejs",
+      "date": "2026-11-26",
+      "author": "Ankit Khandelwal",
+      "readTime": "3 min read",
+      "tags": [
+        "Node.js",
+        "Security",
+        "AppSec",
+        "Supply Chain",
+        "Zero-Dependencies"
+      ],
+      "summary": "Check TracerNest's zero-runtime-dependency design, package provenance, SBOM, and the remaining runtime security controls.",
+      "content": "### Why the dependency footprint matters\n\nObservability code can process request bodies, headers, and other data your application handles. A smaller dependency tree reduces the number of third-party releases in that path. TracerNest v2.1.9 declares an empty `dependencies` object. Its Node.js implementation uses built-in modules such as `node:http`, `node:crypto`, `node:sqlite`, and `node:tls`. Any optional host framework or database pool still belongs to the application's own dependency inventory.\n\n### Verify the package and provenance\n\n```bash\nnpm view tracernest-logger@2.1.9 dependencies --json\nnpm view tracernest-logger@2.1.9 dist.integrity --json\n```\n\nThe README documents npm publication with OIDC provenance and links the project's OpenSSF Baseline, SPDX SBOM, and OpenVEX files. Check the package version you are deploying when reviewing these artifacts. [npm package](https://www.npmjs.com/package/tracernest-logger) · [SBOM](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/sbom.spdx.json) · [OpenVEX](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/vex.json) · [OpenSSF Baseline](https://www.bestpractices.dev/projects/17647)\n\n### Review what runs in production\n\nReview the Node.js runtime, host framework, database connection, and any webhook or email destinations as part of the deployment. HTTPS and signed HttpOnly sessions protect access to the dashboard. Role-based permissions distinguish users who manage the system from those who read logs or review audit records. Redaction and retention controls govern the log data the dashboard can access. [TracerNest security](security.html)"
+    },
+    {
+      "title": "Global Telemetry Architecture for Self-Hosted Logs",
+      "slug": "global-telemetry-architecture-self-hosting-logs",
+      "date": "2026-11-27",
+      "author": "Ankit Khandelwal",
+      "readTime": "3 min read",
+      "tags": [
+        "Infrastructure",
+        "Data Sovereignty",
+        "Global",
+        "Data Privacy"
+      ],
+      "summary": "Design regional log storage for Node.js, Laravel, Go, and Python and account for backups, retention, exports, and optional telemetry.",
+      "content": "### Place collection and storage deliberately\n\nA regional dashboard can keep common debugging queries close to the services that produced the events. Start by mapping where request and response data is collected, stored, backed up, exported, and accessed. Deploy the dashboard on your existing application port and give it a dedicated path such as `/tracernest`.\n\n### Choose how services share logs\n\n- **Instance-local storage** works for services whose logs are read by the team operating that instance. Node.js has SQLite WAL. The Go and Python embedded servers use process-local ring buffers that reset with the process.\n- **Regional persistent storage** lets Node.js replicas use MySQL, PostgreSQL, or TimescaleDB. Laravel can use a regional database configured in `config/database.php`.\n- **A regional HTTP collector** can receive events from multiple runtimes through `POST /api/logs/ingest`. Use a separate collector per region if each region needs its own storage and access boundary. Keep trace context across service calls so teams can match events. [Deployment guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/DEPLOYMENT.md)\n\n### Apply retention and access policies per region\n\nSize the 5,000-entry default capacity against peak event volume and the investigation window you need. For Node.js deployments, TTL policies govern expiry and optional NDJSON archives can retain selected data outside the live store. Include the archive, exports, and backups in the same review as the primary database. Use the dashboard's built-in roles to restrict exports and audit access.\n\nThe optional usage telemetry in Node.js and Laravel is disabled by default. If enabled, it sends installation and runtime metadata such as a random installation ID and package version. Application logs, paths, payloads, IP addresses, hostnames, and credentials are outside that schema. [Telemetry guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/telemetry.md)"
+    },
+    {
+      "title": "How to View Express.js Logs Without Opening Extra Ports",
+      "slug": "express-log-viewer-without-extra-ports",
+      "date": "2026-11-27",
+      "author": "Ankit Khandelwal",
+      "readTime": "3 min read",
+      "tags": [
+        "Express.js",
+        "Node.js",
+        "Web Dashboard",
+        "Zero-Port"
+      ],
+      "summary": "Mount TracerNest before Express body parsers and routes, then inspect logs and live HTTP telemetry on your application's existing port.",
+      "content": "### Install and mount on Express\n\nWith Node.js 22.5 or later, install `tracernest-logger` and mount its middleware before body parsers and application routes. Express remains the server for both your application and the TracerNest dashboard.\n\n```bash\nnpm install tracernest-logger\n```\n\n```javascript\nconst express = require('express');\nconst { TracerNestLogger } = require('tracernest-logger');\n\nconst app = express();\nconst tracer = new TracerNestLogger({\n  path: '/tracernest',\n  bufferSize: 5000,\n  maxPersistedLogs: 5000,\n  telemetry: false\n});\n\napp.use(tracer.middleware());\napp.use(express.json());\n\napp.get('/api/users', (_req, res) => res.json({ users: ['Alice', 'Bob'] }));\napp.listen(3000);\n```\n\nCall `/api/users`, then visit `http://localhost:3000/tracernest` and sign in to inspect the request. When putting Express behind an existing proxy, route the dashboard path through the same listener and keep it clear of application catch-all routes. Keep SSE streaming enabled along that route if operators use the live view.\n\n### Configure access and retention\n\nSign-in uses a signed HttpOnly cookie. Use a viewer account for read-only log access and streaming. Operators can also export and manage TTL. In v2.1.9, administrators can use `npx tracernest-reset-admin` for recovery. [Security guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/security.md)\n\nNode.js defaults to encrypted SQLite WAL. The in-memory buffer and SQL retention limit are both 5,000 unless configured otherwise. Review route exclusions, sensitive fields, request body limits, and retention before enabling capture for production data. [Node.js configuration reference](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/configuration.md)"
+    },
+    {
+      "title": "Pino vs. Winston vs. TracerNest for Node.js Logging",
+      "slug": "pino-vs-winston-vs-tracernest-comparison",
+      "date": "2026-11-27",
+      "author": "Ankit Khandelwal",
+      "readTime": "3 min read",
+      "tags": [
+        "Node.js",
+        "Winston",
+        "Pino",
+        "Benchmarks",
+        "Comparison"
+      ],
+      "summary": "Compare structured output, configurable transports, and an embedded observability dashboard, using the benchmark workload that matches your deployment.",
+      "content": "### Compare the logging jobs\n\n- **Pino** produces structured log streams that can feed a collector or an existing logging pipeline.\n- **Winston** offers configurable formats and transports for applications that route messages to different destinations.\n- **TracerNest** combines application logs and HTTP request telemetry with an embedded self-hosted dashboard, live SSE, role-based access, and AES-256-GCM encryption for captured Node.js HTTP bodies.\n\nThose tools can coexist. Keep a working Pino or Winston pipeline and use an adapter to send the subset of events you want to see in TracerNest. The Node.js API exposes `logStream()` for compatible streams and `winstonTransport()` for Winston. For example, you can add TracerNest as a stream transport to an existing Winston logger.\n\n```javascript\nlogger.add(new winston.transports.Stream({ stream: tracer.logStream() }));\n```\n\nReview whether the same messages are already flowing through console capture before adding a second logging path. [Application logging guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/application-logging.md)\n\n### Read benchmark modes independently\n\nPlain stream emission, HTTP middleware capture, and encrypted persistence exercise different paths. Compare like-for-like output and durability requirements, then look at p99 latency and memory as well as throughput. The published suite reports its scenarios separately and links to the underlying data. [Node.js logging benchmarks](benchmarks.html)\n\n### Choose storage and access together\n\nTracerNest v2.1.9 defaults to a 5,000-entry buffer and a 5,000-log SQL retention limit in Node.js. Use it alongside an existing archival pipeline if your team needs a different long-term storage policy. If the embedded dashboard is your primary operator interface, configure roles, redaction, and retention to match the data it will expose."
+    },
+    {
+      "title": "Distributed Request Tracing with TracerNest and W3C Trace Context",
+      "slug": "microservices-distributed-tracing-sqlite-mysql",
+      "date": "2026-11-27",
+      "author": "Ankit Khandelwal",
+      "readTime": "3 min read",
+      "tags": [
+        "Node.js",
+        "Microservices",
+        "Docker",
+        "Kubernetes",
+        "W3C Trace Context"
+      ],
+      "summary": "Enable W3C Trace Context in Node.js, match request events across services, and choose local or shared storage for the resulting logs.",
+      "content": "### Track the same request across service boundaries\n\nFor a request that passes through a gateway and several services, the W3C `traceparent` header carries a trace ID that joins related events. Use the same trace ID across hops and propagate context with your outgoing HTTP clients. An application-specific `x-request-id` can still help locate a request at the edge.\n\nTracerNest v2.1.9 supports W3C Trace Context in Node.js, Go, and Python. In Node.js, enable it when creating the logger.\n\n```javascript\nconst { TracerNestLogger } = require('tracernest-logger');\n\nconst tracer = new TracerNestLogger({\n  path: '/tracernest',\n  traceContext: {\n    enabled: true,\n    baggage: { maxBytes: 8192 }\n  }\n});\n```\n\nCheck that each outbound client forwards the trace context and that receiver events show the same trace ID. Keep credentials and customer data out of baggage. [API observability guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/api-observability.md)\n\n### Make the events available to the same team\n\nUse SQLite WAL for a local Node.js service, or a shared MySQL or PostgreSQL backend for a multi-replica Node.js deployment. Docker and Helm recipes are available in v2.1.9. Keep a stable `masterKey` for deployments that need to read existing encrypted payloads.\n\nFor Go and Python, each embedded dashboard reads its own bounded ring buffer. Use the remote shipping mode and the optional HTTP collector when you want events from multiple runtimes in one dashboard. Keep the collector and storage within the network boundary intended for the logs. [Deployment guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/DEPLOYMENT.md)"
+    },
+    {
+      "title": "Building a Zero-Dependency Node.js Logger with Native Libraries",
+      "slug": "node-js-logger-zero-dependencies-guide",
+      "date": "2026-11-27",
+      "author": "Ankit Khandelwal",
+      "readTime": "3 min read",
+      "tags": [
+        "Node.js",
+        "Architecture",
+        "Zero-Dependencies",
+        "Performance"
+      ],
+      "summary": "See how Node.js 22.5+ supplies the HTTP, SQLite, cryptography, and TLS primitives behind the TracerNest dashboard.",
+      "content": "### Build on the Node.js runtime\n\nTracerNest v2.1.9 requires Node.js 22.5 or later and declares zero runtime npm dependencies. It serves its dashboard through the host application's HTTP listener and uses native Node.js modules for key parts of the logging pipeline.\n\n- `node:http` provides HTTP handling and the streaming response used for live logs.\n- `node:sqlite` provides the built-in SQLite database. SQLite WAL is the default durable backend.\n- `node:crypto` provides authenticated AES-256-GCM encryption for captured HTTP bodies.\n- `node:tls` provides verified transport for the PostgreSQL client and SMTP connections.\n\n### Attach to native HTTP\n\n```javascript\nconst http = require('node:http');\nconst { TracerNestLogger } = require('tracernest-logger');\n\nconst tracer = new TracerNestLogger({ path: '/tracernest' });\nconst server = http.createServer((_req, res) => res.end('OK'));\ntracer.attach(server);\nserver.listen(3000);\n```\n\nThe same package provides adapters for Express, Fastify, and NestJS. Mount the Express middleware before parsers and routes. The optional standalone collector is available when you need a separate ingestion service. [Getting started](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/getting-started.md)\n\n### Size the storage and monitoring workload\n\nThe default Node.js ring buffer and SQL retention limit are 5,000 entries each. Account for capture sizes, ingestion rate, and the history operators need when tuning those values. Optional daily NDJSON archival and V8 runtime monitoring are available when you need longer retention or event-loop diagnostics. Use the published benchmark modes to compare the workload closest to your own. [Benchmark suite](benchmarks.html)"
+    }
+  ];
 
-  // Blogs System: Instant Search, Tag Filter, Live Hydration from BLOGS.md & Article Reader Modal
+  // Filter the server-rendered blog directory and open article hash links.
   function initBlogs() {
     const grid = document.getElementById('blogs-grid');
     if (!grid) return;
 
+    const controls = document.getElementById('blog-directory-controls');
     const searchInput = document.getElementById('blog-search-input');
+    const directoryTitle = document.getElementById('blog-directory-title');
+    const resultsStatus = document.getElementById('blog-results-status');
+    const noResults = document.getElementById('blog-no-results');
+    const clearFilters = document.getElementById('blog-clear-filters');
     const filterPillsContainer = document.getElementById('blog-filter-pills');
     const readerModal = document.getElementById('blog-reader-modal');
     const modalTitle = document.getElementById('modal-article-title');
@@ -1290,113 +1431,68 @@
     const modalClose = document.getElementById('modal-article-close');
     const modalCloseBottom = document.getElementById('modal-article-close-bottom');
 
-    // Default to embedded articles immediately
-    let articles = DEFAULT_BLOG_ARTICLES.slice();
+    const articles = new Map(DEFAULT_BLOG_ARTICLES.map(article => [article.slug, article]));
+    const filterButtons = Array.from(filterPillsContainer?.querySelectorAll('[data-tag]') ?? []);
     let activeTag = 'all';
-    let searchQuery = '';
 
-    // Markdown Parser for Article Body (Safe & Zero-dependency)
-    function renderMarkdownToHtml(md) {
-      if (!md) return '';
-      let html = md;
-
-      // Code blocks ```lang ... ```
-      html = html.replace(/```([a-z0-9_-]*)\n([\s\S]*?)```/gi, (match, lang, code) => {
-        const escaped = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        return '<div class="blog-code-block"><div class="blog-code-header"><span>' + (lang || 'code') + '</span></div><pre><code>' + escaped + '</code></pre></div>';
-      });
-
-      // Inline code `code`
-      html = html.replace(/`([^`]+)`/g, '<code class="blog-inline-code">$1</code>');
-
-      // Headings ### and ####
-      html = html.replace(/^#### (.*$)/gim, '<h4>$1</h4>');
-      html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
-
-      // Bold & Italic
-      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-
-      // Links [text](url)
-      html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="blog-content-link">$1</a>');
-
-      // Unordered lists - item
-      html = html.replace(/^\s*-\s+(.*$)/gim, '<li>$1</li>');
-      // Numbered lists 1. item
-      html = html.replace(/^\s*\d+\.\s+(.*$)/gim, '<li class="blog-num-li">$1</li>');
-
-      // Wrap consecutive <li> into <ul>
-      html = html.replace(/(<li>[\s\S]*?<\/li>)/gi, '<ul>$1</ul>');
-      html = html.replace(/<\/ul>\s*<ul>/gi, '');
-
-      // Paragraphs
-      const lines = html.split(/\n{2,}/);
-      html = lines.map(block => {
-        block = block.trim();
-        if (!block) return '';
-        if (block.startsWith('<h') || block.startsWith('<div') || block.startsWith('<ul') || block.startsWith('<ol')) {
-          return block;
-        }
-        return '<p>' + block.replace(/\n/g, '<br>') + '</p>';
-      }).join('\n');
-
-      return html;
+    function searchTerms(text) {
+      return text
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        .normalize('NFKC')
+        .toLowerCase()
+        .replace(/\bv(?=\d+\.\d)/g, '')
+        .match(/\d+(?:\.\d+)+|[\p{L}\p{N}]+/gu) ?? [];
     }
 
-    // Parse BLOGS.md into structured articles array
-    function parseBlogsMarkdown(mdText) {
-      if (!mdText) return [];
-      const sections = mdText.split(/\n(?=## )/);
-      const list = [];
-      for (const sec of sections) {
-        if (!sec.trim().startsWith('## ')) continue;
-        const lines = sec.trim().split('\n');
-        const titleLine = lines[0].replace(/^##\s+/, '').trim();
-        let slug = '';
-        let date = '';
-        let author = 'Ankit Khandelwal';
-        let readTime = '5 min read';
-        let tags = [];
-        let summary = '';
-        const bodyLines = [];
-        let inBody = false;
+    const cards = Array.from(grid.querySelectorAll('.blog-card[data-slug]'), card => {
+      const { slug, tags } = card.dataset;
+      const article = articles.get(slug);
+      const title = card.querySelector('.blog-card-title')?.textContent ?? '';
+      const summary = card.querySelector('.blog-card-excerpt')?.textContent ?? '';
+      const content = article?.content.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') ?? '';
 
-        for (let i = 1; i < lines.length; i++) {
-          const l = lines[i].trimEnd();
-          if (!inBody) {
-            if (l.startsWith('**Slug:**')) {
-              slug = l.replace('**Slug:**', '').trim();
-            } else if (l.startsWith('**Date:**')) {
-              date = l.replace('**Date:**', '').trim();
-            } else if (l.startsWith('**Author:**')) {
-              author = l.replace('**Author:**', '').trim();
-            } else if (l.startsWith('**ReadTime:**')) {
-              readTime = l.replace('**ReadTime:**', '').trim();
-            } else if (l.startsWith('**Tags:**')) {
-              tags = l.replace('**Tags:**', '').split(',').map(t => t.trim());
-            } else if (l.startsWith('**Summary:**')) {
-              summary = l.replace('**Summary:**', '').trim();
-              inBody = true;
-            }
-          } else {
-            bodyLines.push(l);
-          }
-        }
+      return {
+        card,
+        tags: (tags ?? '').split(',').map(tag => tag.trim().toLowerCase()),
+        words: searchTerms([title, summary, tags, slug, article?.author, content].join(' '))
+      };
+    });
 
-        if (titleLine) {
-          list.push({
-            title: titleLine,
-            slug: slug || titleLine.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-            date: date || '2026-11-27',
-            author: author,
-            readTime: readTime,
-            tags: tags,
-            summary: summary,
-            content: bodyLines.join('\n').trim()
-          });
-        }
+    // Render the subset of Markdown used by BLOGS.md.
+    function renderMarkdownToHtml(md) {
+      function escapeHtml(value) {
+        return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
-      return list;
+
+      function renderInline(text) {
+        return escapeHtml(text).replace(
+          /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(((?:https:\/\/|[\w-]+\.html)[a-zA-Z0-9./%_#?=&+~-]*)\)/g,
+          (_match, code, bold, label, href) => {
+            if (code) return '<code class="blog-inline-code">' + code + '</code>';
+            if (bold) return '<strong>' + bold + '</strong>';
+            return '<a class="blog-content-link" href="' + href + '">' + label + '</a>';
+          }
+        );
+      }
+
+      const fences = /(```[\w-]*\n[\s\S]*?\n```)/g;
+      return md.split(fences).map((part, index) => {
+        if (index % 2 === 1) {
+          const firstLineEnd = part.indexOf('\n');
+          const language = part.slice(3, firstLineEnd) || 'code';
+          const code = escapeHtml(part.slice(firstLineEnd + 1, -4));
+          return '<div class="blog-code-block"><div class="blog-code-header">' + language +
+            '</div><pre tabindex="0"><code>' + code + '</code></pre></div>';
+        }
+        return part.trim().split(/\n{2,}/).filter(Boolean).map(block => {
+          if (block.startsWith('### ')) return '<h3>' + renderInline(block.slice(4)) + '</h3>';
+          if (block.startsWith('- ')) {
+            const items = block.split('\n').map(line => '<li>' + renderInline(line.slice(2)) + '</li>');
+            return '<ul>' + items.join('') + '</ul>';
+          }
+          return '<p>' + renderInline(block) + '</p>';
+        }).join('\n');
+      }).join('\n');
     }
 
     // Open Reader Modal for Article
@@ -1439,144 +1535,63 @@
       }
     });
 
-    // Render Cards in Grid
-    function renderCards(articleList) {
-      grid.innerHTML = '';
-      if (!articleList || articleList.length === 0) {
-        grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: var(--text-muted);">' +
-          '<p style="font-size: 1.15rem; margin-bottom: 0.5rem;">No technical guides found matching your query.</p>' +
-          '<button class="btn btn-secondary-outline btn-sm" id="btn-reset-filters">Reset Search</button>' +
-        '</div>';
-        const resetBtn = document.getElementById('btn-reset-filters');
-        if (resetBtn) {
-          resetBtn.addEventListener('click', () => {
-            if (searchInput) searchInput.value = '';
-            searchQuery = '';
-            activeTag = 'all';
-            if (filterPillsContainer) {
-              filterPillsContainer.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tag') === 'all'));
-            }
-            applyFilters();
-          });
-        }
-        return;
+    function applyFilters() {
+      const terms = searchTerms(searchInput?.value ?? '');
+      let visibleCount = 0;
+      for (const { card, tags, words } of cards) {
+        const matchesTag = activeTag === 'all' || tags.includes(activeTag);
+        const matchesQuery = terms.every(term =>
+          words.some(word => word === term || (term.length > 2 && word.startsWith(term)))
+        );
+        card.hidden = !matchesTag || !matchesQuery;
+        if (!card.hidden) visibleCount++;
       }
 
-      articleList.forEach(art => {
-        const card = document.createElement('article');
-        card.className = 'blog-card';
-        card.setAttribute('data-tags', (art.tags || []).join(', '));
-        card.setAttribute('data-slug', art.slug);
-
-        const tagsHtml = (art.tags || []).map(t => '<span class="blog-tag">' + t + '</span>').join(' ');
-
-        card.innerHTML =
-          '<div class="blog-card-meta">' +
-            '<span class="blog-card-date">' + art.date + '</span>' +
-            '<span class="blog-card-dot">&bull;</span>' +
-            '<span class="blog-card-read">' + art.readTime + '</span>' +
-          '</div>' +
-          '<h2 class="blog-card-title">' + '<a href="' + art.slug + '.html" class="blog-title-link">' + art.title + '</a>' +
-          '</h2>' +
-          '<p class="blog-card-excerpt">' + art.summary + '</p>' +
-          '<div class="blog-card-tags">' + tagsHtml + '</div>' +
-          '<div class="blog-card-footer">' +
-            '<span class="blog-author-by">By <strong>' + art.author + '</strong></span>' +
-            '<a href="' + art.slug + '.html" class="btn btn-secondary-outline blog-read-btn">Read Article &rarr;</a>' +
-          '</div>';
-
-        grid.appendChild(card);
-      });
+      const isFiltered = activeTag !== 'all' || terms.length > 0;
+      directoryTitle.textContent = isFiltered ? 'Matching articles' : 'All articles';
+      resultsStatus.textContent = isFiltered
+        ? `${visibleCount} of ${cards.length} articles`
+        : `${cards.length} articles`;
+      noResults.hidden = visibleCount > 0;
+      clearFilters.hidden = !isFiltered;
     }
 
-    // Apply Filter & Search
-    function applyFilters() {
-      const q = searchQuery.toLowerCase().trim();
-      const filtered = articles.filter(art => {
-        const matchesQuery = !q ||
-          art.title.toLowerCase().includes(q) ||
-          art.summary.toLowerCase().includes(q) ||
-          (art.tags || []).some(t => t.toLowerCase().includes(q));
-
-        const matchesTag = activeTag === 'all' ||
-          (art.tags || []).some(t => t.toLowerCase() === activeTag.toLowerCase());
-
-        return matchesQuery && matchesTag;
-      });
-
-      renderCards(filtered);
+    function selectTag(tag) {
+      activeTag = tag;
+      for (const button of filterButtons) {
+        const isActive = button.dataset.tag.toLowerCase() === activeTag;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      }
+      applyFilters();
     }
 
-    // Event Delegation: Clicking title or "Read Article" navigates naturally to the dedicated article page (<slug>.html).
-    // No preventDefault() needed, allowing standard browser link navigation, middle-click, and new tab behavior.
-// Event Delegation for Filter Buttons
-    if (filterPillsContainer) {
-      filterPillsContainer.addEventListener('click', (e) => {
-        const btn = e.target.closest('.filter-btn');
-        if (!btn) return;
-        filterPillsContainer.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeTag = btn.getAttribute('data-tag') || 'all';
-        applyFilters();
+    if (controls && searchInput && directoryTitle && resultsStatus && noResults && clearFilters) {
+      for (const button of filterButtons) {
+        button.addEventListener('click', () => selectTag(button.dataset.tag.toLowerCase()));
+      }
+      searchInput.addEventListener('input', applyFilters);
+      clearFilters.addEventListener('click', () => {
+        searchInput.value = '';
+        selectTag('all');
+        searchInput.focus();
       });
-    }
-
-    // Search Input Listeners (input and keyup for immediate responsive filtering)
-    if (searchInput) {
-      const onSearch = (e) => {
-        searchQuery = e.target.value;
-        applyFilters();
-      };
-      searchInput.addEventListener('input', onSearch);
-      searchInput.addEventListener('keyup', onSearch);
+      controls.hidden = false;
+      selectTag('all');
     }
 
     function checkUrlHash() {
-      const hash = window.location.hash.replace(/^#/, '');
+      const hash = window.location.hash.replace(/^#(?:article-)?/, '');
       if (!hash) return;
-      const cleanSlug = hash.replace(/^article-/, '');
-      const found = articles.find(a => a.slug === cleanSlug || a.slug.includes(cleanSlug) || cleanSlug.includes(a.slug));
-      if (found) {
-        openArticleReader(found);
-      }
+
+      const found = articles.get(hash) ?? DEFAULT_BLOG_ARTICLES.find(article =>
+        article.slug.includes(hash) || hash.includes(article.slug)
+      );
+      if (found) openArticleReader(found);
     }
 
     window.addEventListener('hashchange', checkUrlHash);
-
-    // Initial render using default embedded articles (immediate, 0 latency)
-    renderCards(articles);
     checkUrlHash();
-
-    // Background fetch & live hydration from BLOGS.md
-    function fetchAndHydrate() {
-      fetch('./BLOGS.md')
-        .then(res => {
-          if (!res.ok) throw new Error('Local BLOGS.md HTTP status: ' + res.status);
-          return res.text();
-        })
-        .catch(() => {
-          // Fallback to GitHub raw repository
-          return fetch('https://raw.githubusercontent.com/ankit-kumar-khandelwal/tracernest-landing-page/main/BLOGS.md')
-            .then(res => {
-              if (!res.ok) throw new Error('GitHub raw HTTP status: ' + res.status);
-              return res.text();
-            });
-        })
-        .then(mdText => {
-          const parsed = parseBlogsMarkdown(mdText);
-          if (parsed && parsed.length > 0) {
-            articles = parsed;
-            applyFilters();
-            checkUrlHash();
-          }
-        })
-        .catch(err => {
-          // Silent fallback - embedded articles are already active
-          console.info('TracerNest Blog: Running on embedded articles (' + articles.length + ' articles active)');
-        });
-    }
-
-    fetchAndHydrate();
   }
 
 

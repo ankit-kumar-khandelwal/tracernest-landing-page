@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXGDCY9J38"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EXGDCY9J38');
+  </script>
+  <title>Diagnose Slow Node.js API Requests with Logs and Runtime Metrics | TracerNest</title>
+  <meta name="description" content="Compare p95 and p99 latency by route, inspect representative requests, and use runtime metrics to narrow down the cause.">
+  <meta name="keywords" content="Node.js, Observability, Performance, Operations">
+  <meta name="author" content="TracerNest">
+  <link rel="canonical" href="https://tracernest.info/diagnose-slow-nodejs-api-requests.html">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Diagnose Slow Node.js API Requests with Logs and Runtime Metrics">
+  <meta property="og:description" content="Compare p95 and p99 latency by route, inspect representative requests, and use runtime metrics to narrow down the cause.">
+  <meta property="og:url" content="https://tracernest.info/diagnose-slow-nodejs-api-requests.html">
+  <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:modified_time" content="2026-12-15">
+  <meta property="article:author" content="https://tracernest.info/">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Diagnose Slow Node.js API Requests with Logs and Runtime Metrics">
+  <meta name="twitter:description" content="Compare p95 and p99 latency by route, inspect representative requests, and use runtime metrics to narrow down the cause.">
+  <meta name="twitter:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
+  <link rel="apple-touch-icon" href="assets/tracernest-logger-icon-transparent.svg">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=5.14">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Diagnose Slow Node.js API Requests with Logs and Runtime Metrics",
+    "description": "Compare p95 and p99 latency by route, inspect representative requests, and use runtime metrics to narrow down the cause.",
+    "url": "https://tracernest.info/diagnose-slow-nodejs-api-requests.html",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "inLanguage": "en",
+    "keywords": "Node.js, Observability, Performance, Operations",
+    "author": {
+      "@type": "Organization",
+      "name": "TracerNest",
+      "url": "https://tracernest.info/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://tracernest.info/assets/tracernest-logger-icon-transparent.svg"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TracerNest",
+      "url": "https://tracernest.info/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://tracernest.info/assets/tracernest-logger-icon-transparent.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://tracernest.info/diagnose-slow-nodejs-api-requests.html"
+    },
+    "image": {
+      "@type": "ImageObject",
+      "url": "https://tracernest.info/assets/tracernest-logger-social-banner.png",
+      "width": 1200,
+      "height": 630
+    },
+    "articleSection": "Node.js",
+    "wordCount": 303,
+    "isPartOf": {
+      "@type": "Blog",
+      "@id": "https://tracernest.info/blogs.html#blog"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <aside class="top-announcement-bar" aria-label="Announcement">
+    <div class="container announcement-inner">
+      <div class="announcement-left">
+        <span class="announcement-pill">Technical Guide</span>
+        <span class="announcement-text">TracerNest Engineering Blog &bull; <a href="blogs.html" class="announcement-contribute-link">Browse all articles &rarr;</a></span>
+      </div>
+      <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="fast-star-btn" title="Star TracerNest on GitHub">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        <span class="star-label">Star on GitHub</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Clean Minimalist Navigation Bar (Country pages are in Footer ONLY, not in Navigation) -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-logo" aria-label="TracerNest Home">
+        <img src="/assets/tracernest-logger-icon-transparent.svg" alt="" width="28" height="28"
+          class="brand-logo-img">
+        <span class="logo-text">Tracer<strong>Nest</strong></span>
+        <span class="version-badge" id="nav-version">v2.1.9</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <a class="nav-link-item" href="/">Home</a>
+        <a class="nav-link-item" href="/#features">Features</a>
+        <a class="nav-link-item" href="/#demo">Live Demo</a>
+        <details class="nav-group" name="site-navigation">
+          <summary>Integrations</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/#quick-start">Node.js Setup</a></li>
+            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Logging</a></li>
+            <li><a class="nav-link-item" href="/go-logging.html">Go Logging</a></li>
+            <li><a class="nav-link-item" href="/python-logging.html">Python Logging</a></li>
+          </ul>
+        </details>
+        <a class="nav-link-item" href="/blogs.html" aria-current="location">Blogs</a>
+        <a class="nav-link-item" href="/security.html">Security</a>
+        <details class="nav-group" name="site-navigation">
+          <summary>More</summary>
+          <ul class="nav-submenu">
+            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
+            <li><a class="nav-link-item" href="/about.html">About</a></li>
+            <li><a class="nav-link-item" href="/stats/">Statistics</a></li>
+            <li><a class="nav-link-item" href="/contribute.html">Contribute</a></li>
+            <li><a class="nav-link-item" href="/contact.html">Contact</a></li>
+          </ul>
+        </details>
+        <div class="mobile-nav-footer">
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank"
+            rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+            <span>Star on GitHub</span>
+          </a>
+          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer"
+            class="btn btn-primary mobile-btn-full">
+            <span>Install tracernest-logger</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode"
+          title="Switch between dark and light theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer"
+          class="btn btn-github btn-nav-star" title="Star on GitHub">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span class="nav-star-text">Star</span>
+        </a>
+
+        <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary btn-install-nav" aria-label="Install tracernest-logger">
+          <span>Install</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links" title="Menu">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-backdrop" id="mobile-backdrop"></div>
+  </header>
+
+  <main>
+    <!-- Article Header & Breadcrumbs -->
+    <article class="blog-single-article">
+      <div class="container" style="max-width: 860px; padding-top: 3.5rem; padding-bottom: 5rem;">
+        
+        <!-- Breadcrumb Navigation -->
+        <nav class="blog-breadcrumb" aria-label="Breadcrumb" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+          <a href="/" style="color: var(--teal-400); text-decoration: none;">Home</a>
+          <span style="margin: 0 0.5rem; color: var(--border-subtle);">&gt;</span>
+          <a href="blogs.html" style="color: var(--teal-400); text-decoration: none;">Blogs</a>
+          <span style="margin: 0 0.5rem; color: var(--border-subtle);">&gt;</span>
+          <span style="color: var(--text-dim);">Diagnose Slow Node.js API Requests with Logs and Runtime Metrics</span>
+        </nav>
+
+        <!-- Article Meta & Title Header -->
+        <header class="blog-post-header" style="margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-subtle);">
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+            <span class="blog-tag">Node.js</span> <span class="blog-tag">Observability</span> <span class="blog-tag">Performance</span> <span class="blog-tag">Operations</span>
+          </div>
+          <h1 style="font-size: 2.25rem; font-weight: 800; line-height: 1.3; color: var(--text-main); margin: 0.5rem 0 1rem;">
+            Diagnose Slow Node.js API Requests with Logs and Runtime Metrics
+          </h1>
+          <p style="font-size: 1.15rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">
+            Compare p95 and p99 latency by route, inspect representative requests, and use runtime metrics to narrow down the cause.
+          </p>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div style="width: 42px; height: 42px; border-radius: 50%; background: var(--teal-600); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem;">
+                TN
+              </div>
+              <div>
+                <div style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">
+                  <a href="/">TracerNest</a>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">
+                  Published on <time datetime="2026-12-15">2026-12-15</time> &bull; 3 min read
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem;">
+              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-landing-page/blob/main/BLOGS.md" target="_blank" rel="noopener noreferrer" class="btn btn-secondary-outline btn-sm" title="View Source in BLOGS.md">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>BLOGS.md</span>
+              </a>
+              <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank" rel="noopener noreferrer" class="btn btn-secondary-outline btn-sm" title="Discuss in GitHub Discussions #26">
+                <span>Reviews (#26)</span>
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Blog Body -->
+        <div class="blog-article-body" style="font-size: 1.1rem; line-height: 1.8;">
+          <h2>Identify the affected route and time window</h2>
+
+          <p>Start with a route, status class, and a time range before and during the slowdown. Compare request volume alongside p95 and p99 latency. A handful of extreme requests can move p99 when traffic is low. A route that suddenly receives more uploads can also change the overall latency picture. Check the count and compare similar request groups before choosing a hypothesis.</p>
+
+          <p>For example, imagine p50 for <code class="blog-inline-code">POST /api/orders</code> stays at 85 ms while p99 rises from 420 ms to 1.8 s. Look for a few slow requests and one healthy request from the same period. Compare payload size where available, status code, trace ID, and any application messages logged during the request.</p>
+
+          <h2>Use runtime metrics to narrow the investigation</h2>
+
+          <p>The optional Node.js runtime monitor samples process behavior. Compare the timing of the slow requests to event-loop delay and memory activity. A rise in event-loop delay across many routes can direct you toward synchronous work in the process. A slowdown isolated to requests calling the same upstream service calls for checking that dependency. Either pattern is a starting point for further measurement.</p>
+
+          <div class="blog-code-block"><div class="blog-code-header">javascript</div><pre tabindex="0"><code>const tracer = new TracerNestLogger({
+  path: '/tracernest',
+  runtimeMonitor: {
+    enabled: true,
+    samplingIntervalMs: 2000
+  }
+});</code></pre></div>
+
+          <p>A sample taken every two seconds can miss shorter bursts. Keep the sampling interval in mind when comparing timestamps. <a class="blog-content-link" href="tracernest-2-1-9-release-guide.html">TracerNest release guide</a></p>
+
+          <h2>Verify the next change with the same comparison</h2>
+
+          <p>If a request crosses services, follow its trace ID into the next service and compare application timings there. If the slow path is local, record a specific hypothesis and test it under a comparable request rate. After the change, repeat the same route, status, time-window, and volume comparison and look for improvement in both typical and tail latency. <a class="blog-content-link" href="microservices-distributed-tracing-sqlite-mysql.html">Distributed request tracing with W3C Trace Context</a></p>
+        </div>
+
+        <section class="blog-article-body" aria-labelledby="related-guides" style="margin-top: 3rem;">
+          <h2 id="related-guides">Related guides</h2>
+          <ul>
+              <li><a class="blog-content-link" href="microservices-distributed-tracing-sqlite-mysql.html">Distributed Request Tracing with TracerNest and W3C Trace Context</a></li>
+              <li><a class="blog-content-link" href="fastify-request-logging-dashboard.html">Fastify Request Logging and a Self-Hosted Dashboard</a></li>
+              <li><a class="blog-content-link" href="nodejs-log-retention-ttl-archives.html">Node.js Log Retention with TTL Rules and NDJSON Archives</a></li>
+          </ul>
+        </section>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer with Global Country Links (Strictly in Footer ONLY) -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-intro">
+        <div class="footer-brand">
+          <div class="footer-logo-row">
+            <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="24" height="24">
+            <span class="logo-text">Tracer<strong>Nest</strong></span>
+          </div>
+          <p>The zero-dependency, zero-port self-hosted telemetry flight recorder &amp; log vault for Node.js and Laravel 13.</p>
+          <div class="footer-badges">
+            <span class="badge-pill">Apache 2.0 License</span>
+            <span class="badge-pill">Zero Dependencies</span>
+            <span class="badge-pill">Zero Extra Ports</span>
+          </div>
+        </div>
+
+        <section class="footer-directory" aria-labelledby="footer-directory-heading">
+          <h2 id="footer-directory-heading">Launch &amp; Directory Listings</h2>
+          <ul class="footer-directory-badges" role="list">
+            <li>
+              <a href="https://websitelaunches.com/site/tracernest.info" target="_blank" rel="noopener"
+                aria-label="Established online - Public launch record">
+                <img src="https://websitelaunches.com/badge/tracernest.info.svg?theme=dark"
+                  alt="Established online - Public launch record" width="255" height="55">
+              </a>
+            </li>
+            <li>
+              <a href="https://smollaunch.com" target="_blank" rel="noopener">
+                <img src="https://smollaunch.com/badges/featured-dark.svg" alt="TracerNest &mdash; Featured on Smol Launch"
+                  loading="lazy" width="250" height="60">
+              </a>
+            </li>
+            <li>
+              <a href="https://launchnest.io/p/tracernest-self-hosted-node-js-logging-library-amp-log-vi" target="_blank"
+                rel="noopener" class="badge-launchnest"
+                aria-label="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Vi on LaunchNest">
+                <img
+                  src="https://launchnest.io/badge/tracernest-self-hosted-node-js-logging-library-amp-log-vi.svg?variant=featured"
+                  alt="TracerNest: Self-Hosted Node.js Logging Library &amp; Log Vi on LaunchNest" width="220" height="56">
+              </a>
+            </li>
+            <li>
+              <a href="https://saascity.io" target="_blank" rel="noopener nofollow" class="badge-saascity">
+                <img src="https://saascity.io/badges/featured-dark.svg" alt="Featured on SaaSCity" width="150" height="54" loading="lazy">
+              </a>
+            </li>
+            <li>
+              <a href="https://www.codehype.ai/product/tracernest?utm_source=codehype_badge" target="_blank"
+                rel="noopener noreferrer">
+                <img class="badge-codehype" src="https://www.codehype.ai/badges/tracernest.svg?variant=find-us&amp;v=20"
+                  alt="Featured on CodeHype" width="180" height="65" loading="lazy" decoding="async">
+              </a>
+            </li>
+            <li>
+              <a href="https://devtool.io/tool/tracernest-logger-1" target="_blank" rel="noopener" class="devtool-badge"
+                aria-label="Listed on DevTool.io">
+                <span class="devtool-badge-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </span>
+                <span class="devtool-badge-text">
+                  <span class="devtool-badge-kicker">LISTED ON</span>
+                  <span class="devtool-badge-title">DevTool.io</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="https://origintech.live/products/tracernest-logger" target="_blank" rel="noopener">
+                <img src="https://origintech.live/badge.svg" alt="TracerNest Logger &mdash; featured on Origin Tech"
+                  width="200" height="44" loading="lazy">
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="/#demo">Live Demo</a>
+          <a href="/#features">Features</a>
+          <a href="/#comparison">Comparison</a>
+          <a href="benchmarks.html">Benchmarks</a>
+          <a href="about.html">About Us</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="security.html">Security</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="/#credits">Credits</a>
+          <a href="contribute.html">Contributing</a>
+        </div>
+        <!-- Dedicated Footer-only Country Pages -->
+        <div class="footer-col">
+          <h4>Global Telemetry</h4>
+          <a href="united-states.html">United States 🇺🇸</a>
+          <a href="india.html">India 🇮🇳</a>
+          <a href="netherlands.html">Netherlands 🇳🇱</a>
+          <a href="poland.html">Poland 🇵🇱</a>
+          <a href="canada.html">Canada 🇨🇦</a>
+          <a href="germany.html">Germany 🇩🇪</a>
+          <a href="united-kingdom.html">United Kingdom 🇬🇧</a>
+          <a href="brazil.html">Brazil 🇧🇷</a>
+          <a href="ireland.html">Ireland 🇮🇪</a>
+        </div>
+        <div class="footer-col">
+          <h4>Ecosystem</h4>
+          <a href="laravel-logging-dashboard.html">Laravel Logging Dashboard</a>
+          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer">NPM Registry</a>
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/discussions/26" target="_blank" rel="noopener noreferrer">Reviews (#26)</a>
+          <a href="llms.txt" target="_blank">llms.txt (AI Docs)</a>
+          <a href="sitemap.xml" target="_blank">Sitemap</a>
+        </div>
+        <div class="footer-col">
+          <h4>Maintainer &amp; Contact</h4>
+          <a href="mailto:ankit@tracernest.online">ankit@tracernest.online</a>
+          <a href="mailto:info@tracernest.online">info@tracernest.online</a>
+          <a href="mailto:support@tracernest.online">support@tracernest.online</a>
+          <a href="mailto:security@tracernest.online">security@tracernest.online</a>
+          <a href="https://www.linkedin.com/in/ankit-khandelwal-3068a9194/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+          <a href="https://github.com/ankit-kumar-khandelwal" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div class="footer-bottom-left">
+          <p>&copy; 2026 Ankit Khandelwal. Released under the Apache 2.0 License.</p>
+          <p style="color: var(--text-dim); font-size: 0.775rem; margin-top: 0.25rem;">Security Hardened &bull; Zero External Ports &bull; 100% Free &amp; Open Source</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client-Side JavaScript -->
+  <script src="app.js?v=5.2"></script>
+</body>
+</html>

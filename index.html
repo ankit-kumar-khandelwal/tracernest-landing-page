@@ -53,7 +53,7 @@
 
   <!-- Official Logo Favicon & Stylesheet -->
   <link rel="icon" type="image/svg+xml" href="assets/tracernest-logger-icon-transparent.svg">
-  <link rel="stylesheet" href="styles.css?v=5.12">
+  <link rel="stylesheet" href="styles.css?v=5.14">
 
   <script type="text/javascript">
     (function (c, l, a, r, i, t, y) {
@@ -295,70 +295,35 @@
   <header class="navbar">
     <div class="nav-container">
       <a href="/" class="brand-logo" aria-label="TracerNest Home">
-        <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="28" height="28"
+        <img src="/assets/tracernest-logger-icon-transparent.svg" alt="" width="28" height="28"
           class="brand-logo-img">
         <span class="logo-text">Tracer<strong>Nest</strong></span>
-        <!-- Dynamically Fetched Version Badge -->
         <span class="version-badge" id="nav-version">v2.1.2</span>
       </a>
 
-      <!-- Streamlined Desktop & Responsive Nav Links -->
       <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <a class="nav-link-item" href="/" aria-current="page">Home</a>
+        <a class="nav-link-item" href="/#features">Features</a>
+        <a class="nav-link-item" href="/#demo">Live Demo</a>
         <details class="nav-group" name="site-navigation">
-          <summary>Product</summary>
+          <summary>Integrations</summary>
           <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/#demo">Live Demo</a></li>
-            <li><a class="nav-link-item" href="/#features">Features</a></li>
-            <li><a class="nav-link-item" href="/#architecture">Architecture</a></li>
-            <li><a class="nav-link-item" href="/#comparison">Comparison</a></li>
-            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
-            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Dashboard</a></li>
-            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html#setup">Laravel Installation</a></li>
+            <li><a class="nav-link-item" href="/#quick-start">Node.js Setup</a></li>
+            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Logging</a></li>
             <li><a class="nav-link-item" href="/go-logging.html">Go Logging</a></li>
-            <li><a class="nav-link-item" href="/go-logging.html#setup">Go Installation</a></li>
             <li><a class="nav-link-item" href="/python-logging.html">Python Logging</a></li>
-            <li><a class="nav-link-item" href="/python-logging.html#setup">Python Installation</a></li>
           </ul>
         </details>
+        <a class="nav-link-item" href="/blogs.html">Blogs</a>
+        <a class="nav-link-item" href="/security.html">Security</a>
         <details class="nav-group" name="site-navigation">
-          <summary>Resources</summary>
+          <summary>More</summary>
           <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/blogs.html">All Blogs</a></li>
-            <li><a class="nav-link-item" href="/node-js-logger-zero-dependencies-guide.html">Zero-Dependency Node.js Logging</a></li>
-            <li><a class="nav-link-item" href="/express-log-viewer-without-extra-ports.html">Express Log Viewer</a></li>
-            <li><a class="nav-link-item" href="/encrypt-application-logs-aes-256-gcm-nodejs.html">Encrypting Application Logs</a></li>
-            <li><a class="nav-link-item" href="/microservices-distributed-tracing-sqlite-mysql.html">Distributed Tracing</a></li>
-            <li><a class="nav-link-item" href="/zero-downtime-sqlite-to-mysql-migration.html">SQLite to MySQL Migration</a></li>
-            <li><a class="nav-link-item" href="/pino-vs-winston-vs-tracernest-comparison.html">Pino vs. Winston vs. TracerNest</a></li>
-            <li><a class="nav-link-item" href="/errsole-alternative-nodejs-zero-port-telemetry.html">Errsole Alternative</a></li>
-            <li><a class="nav-link-item" href="/self-hosted-logging-laravel-13-monolog-bridge.html">Laravel Logging Guide</a></li>
-            <li><a class="nav-link-item" href="/eliminating-supply-chain-vulnerabilities-nodejs.html">Node.js Supply Chain Security</a></li>
-            <li><a class="nav-link-item" href="/global-telemetry-architecture-self-hosting-logs.html">Global Telemetry Architecture</a></li>
-          </ul>
-        </details>
-        <details class="nav-group" name="site-navigation">
-          <summary>Project</summary>
-          <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/about.html">About Us</a></li>
-            <li><a class="nav-link-item" href="/security.html">Security</a></li>
+            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
+            <li><a class="nav-link-item" href="/about.html">About</a></li>
             <li><a class="nav-link-item" href="/stats/">Statistics</a></li>
             <li><a class="nav-link-item" href="/contribute.html">Contribute</a></li>
-            <li><a class="nav-link-item" href="/#credits">Credits</a></li>
-            <li><a class="nav-link-item" href="/contact.html">Contact Us</a></li>
-          </ul>
-        </details>
-        <details class="nav-group" name="site-navigation">
-          <summary>Regions</summary>
-          <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/brazil.html">Brazil</a></li>
-            <li><a class="nav-link-item" href="/canada.html">Canada</a></li>
-            <li><a class="nav-link-item" href="/germany.html">Germany</a></li>
-            <li><a class="nav-link-item" href="/india.html">India</a></li>
-            <li><a class="nav-link-item" href="/ireland.html">Ireland</a></li>
-            <li><a class="nav-link-item" href="/netherlands.html">Netherlands</a></li>
-            <li><a class="nav-link-item" href="/poland.html">Poland</a></li>
-            <li><a class="nav-link-item" href="/united-kingdom.html">United Kingdom</a></li>
-            <li><a class="nav-link-item" href="/united-states.html">United States</a></li>
+            <li><a class="nav-link-item" href="/contact.html">Contact</a></li>
           </ul>
         </details>
         <div class="mobile-nav-footer">
@@ -378,8 +343,7 @@
       </nav>
 
       <div class="nav-actions">
-        <!-- Dark / Light Mode Toggle Button -->
-        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode"
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode"
           title="Switch between dark and light theme">
           <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -399,7 +363,6 @@
           </svg>
         </button>
 
-        <!-- Star on GitHub Button (Clean without count) -->
         <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer"
           class="btn btn-github btn-nav-star" title="Star on GitHub">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
@@ -409,14 +372,12 @@
           <span class="nav-star-text">Star</span>
         </a>
 
-        <!-- Install Button -->
         <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer"
-          class="btn btn-primary btn-install-nav">
+          class="btn btn-primary btn-install-nav" aria-label="Install tracernest-logger">
           <span>Install</span>
         </a>
 
-        <!-- Hamburger Menu Button for Mobile -->
-        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu"
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu"
           aria-expanded="false" aria-controls="nav-links" title="Menu">
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
@@ -424,7 +385,6 @@
         </button>
       </div>
     </div>
-    <!-- Mobile Backdrop -->
     <div class="mobile-nav-backdrop" id="mobile-backdrop"></div>
   </header>
 
@@ -2477,7 +2437,7 @@ app.use(middleware.use.bind(middleware));</code></pre>
   </aside>
 
   <!-- Client-Side JavaScript -->
-  <script src="app.js?v=4.8"></script>
+  <script src="app.js?v=5.1"></script>
 </body>
 
 </html>

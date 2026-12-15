@@ -12,26 +12,27 @@
     gtag('js', new Date());
     gtag('config', 'G-EXGDCY9J38');
   </script>
-  <title>Node.js Log to File Safely: Encrypt Logs with AES-256-GCM</title>
-  <meta name="description" content="Step-by-step guide to Node.js log-to-file persistence encrypted at rest using native AES-256-GCM and zero third-party JS logging dependencies.">
-  <meta name="keywords" content="node js log to file, node js logging, node js logging library, js logging, encrypt application logs, AES-256-GCM">
+  <title>How to Encrypt Application Logs with AES-256-GCM in Node.js | TracerNest</title>
+  <meta name="description" content="See what TracerNest encrypts at rest, how Node.js authenticates ciphertext, and how to preserve the key used to read historical payloads.">
+  <meta name="keywords" content="Security, Cryptography, AES-256-GCM, Node.js">
   <meta name="author" content="Ankit Khandelwal">
   <link rel="canonical" href="https://tracernest.info/encrypt-application-logs-aes-256-gcm-nodejs.html">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Encrypt Application Logs in Node.js with AES-256-GCM">
-  <meta property="og:description" content="Step-by-step guide to encrypting Node.js application logs at rest using native AES-256-GCM and zero third-party dependencies.">
+  <meta property="og:title" content="How to Encrypt Application Logs with AES-256-GCM in Node.js">
+  <meta property="og:description" content="See what TracerNest encrypts at rest, how Node.js authenticates ciphertext, and how to preserve the key used to read historical payloads.">
   <meta property="og:url" content="https://tracernest.info/encrypt-application-logs-aes-256-gcm-nodejs.html">
   <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
   <meta property="article:published_time" content="2026-11-22">
+  <meta property="article:modified_time" content="2026-12-15">
   <meta property="article:author" content="https://github.com/ankit-kumar-khandelwal">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Encrypt Application Logs in Node.js with AES-256-GCM">
-  <meta name="twitter:description" content="Step-by-step guide to encrypting Node.js application logs at rest using native AES-256-GCM and zero third-party dependencies.">
+  <meta name="twitter:title" content="How to Encrypt Application Logs with AES-256-GCM in Node.js">
+  <meta name="twitter:description" content="See what TracerNest encrypts at rest, how Node.js authenticates ciphertext, and how to preserve the key used to read historical payloads.">
   <meta name="twitter:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
 
   <!-- Favicon -->
@@ -39,20 +40,20 @@
   <link rel="apple-touch-icon" href="assets/tracernest-logger-icon-transparent.svg">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=5.10">
+  <link rel="stylesheet" href="styles.css?v=5.14">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Node.js Log to File Safely: Encrypt Logs with AES-256-GCM",
-  "description": "Step-by-step guide to Node.js log-to-file persistence encrypted at rest using native AES-256-GCM and zero third-party JS logging dependencies.",
+  "headline": "How to Encrypt Application Logs with AES-256-GCM in Node.js",
+  "description": "See what TracerNest encrypts at rest, how Node.js authenticates ciphertext, and how to preserve the key used to read historical payloads.",
   "url": "https://tracernest.info/encrypt-application-logs-aes-256-gcm-nodejs.html",
   "datePublished": "2026-11-22",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-15",
   "inLanguage": "en",
-  "keywords": "node js log to file, node js logging, node js logging library, js logging, AES-256-GCM, Security",
+  "keywords": "Security, Cryptography, AES-256-GCM, Node.js",
   "author": {
     "@type": "Person",
     "name": "Ankit Khandelwal",
@@ -81,8 +82,8 @@
     "width": 1200,
     "height": 630
   },
-  "articleSection": "Node.js Observability",
-  "wordCount": 429
+  "articleSection": "Security",
+  "wordCount": 254
 }
   </script>
 </head>
@@ -92,7 +93,7 @@
     <div class="container announcement-inner">
       <div class="announcement-left">
         <span class="announcement-pill">Technical Guide</span>
-        <span class="announcement-text">Explore open-source, zero-port telemetry architecture &bull; <a href="blogs.html" class="announcement-contribute-link">Browse all 10 articles &rarr;</a></span>
+        <span class="announcement-text">TracerNest v2.1.9 &bull; <a href="blogs.html" class="announcement-contribute-link">Browse all articles &rarr;</a></span>
       </div>
       <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="fast-star-btn" title="Star TracerNest on GitHub">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
@@ -107,87 +108,58 @@
   <header class="navbar">
     <div class="nav-container">
       <a href="/" class="brand-logo" aria-label="TracerNest Home">
-        <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="28" height="28" class="brand-logo-img">
+        <img src="/assets/tracernest-logger-icon-transparent.svg" alt="" width="28" height="28"
+          class="brand-logo-img">
         <span class="logo-text">Tracer<strong>Nest</strong></span>
-        <span class="version-badge" id="nav-version">v1.9.8</span>
+        <span class="version-badge" id="nav-version">v2.1.9</span>
       </a>
 
-      <!-- Streamlined Desktop & Responsive Nav Links -->
       <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <a class="nav-link-item" href="/">Home</a>
+        <a class="nav-link-item" href="/#features">Features</a>
+        <a class="nav-link-item" href="/#demo">Live Demo</a>
         <details class="nav-group" name="site-navigation">
-          <summary>Product</summary>
+          <summary>Integrations</summary>
           <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/#demo">Live Demo</a></li>
-            <li><a class="nav-link-item" href="/#features">Features</a></li>
-            <li><a class="nav-link-item" href="/#architecture">Architecture</a></li>
-            <li><a class="nav-link-item" href="/#comparison">Comparison</a></li>
-            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
-            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Dashboard</a></li>
-            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html#setup">Laravel Installation</a></li>
+            <li><a class="nav-link-item" href="/#quick-start">Node.js Setup</a></li>
+            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Logging</a></li>
             <li><a class="nav-link-item" href="/go-logging.html">Go Logging</a></li>
-            <li><a class="nav-link-item" href="/go-logging.html#setup">Go Installation</a></li>
             <li><a class="nav-link-item" href="/python-logging.html">Python Logging</a></li>
-            <li><a class="nav-link-item" href="/python-logging.html#setup">Python Installation</a></li>
           </ul>
         </details>
+        <a class="nav-link-item" href="/blogs.html" aria-current="location">Blogs</a>
+        <a class="nav-link-item" href="/security.html">Security</a>
         <details class="nav-group" name="site-navigation">
-          <summary>Resources</summary>
+          <summary>More</summary>
           <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/blogs.html">All Blogs</a></li>
-            <li><a class="nav-link-item" href="/node-js-logger-zero-dependencies-guide.html">Zero-Dependency Node.js Logging</a></li>
-            <li><a class="nav-link-item" href="/express-log-viewer-without-extra-ports.html">Express Log Viewer</a></li>
-            <li><a class="nav-link-item" href="/encrypt-application-logs-aes-256-gcm-nodejs.html" aria-current="page">Encrypting Application Logs</a></li>
-            <li><a class="nav-link-item" href="/microservices-distributed-tracing-sqlite-mysql.html">Distributed Tracing</a></li>
-            <li><a class="nav-link-item" href="/zero-downtime-sqlite-to-mysql-migration.html">SQLite to MySQL Migration</a></li>
-            <li><a class="nav-link-item" href="/pino-vs-winston-vs-tracernest-comparison.html">Pino vs. Winston vs. TracerNest</a></li>
-            <li><a class="nav-link-item" href="/errsole-alternative-nodejs-zero-port-telemetry.html">Errsole Alternative</a></li>
-            <li><a class="nav-link-item" href="/self-hosted-logging-laravel-13-monolog-bridge.html">Laravel Logging Guide</a></li>
-            <li><a class="nav-link-item" href="/eliminating-supply-chain-vulnerabilities-nodejs.html">Node.js Supply Chain Security</a></li>
-            <li><a class="nav-link-item" href="/global-telemetry-architecture-self-hosting-logs.html">Global Telemetry Architecture</a></li>
-          </ul>
-        </details>
-        <details class="nav-group" name="site-navigation">
-          <summary>Project</summary>
-          <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/about.html">About Us</a></li>
-            <li><a class="nav-link-item" href="/security.html">Security</a></li>
+            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
+            <li><a class="nav-link-item" href="/about.html">About</a></li>
             <li><a class="nav-link-item" href="/stats/">Statistics</a></li>
             <li><a class="nav-link-item" href="/contribute.html">Contribute</a></li>
-            <li><a class="nav-link-item" href="/#credits">Credits</a></li>
-            <li><a class="nav-link-item" href="/contact.html">Contact Us</a></li>
-          </ul>
-        </details>
-        <details class="nav-group" name="site-navigation">
-          <summary>Regions</summary>
-          <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/brazil.html">Brazil</a></li>
-            <li><a class="nav-link-item" href="/canada.html">Canada</a></li>
-            <li><a class="nav-link-item" href="/germany.html">Germany</a></li>
-            <li><a class="nav-link-item" href="/india.html">India</a></li>
-            <li><a class="nav-link-item" href="/ireland.html">Ireland</a></li>
-            <li><a class="nav-link-item" href="/netherlands.html">Netherlands</a></li>
-            <li><a class="nav-link-item" href="/poland.html">Poland</a></li>
-            <li><a class="nav-link-item" href="/united-kingdom.html">United Kingdom</a></li>
-            <li><a class="nav-link-item" href="/united-states.html">United States</a></li>
+            <li><a class="nav-link-item" href="/contact.html">Contact</a></li>
           </ul>
         </details>
         <div class="mobile-nav-footer">
-          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank"
+            rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
             </svg>
             <span>Star on GitHub</span>
           </a>
-          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary mobile-btn-full">
+          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer"
+            class="btn btn-primary mobile-btn-full">
             <span>Install tracernest-logger</span>
           </a>
         </div>
       </nav>
 
       <div class="nav-actions">
-        <!-- Dark / Light Mode Toggle Button -->
-        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Switch between dark and light theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode"
+          title="Switch between dark and light theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -198,33 +170,34 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
-        <!-- Star on GitHub Button -->
-        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github btn-nav-star" title="Star on GitHub">
+        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer"
+          class="btn btn-github btn-nav-star" title="Star on GitHub">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
           </svg>
-          <span>Star</span>
+          <span class="nav-star-text">Star</span>
         </a>
 
-        <!-- Install Link -->
-        <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-install-nav" title="View tracernest-logger on NPM">
-          <span>npm install</span>
+        <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary btn-install-nav" aria-label="Install tracernest-logger">
+          <span>Install</span>
         </a>
 
-        <!-- Mobile Hamburger Toggle -->
-        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links" title="Menu">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links" title="Menu">
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
         </button>
       </div>
     </div>
-      <!-- Mobile Backdrop -->
     <div class="mobile-nav-backdrop" id="mobile-backdrop"></div>
   </header>
 
@@ -239,7 +212,7 @@
           <span style="margin: 0 0.5rem; color: var(--border-subtle);">&gt;</span>
           <a href="blogs.html" style="color: var(--teal-400); text-decoration: none;">Blogs</a>
           <span style="margin: 0 0.5rem; color: var(--border-subtle);">&gt;</span>
-          <span style="color: var(--text-dim);">How to Encrypt Application Logs with AES-256-GCM in Node.js (Zero Dependencies)</span>
+          <span style="color: var(--text-dim);">How to Encrypt Application Logs with AES-256-GCM in Node.js</span>
         </nav>
 
         <!-- Article Meta & Title Header -->
@@ -248,10 +221,10 @@
             <span class="blog-tag">Security</span> <span class="blog-tag">Cryptography</span> <span class="blog-tag">AES-256-GCM</span> <span class="blog-tag">Node.js</span>
           </div>
           <h1 style="font-size: 2.25rem; font-weight: 800; line-height: 1.3; color: var(--text-main); margin: 0.5rem 0 1rem;">
-            How to Encrypt Application Logs with AES-256-GCM in Node.js (Zero Dependencies)
+            How to Encrypt Application Logs with AES-256-GCM in Node.js
           </h1>
           <p style="font-size: 1.15rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">
-            Step-by-step guide on implementing hardware-accelerated authenticated log encryption at rest using Node's standard crypto module with zero external dependencies.
+            See what TracerNest encrypts at rest, how Node.js authenticates ciphertext, and how to preserve the key used to read historical payloads.
           </p>
 
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
@@ -264,7 +237,7 @@
                   <a href="https://github.com/ankit-kumar-khandelwal" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Ankit Khandelwal</a>
                 </div>
                 <div style="font-size: 0.8rem; color: var(--text-muted);">
-                  Published on 2026-11-22 &bull; 7 min read
+                  Published on <time datetime="2026-11-22">2026-11-22</time> &bull; 3 min read &bull; Updated <time datetime="2026-12-15">2026-12-15</time>
                 </div>
               </div>
             </div>
@@ -283,73 +256,34 @@
 
         <!-- Main Blog Body -->
         <div class="blog-article-body" style="font-size: 1.1rem; line-height: 1.8;">
-          
-      <h2>Why Plaintext Logs Are a Critical Liability</h2>
-      <p>Application logs frequently contain sensitive customer information: session tokens, authorization headers, database connection strings, and user details captured in uncaught exception stack traces. If a database snapshot leaks or an unauthorized actor gains access to storage disks or database replicas, plaintext logs immediately create severe data breaches.</p>
+          <h2>Start with the data you capture</h2>
 
-      <h2>Implementing Authenticated AES-256-GCM</h2>
-      <p>AES-GCM (Galois/Counter Mode) provides both confidentiality and tamper-proof message authenticity. Unlike legacy CBC mode, GCM produces a 128-bit authentication tag that immediately detects bit-flipping and chosen-ciphertext attacks. Here is a standalone, tested Node.js implementation using native <code>node:crypto</code>:</p>
+          <p>Authorization headers, session cookies, and application credentials can appear in captured HTTP traffic. In TracerNest v2.1.9, Node.js encrypts captured request and response bodies at rest with AES-256-GCM. Configure sensitive header and field redaction before storage, and use dashboard roles to limit who can inspect or export logs. Review application log messages, metadata, and archives separately when deciding what your deployment needs to protect. <a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/configuration.md">Configuration reference</a></p>
 
-      <div class="blog-code-block">
-        <div class="blog-code-header"><span>JavaScript (Node.js native crypto)</span></div>
-        <pre><code>const crypto = require('node:crypto');
+          <h2>How authenticated encryption works</h2>
 
-// Generate or load 256-bit (32 bytes) master encryption key
-function generateMasterKey() {
-  return crypto.randomBytes(32).toString('hex');
+          <p>This standalone example shows the Node.js primitives behind authenticated encryption. It uses a 32-byte key, a fresh 12-byte nonce for each encryption, and an authentication tag. Store the nonce and tag with the ciphertext, and keep the key separately.</p>
+
+          <div class="blog-code-block"><div class="blog-code-header">javascript</div><pre tabindex="0"><code>const { createCipheriv, createDecipheriv, randomBytes } = require('node:crypto');
+
+function encryptPayload(plaintext, key) {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv('aes-256-gcm', key, iv);
+  const ciphertext = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
+  return { iv, ciphertext, tag: cipher.getAuthTag() };
 }
 
-// Encrypt payload using AES-256-GCM
-function encryptPayload(plaintext, masterKeyHex) {
-  const masterKey = Buffer.from(masterKeyHex, 'hex');
-  // NIST SP 800-38D recommended 96-bit (12-byte) initialization vector
-  const iv = crypto.randomBytes(12);
-  
-  const cipher = crypto.createCipheriv('aes-256-gcm', masterKey, iv);
-  const encrypted = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
-  const authTag = cipher.getAuthTag(); // 128-bit authentication tag
+function decryptPayload({ iv, ciphertext, tag }, key) {
+  const decipher = createDecipheriv('aes-256-gcm', key, iv);
+  decipher.setAuthTag(tag);
+  return Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8');
+}</code></pre></div>
 
-  return {
-    cipherText: encrypted.toString('base64'),
-    iv: iv.toString('hex'),
-    authTag: authTag.toString('hex')
-  };
-}
+          <p>Only use plaintext after <code class="blog-inline-code">decipher.final()</code> succeeds. Authentication covers the encrypted payload and any associated data explicitly supplied to the cipher.</p>
 
-// Decrypt and authenticate payload (handles both JSON and plain-text strings)
-function decryptPayload(vaultEntry, masterKeyHex) {
-  const masterKey = Buffer.from(masterKeyHex, 'hex');
-  const decipher = crypto.createDecipheriv(
-    'aes-256-gcm',
-    masterKey,
-    Buffer.from(vaultEntry.iv, 'hex')
-  );
-  decipher.setAuthTag(Buffer.from(vaultEntry.authTag, 'hex'));
-  
-  const decrypted = Buffer.concat([
-    decipher.update(Buffer.from(vaultEntry.cipherText, 'base64')),
-    decipher.final()
-  ]);
-  const plaintext = decrypted.toString('utf8');
-  try {
-    return JSON.parse(plaintext);
-  } catch {
-    return plaintext;
-  }
-}</code></pre>
-      </div>
+          <h2>Keep the storage key available across deployments</h2>
 
-      <h2>Cryptographic Guarantees &amp; Tamper Detection</h2>
-      <p>Decryption validates both the ciphertext and the authentication tag. If even a single byte of the encrypted payload or header was modified on disk, Node's native crypto engine will reject the record with an authentication tag mismatch exception: <code>Error: Unsupported state or unable to authenticate data</code>.</p>
-
-      <h2>Key Vault Management in Production</h2>
-      <p>TracerNest incorporates this cryptographic pipeline by default. Plaintext logs never touch physical disk or database storage—only the local <code>.master.key</code> can decrypt the log stream. Best practices for key security include:</p>
-      <ul>
-        <li><strong>Strict File Permissions:</strong> Restrict <code>.master.key</code> permissions to POSIX mode <code>0600</code> (read/write for owner only).</li>
-        <li><strong>Explicit Constructor Key Injection:</strong> In Docker or Kubernetes clusters, pass the master key explicitly into the constructor options via <code>new TracerNestLogger({ masterKey: process.env.TRACERNEST_MASTER_KEY })</code> or the CLI flag <code>--key &lt;masterKey&gt;</code>. TracerNest maintains a strict zero-env-access policy where configuration must be explicitly injected, avoiding silent fallback to an ephemeral <code>.master.key</code> that could be lost on container restart.</li>
-        <li><strong>Exclude from Git:</strong> Ensure <code>.master.key</code> is listed in your project's <code>.gitignore</code>.</li>
-      </ul>
-    
+          <p>Node.js defaults to SQLite WAL in <code class="blog-inline-code">dataDir</code>, which defaults to <code class="blog-inline-code">./.tracernest</code>. The local <code class="blog-inline-code">.master.key</code> uses mode <code class="blog-inline-code">0600</code> on systems that support POSIX permissions. Persist the data directory across restarts and preserve the existing key during a storage migration. For Docker or Helm deployments, configure a stable <code class="blog-inline-code">masterKey</code> through your secret store. <a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/security.md">Security guide</a></p>
         </div>
 
         <!-- Quick Install Callout in Article -->
@@ -360,12 +294,13 @@ function decryptPayload(vaultEntry, masterKeyHex) {
               <span>Open Source Telemetry</span>
             </div>
             <h3>Deploy TracerNest in Your Application</h3>
-            <p>Get zero-port, zero-dependency encrypted logging in under 60 seconds on Node.js or Laravel 13.</p>
+            <p>Install the Node.js package or follow the release guide for Laravel, Go, and Python.</p>
           </div>
           <div class="review-spotlight-actions">
             <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               <span>npm install tracernest-logger</span>
             </a>
+            <a href="/tracernest-2-1-9-release-guide.html" class="btn btn-outline">Release guide</a>
           </div>
         </div>
 
@@ -397,12 +332,12 @@ function decryptPayload(vaultEntry, masterKeyHex) {
       <div class="blog-card-meta">
         <span class="blog-card-date">2026-11-20</span>
         <span class="blog-card-dot">&bull;</span>
-        <span class="blog-card-read">6 min read</span>
+        <span class="blog-card-read">3 min read</span>
       </div>
       <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0;">
-        <a href="errsole-alternative-nodejs-zero-port-telemetry.html" class="blog-title-link">Errsole Alternative for Node.js: Why Zero-Port Telemetry is Replacing Heavy APM Daemons</a>
+        <a href="errsole-alternative-nodejs-zero-port-telemetry.html" class="blog-title-link">Errsole Alternative for Node.js with an Embedded Dashboard</a>
       </h3>
-      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">Discover how TracerNest provides an embedded Errsole-style log dashboard directly on your application port with zero extra open ports, zero dependencies, and authenticated AES-256-GCM encryption.</p>
+      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">Evaluate TracerNest as an Errsole alternative and mount log search, live streaming, and role-based access on your existing Node.js port.</p>
       <a href="errsole-alternative-nodejs-zero-port-telemetry.html" class="btn btn-secondary-outline btn-sm" style="align-self: flex-start;">Read Guide &rarr;</a>
     </article>
   
@@ -411,12 +346,12 @@ function decryptPayload(vaultEntry, masterKeyHex) {
       <div class="blog-card-meta">
         <span class="blog-card-date">2026-11-24</span>
         <span class="blog-card-dot">&bull;</span>
-        <span class="blog-card-read">5 min read</span>
+        <span class="blog-card-read">3 min read</span>
       </div>
       <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0;">
-        <a href="self-hosted-logging-laravel-13-monolog-bridge.html" class="blog-title-link">Self-Hosted Logging in Laravel 13: Bridging Monolog with Zero Extra Ports</a>
+        <a href="self-hosted-logging-laravel-13-monolog-bridge.html" class="blog-title-link">Self-Hosted Logging in Laravel 13, 12, and 11 with Monolog</a>
       </h3>
-      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">How to seamlessly correlate PHP request lifecycles, route durations, and exception stack traces in Laravel 13 directly with TracerNest's unified log vault.</p>
+      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">Install the native Laravel integration, wire up Monolog 3, and use the embedded dashboard to inspect logs and request telemetry.</p>
       <a href="self-hosted-logging-laravel-13-monolog-bridge.html" class="btn btn-secondary-outline btn-sm" style="align-self: flex-start;">Read Guide &rarr;</a>
     </article>
   
@@ -425,18 +360,18 @@ function decryptPayload(vaultEntry, masterKeyHex) {
       <div class="blog-card-meta">
         <span class="blog-card-date">2026-11-25</span>
         <span class="blog-card-dot">&bull;</span>
-        <span class="blog-card-read">6 min read</span>
+        <span class="blog-card-read">3 min read</span>
       </div>
       <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0;">
-        <a href="zero-downtime-sqlite-to-mysql-migration.html" class="blog-title-link">Zero-Downtime SQLite to MySQL Auto-Migration: Production Architecture Guide</a>
+        <a href="zero-downtime-sqlite-to-mysql-migration.html" class="blog-title-link">Migrating TracerNest Logs from SQLite to MySQL</a>
       </h3>
-      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">An architectural deep dive into TracerNest's automated database transition pipeline that scales single-node SQLite logging into high-throughput enterprise MySQL clusters.</p>
+      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">Use TracerNest&#x27;s SQLite-to-MySQL migration support and verify retention, encryption key continuity, and historical logs before switching production replicas.</p>
       <a href="zero-downtime-sqlite-to-mysql-migration.html" class="btn btn-secondary-outline btn-sm" style="align-self: flex-start;">Read Guide &rarr;</a>
     </article>
   
           </div>
           <div style="text-align: center; margin-top: 2rem;">
-            <a href="blogs.html" class="btn btn-secondary-outline">Browse All 10 Engineering Guides &rarr;</a>
+            <a href="blogs.html" class="btn btn-secondary-outline">Browse All Engineering Guides &rarr;</a>
           </div>
         </section>
 
@@ -582,6 +517,6 @@ function decryptPayload(vaultEntry, masterKeyHex) {
   </footer>
 
   <!-- Client-Side JavaScript -->
-  <script src="app.js?v=4.5"></script>
+  <script src="app.js?v=5.1"></script>
 </body>
 </html>

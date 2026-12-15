@@ -12,25 +12,26 @@
     gtag('js', new Date());
     gtag('config', 'G-EXGDCY9J38');
   </script>
-  <title>Zero-Downtime SQLite to MySQL Migration for Node.js Logs</title>
-  <meta name="description" content="Architectural breakdown of zero-downtime log migration from SQLite to MySQL with schema drift detection and batch streaming.">
+  <title>Migrating TracerNest Logs from SQLite to MySQL | TracerNest</title>
+  <meta name="description" content="Use TracerNest&#x27;s SQLite-to-MySQL migration support and verify retention, encryption key continuity, and historical logs before switching production replicas.">
   <meta name="author" content="Ankit Khandelwal">
   <link rel="canonical" href="https://tracernest.info/zero-downtime-sqlite-to-mysql-migration.html">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Zero-Downtime SQLite to MySQL Migration for Node.js Logs">
-  <meta property="og:description" content="Architectural breakdown of zero-downtime log migration from SQLite to MySQL with schema drift detection and batch streaming.">
+  <meta property="og:title" content="Migrating TracerNest Logs from SQLite to MySQL">
+  <meta property="og:description" content="Use TracerNest&#x27;s SQLite-to-MySQL migration support and verify retention, encryption key continuity, and historical logs before switching production replicas.">
   <meta property="og:url" content="https://tracernest.info/zero-downtime-sqlite-to-mysql-migration.html">
   <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
   <meta property="article:published_time" content="2026-11-25">
+  <meta property="article:modified_time" content="2026-12-15">
   <meta property="article:author" content="https://github.com/ankit-kumar-khandelwal">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Zero-Downtime SQLite to MySQL Migration for Node.js Logs">
-  <meta name="twitter:description" content="Architectural breakdown of zero-downtime log migration from SQLite to MySQL with schema drift detection and batch streaming.">
+  <meta name="twitter:title" content="Migrating TracerNest Logs from SQLite to MySQL">
+  <meta name="twitter:description" content="Use TracerNest&#x27;s SQLite-to-MySQL migration support and verify retention, encryption key continuity, and historical logs before switching production replicas.">
   <meta name="twitter:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
 
   <!-- Favicon -->
@@ -38,20 +39,20 @@
   <link rel="apple-touch-icon" href="assets/tracernest-logger-icon-transparent.svg">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=5.10">
+  <link rel="stylesheet" href="styles.css?v=5.14">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Zero-Downtime SQLite to MySQL Migration for Node.js Logs",
-  "description": "Architectural breakdown of zero-downtime log migration from SQLite to MySQL with schema drift detection and batch streaming.",
+  "headline": "Migrating TracerNest Logs from SQLite to MySQL",
+  "description": "Use TracerNest's SQLite-to-MySQL migration support and verify retention, encryption key continuity, and historical logs before switching production replicas.",
   "url": "https://tracernest.info/zero-downtime-sqlite-to-mysql-migration.html",
   "datePublished": "2026-11-25",
-  "dateModified": "2026-11-27",
+  "dateModified": "2026-12-15",
   "inLanguage": "en",
-  "keywords": "Databases, SQLite, MySQL, Migrations",
+  "keywords": "Node.js, Databases, SQLite, MySQL, Migrations",
   "author": {
     "@type": "Person",
     "name": "Ankit Khandelwal",
@@ -80,8 +81,8 @@
     "width": 1200,
     "height": 630
   },
-  "articleSection": "Node.js Observability",
-  "wordCount": 1250
+  "articleSection": "Node.js",
+  "wordCount": 240
 }
   </script>
 </head>
@@ -91,7 +92,7 @@
     <div class="container announcement-inner">
       <div class="announcement-left">
         <span class="announcement-pill">Technical Guide</span>
-        <span class="announcement-text">Explore open-source, zero-port telemetry architecture &bull; <a href="blogs.html" class="announcement-contribute-link">Browse all 10 articles &rarr;</a></span>
+        <span class="announcement-text">TracerNest v2.1.9 &bull; <a href="blogs.html" class="announcement-contribute-link">Browse all articles &rarr;</a></span>
       </div>
       <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="fast-star-btn" title="Star TracerNest on GitHub">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
@@ -106,87 +107,58 @@
   <header class="navbar">
     <div class="nav-container">
       <a href="/" class="brand-logo" aria-label="TracerNest Home">
-        <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="28" height="28" class="brand-logo-img">
+        <img src="/assets/tracernest-logger-icon-transparent.svg" alt="" width="28" height="28"
+          class="brand-logo-img">
         <span class="logo-text">Tracer<strong>Nest</strong></span>
-        <span class="version-badge" id="nav-version">v1.9.8</span>
+        <span class="version-badge" id="nav-version">v2.1.9</span>
       </a>
 
-      <!-- Streamlined Desktop & Responsive Nav Links -->
       <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <a class="nav-link-item" href="/">Home</a>
+        <a class="nav-link-item" href="/#features">Features</a>
+        <a class="nav-link-item" href="/#demo">Live Demo</a>
         <details class="nav-group" name="site-navigation">
-          <summary>Product</summary>
+          <summary>Integrations</summary>
           <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/#demo">Live Demo</a></li>
-            <li><a class="nav-link-item" href="/#features">Features</a></li>
-            <li><a class="nav-link-item" href="/#architecture">Architecture</a></li>
-            <li><a class="nav-link-item" href="/#comparison">Comparison</a></li>
-            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
-            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Dashboard</a></li>
-            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html#setup">Laravel Installation</a></li>
+            <li><a class="nav-link-item" href="/#quick-start">Node.js Setup</a></li>
+            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Logging</a></li>
             <li><a class="nav-link-item" href="/go-logging.html">Go Logging</a></li>
-            <li><a class="nav-link-item" href="/go-logging.html#setup">Go Installation</a></li>
             <li><a class="nav-link-item" href="/python-logging.html">Python Logging</a></li>
-            <li><a class="nav-link-item" href="/python-logging.html#setup">Python Installation</a></li>
           </ul>
         </details>
+        <a class="nav-link-item" href="/blogs.html" aria-current="location">Blogs</a>
+        <a class="nav-link-item" href="/security.html">Security</a>
         <details class="nav-group" name="site-navigation">
-          <summary>Resources</summary>
+          <summary>More</summary>
           <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/blogs.html">All Blogs</a></li>
-            <li><a class="nav-link-item" href="/node-js-logger-zero-dependencies-guide.html">Zero-Dependency Node.js Logging</a></li>
-            <li><a class="nav-link-item" href="/express-log-viewer-without-extra-ports.html">Express Log Viewer</a></li>
-            <li><a class="nav-link-item" href="/encrypt-application-logs-aes-256-gcm-nodejs.html">Encrypting Application Logs</a></li>
-            <li><a class="nav-link-item" href="/microservices-distributed-tracing-sqlite-mysql.html">Distributed Tracing</a></li>
-            <li><a class="nav-link-item" href="/zero-downtime-sqlite-to-mysql-migration.html" aria-current="page">SQLite to MySQL Migration</a></li>
-            <li><a class="nav-link-item" href="/pino-vs-winston-vs-tracernest-comparison.html">Pino vs. Winston vs. TracerNest</a></li>
-            <li><a class="nav-link-item" href="/errsole-alternative-nodejs-zero-port-telemetry.html">Errsole Alternative</a></li>
-            <li><a class="nav-link-item" href="/self-hosted-logging-laravel-13-monolog-bridge.html">Laravel Logging Guide</a></li>
-            <li><a class="nav-link-item" href="/eliminating-supply-chain-vulnerabilities-nodejs.html">Node.js Supply Chain Security</a></li>
-            <li><a class="nav-link-item" href="/global-telemetry-architecture-self-hosting-logs.html">Global Telemetry Architecture</a></li>
-          </ul>
-        </details>
-        <details class="nav-group" name="site-navigation">
-          <summary>Project</summary>
-          <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/about.html">About Us</a></li>
-            <li><a class="nav-link-item" href="/security.html">Security</a></li>
+            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
+            <li><a class="nav-link-item" href="/about.html">About</a></li>
             <li><a class="nav-link-item" href="/stats/">Statistics</a></li>
             <li><a class="nav-link-item" href="/contribute.html">Contribute</a></li>
-            <li><a class="nav-link-item" href="/#credits">Credits</a></li>
-            <li><a class="nav-link-item" href="/contact.html">Contact Us</a></li>
-          </ul>
-        </details>
-        <details class="nav-group" name="site-navigation">
-          <summary>Regions</summary>
-          <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/brazil.html">Brazil</a></li>
-            <li><a class="nav-link-item" href="/canada.html">Canada</a></li>
-            <li><a class="nav-link-item" href="/germany.html">Germany</a></li>
-            <li><a class="nav-link-item" href="/india.html">India</a></li>
-            <li><a class="nav-link-item" href="/ireland.html">Ireland</a></li>
-            <li><a class="nav-link-item" href="/netherlands.html">Netherlands</a></li>
-            <li><a class="nav-link-item" href="/poland.html">Poland</a></li>
-            <li><a class="nav-link-item" href="/united-kingdom.html">United Kingdom</a></li>
-            <li><a class="nav-link-item" href="/united-states.html">United States</a></li>
+            <li><a class="nav-link-item" href="/contact.html">Contact</a></li>
           </ul>
         </details>
         <div class="mobile-nav-footer">
-          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank"
+            rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
             </svg>
             <span>Star on GitHub</span>
           </a>
-          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary mobile-btn-full">
+          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer"
+            class="btn btn-primary mobile-btn-full">
             <span>Install tracernest-logger</span>
           </a>
         </div>
       </nav>
 
       <div class="nav-actions">
-        <!-- Dark / Light Mode Toggle Button -->
-        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Switch between dark and light theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode"
+          title="Switch between dark and light theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -197,33 +169,34 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
-        <!-- Star on GitHub Button -->
-        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github btn-nav-star" title="Star on GitHub">
+        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer"
+          class="btn btn-github btn-nav-star" title="Star on GitHub">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
           </svg>
-          <span>Star</span>
+          <span class="nav-star-text">Star</span>
         </a>
 
-        <!-- Install Link -->
-        <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-install-nav" title="View tracernest-logger on NPM">
-          <span>npm install</span>
+        <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary btn-install-nav" aria-label="Install tracernest-logger">
+          <span>Install</span>
         </a>
 
-        <!-- Mobile Hamburger Toggle -->
-        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links" title="Menu">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links" title="Menu">
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
         </button>
       </div>
     </div>
-      <!-- Mobile Backdrop -->
     <div class="mobile-nav-backdrop" id="mobile-backdrop"></div>
   </header>
 
@@ -238,19 +211,19 @@
           <span style="margin: 0 0.5rem; color: var(--border-subtle);">&gt;</span>
           <a href="blogs.html" style="color: var(--teal-400); text-decoration: none;">Blogs</a>
           <span style="margin: 0 0.5rem; color: var(--border-subtle);">&gt;</span>
-          <span style="color: var(--text-dim);">Zero-Downtime SQLite to MySQL Auto-Migration: Production Architecture Guide</span>
+          <span style="color: var(--text-dim);">Migrating TracerNest Logs from SQLite to MySQL</span>
         </nav>
 
         <!-- Article Meta & Title Header -->
         <header class="blog-post-header" style="margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-subtle);">
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
-            <span class="blog-tag">Databases</span> <span class="blog-tag">SQLite</span> <span class="blog-tag">MySQL</span> <span class="blog-tag">Migrations</span>
+            <span class="blog-tag">Node.js</span> <span class="blog-tag">Databases</span> <span class="blog-tag">SQLite</span> <span class="blog-tag">MySQL</span> <span class="blog-tag">Migrations</span>
           </div>
           <h1 style="font-size: 2.25rem; font-weight: 800; line-height: 1.3; color: var(--text-main); margin: 0.5rem 0 1rem;">
-            Zero-Downtime SQLite to MySQL Auto-Migration: Production Architecture Guide
+            Migrating TracerNest Logs from SQLite to MySQL
           </h1>
           <p style="font-size: 1.15rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">
-            An architectural deep dive into TracerNest's automated database transition pipeline that scales single-node SQLite logging into high-throughput enterprise MySQL clusters.
+            Use TracerNest&#x27;s SQLite-to-MySQL migration support and verify retention, encryption key continuity, and historical logs before switching production replicas.
           </p>
 
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
@@ -263,7 +236,7 @@
                   <a href="https://github.com/ankit-kumar-khandelwal" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Ankit Khandelwal</a>
                 </div>
                 <div style="font-size: 0.8rem; color: var(--text-muted);">
-                  Published on 2026-11-25 &bull; 6 min read
+                  Published on <time datetime="2026-11-25">2026-11-25</time> &bull; 3 min read &bull; Updated <time datetime="2026-12-15">2026-12-15</time>
                 </div>
               </div>
             </div>
@@ -282,139 +255,23 @@
 
         <!-- Main Blog Body -->
         <div class="blog-article-body" style="font-size: 1.1rem; line-height: 1.8;">
-      <h2>Architectural Context: When to Choose SQLite WAL vs. Centralized MySQL</h2>
-      <p>Observability architectures evolve in tandem with application scale. During initial development, edge service prototyping, and single-container deployments (such as standalone Docker containers or lightweight VPS nodes), embedding SQLite with Write-Ahead Logging (<code>PRAGMA journal_mode = WAL</code>) provides the ideal storage engine. In WAL mode, SQLite allows concurrent readers without blocking the active writer, yielding sub-millisecond insert latencies with zero external database processes or infrastructure dependencies.</p>
-      
-      <p>However, when traffic surges and infrastructure transitions from a single host to autoscaling container fleets—such as Kubernetes deployments, AWS ECS task sets, or multiple load-balanced virtual machines—single-node file storage becomes a fundamental architectural barrier. Each container replica maintains its own isolated filesystem, scattering telemetry across ephemeral nodes. Attempting to mount a shared networked filesystem (such as AWS EFS or NFS) for SQLite introduces severe file locking contention, high POSIX lock latency, and catastrophic database corruption risks during network blips.</p>
+          <h2>Choose a storage layout for your deployment</h2>
 
-      <p>To provide true cross-replica observability, distributed systems require a centralized, ACID-compliant database cluster—such as MySQL 8.0+, MariaDB, or AWS Aurora MySQL. The core engineering dilemma is: <em>How do you transition a high-frequency live logging flight recorder from SQLite to MySQL without dropping in-flight request traces or requiring system downtime?</em></p>
+          <p>SQLite WAL is the default for Node.js and works well for a single application instance with a persistent local data directory. On multiple replicas, each local database stores the events seen by that replica. A shared MySQL or MariaDB deployment can make those events available through a common backend. PostgreSQL and TimescaleDB are also supported storage options in v2.1.9. <a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/DEPLOYMENT.md">Deployment guide</a></p>
 
-      <h2>The Migration Dilemma: Why Traditional Approaches Fail</h2>
-      <p>Standard database migration playbooks generally suggest one of three strategies, all of which are poorly suited for real-time observability telemetry:</p>
-      <ul>
-        <li><strong>Maintenance Windows:</strong> Stopping the application server, dumping the SQLite database to SQL via <code>.dump</code>, modifying DDL statements for MySQL compatibility, loading the dump into MySQL, updating configuration files, and restarting the application. For 24/7 financial, e-commerce, or healthcare APIs, taking a 30-minute maintenance window solely for log storage changes is unacceptable.</li>
-        <li><strong>Dual-Write Middleware:</strong> Instrumenting code to write simultaneously to both SQLite and MySQL. If MySQL experiences latency or intermittent network timeout, dual-writing risks cascading backpressure that stalls incoming HTTP requests and exhausts Node.js event-loop memory.</li>
-        <li><strong>External ETL Daemons:</strong> Deploying secondary log shippers (such as Fluentbit, Logstash, or custom Python cron scripts). This breaks the zero-dependency, self-contained architecture of TracerNest, reintroducing third-party daemon processes and elevated operational maintenance overhead.</li>
-      </ul>
+          <h2>Configure the target and preserve the source</h2>
 
-      <h2>TracerNest's 5-Stage Zero-Downtime Migration Architecture</h2>
-      <p>To eliminate these operational compromises, TracerNest implements an automated, self-contained migration state machine inside the logger core. When the runtime configuration detects a transition from <code>storage: 'sqlite'</code> to <code>storage: 'mysql'</code> (or when initiated programmatically via CLI or environment variables), TracerNest executes the following five non-blocking phases:</p>
+          <p>Set <code class="blog-inline-code">dialect: 'mysql'</code> and supply an existing <code class="blog-inline-code">mysql2</code> pool or MySQL connection details using the documented Node.js options. TracerNest supports automatic migration of existing SQLite logs to MySQL. Keep the source data directory and its <code class="blog-inline-code">.master.key</code>, or the same explicitly configured <code class="blog-inline-code">masterKey</code>, available so older encrypted payloads can still be read.</p>
 
-      <h3>Phase 1: In-Memory Ring Buffer &amp; Request Isolation</h3>
-      <p>The instant the migration sequence triggers, the logging subsystem isolates in-flight request recording from database I/O. Incoming application logs and HTTP telemetry are routed directly into an in-memory ring buffer (pre-allocated up to 5,000 entries). This ensures that while TCP handshakes and MySQL connection pool negotiations occur, your Express or Fastify endpoints respond without a single millisecond of logging delay. If the buffer approaches capacity under extreme load spikes, oldest debug-level entries are gracefully evicted to safeguard critical error records and process stability.</p>
+          <ul>
+            <li>Snapshot the SQLite data and retain the matching key securely before switching configuration.</li>
+            <li>Check <code class="blog-inline-code">maxPersistedLogs</code> before importing history. The default SQL retention limit is 5,000 entries.</li>
+            <li>Validate the migration with a copy of production-shaped data. For replicas with separate SQLite files, account for each source explicitly during rollout.</li>
+          </ul>
 
-      <h3>Phase 2: Target Introspection &amp; Idempotent DDL Reconciliation</h3>
-      <p>TracerNest queries MySQL's <code>INFORMATION_SCHEMA.TABLES</code> and <code>INFORMATION_SCHEMA.COLUMNS</code> to verify table presence and structure. If the target <code>logs</code> table does not exist, TracerNest initializes the production schema with optimized composite indexes:</p>
+          <h2>Verify the cutover</h2>
 
-      <pre><code class="language-sql">CREATE TABLE IF NOT EXISTS tracernest_logs (
-  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  correlation_id VARCHAR(64) NOT NULL,
-  timestamp BIGINT UNSIGNED NOT NULL,
-  level VARCHAR(16) NOT NULL,
-  method VARCHAR(16),
-  route VARCHAR(255),
-  status INT UNSIGNED,
-  duration_ms FLOAT,
-  ciphertext MEDIUMTEXT NOT NULL,
-  iv VARCHAR(64) NOT NULL,
-  auth_tag VARCHAR(64) NOT NULL,
-  INDEX idx_timestamp (timestamp DESC),
-  INDEX idx_correlation (correlation_id),
-  INDEX idx_level (level),
-  INDEX idx_status (status)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;</code></pre>
-
-      <p>If the table exists from a previous deployment but lacks newer telemetry columns (schema drift), TracerNest generates and executes non-blocking <code>ALTER TABLE tracernest_logs ADD COLUMN ... ALGORITHM=INPLACE, LOCK=NONE</code> statements, ensuring active database queries remain completely uninterrupted.</p>
-
-      <h3>Phase 3: Cursor-Based Streaming Batch Transfer</h3>
-      <p>Next, historical log records stored in the local SQLite WAL file must be transferred into MySQL. Naive migrations attempt to execute <code>SELECT * FROM logs</code>, which causes massive memory spikes in the Node.js V8 heap and saturates network buffers. TracerNest employs a deterministic, cursor-based chunking strategy:</p>
-
-      <pre><code class="language-javascript">// TracerNest Cursor-Based Streaming Engine
-let lastSeenId = 0;
-const BATCH_SIZE = 500;
-
-while (true) {
-  // Query indexed chunk from SQLite without table locking
-  const rows = sqliteDb.prepare(`
-    SELECT id, correlation_id, timestamp, level, method, route, status, duration_ms, ciphertext, iv, auth_tag
-    FROM tracernest_logs
-    WHERE id > ?
-    ORDER BY id ASC
-    LIMIT ?
-  `).all(lastSeenId, BATCH_SIZE);
-
-  if (rows.length === 0) break;
-
-  // Insert chunk into MySQL using parameterized multi-row transaction
-  await mysqlPool.query(`
-    INSERT INTO tracernest_logs 
-    (correlation_id, timestamp, level, method, route, status, duration_ms, ciphertext, iv, auth_tag)
-    VALUES ?
-  `, [rows.map(r => [r.correlation_id, r.timestamp, r.level, r.method, r.route, r.status, r.duration_ms, r.ciphertext, r.iv, r.auth_tag])]);
-
-  lastSeenId = rows[rows.length - 1].id;
-  await new Promise(resolve => setImmediate(resolve)); // Yield event loop to handle web requests
-}</code></pre>
-
-      <p>By yielding to the Node.js event loop between batches via <code>setImmediate()</code>, the migration runs concurrently with production traffic without degrading API throughput or causing CPU starvation.</p>
-
-      <h3>Phase 4: Atomic Storage Pointer Swap &amp; Ring Buffer Drain</h3>
-      <p>Once all historical rows are synchronized, the state machine enters its atomic completion phase:</p>
-      <ol>
-        <li>TracerNest flushes all queued records from the Phase 1 in-memory ring buffer into MySQL within a single batch insert.</li>
-        <li>The internal telemetry write pointer is atomically switched from the SQLite driver to the active MySQL connection pool.</li>
-        <li>Dashboard read queries executed against <code>GET /tracernest</code> immediately transition to executing indexed MySQL queries.</li>
-        <li>The local SQLite WAL checkpoint is cleanly flushed (<code>PRAGMA wal_checkpoint(TRUNCATE)</code>), leaving the database file in a finalized, quiescent state.</li>
-      </ol>
-
-      <h3>Phase 5: Cryptographic Ciphertext Continuity</h3>
-      <p>One of TracerNest's foundational architectural features is <strong>authenticated at-rest hardware encryption (AES-256-GCM)</strong>. During the entire database transition, log payloads remain fully encrypted. The raw ciphertext, 12-byte initialization vectors (IVs), and 16-byte authentication tags are transferred verbatim from SQLite rows into MySQL columns.</p>
-      <p>Because the encryption keys derived from your application's <code>.master.key</code> are never exposed or re-generated during migration, CPU overhead is near zero, and there is zero window of vulnerability where decrypted logs reside in memory or transit. Historical records captured in SQLite remain seamlessly decryptable and readable alongside newly created MySQL logs in the embedded web dashboard.</p>
-
-      <h2>Handling Network Disruptions: Automatic Fallback Strategy</h2>
-      <p>What happens if the centralized MySQL cluster becomes unreachable due to a network partition, failover, or incorrect credentials during or after migration? TracerNest includes automated circuit breaker resilience:</p>
-      <ul>
-        <li>If MySQL write transactions fail or time out (configured via <code>connectTimeout</code>), TracerNest does not crash the Node.js process.</li>
-        <li>Incoming telemetry immediately falls back to writing to local SQLite WAL storage while queuing connection retries with exponential backoff and jitter.</li>
-        <li>Once MySQL health checks succeed, TracerNest automatically triggers Phase 3 and Phase 4 to synchronize buffered fallback records back into MySQL.</li>
-      </ul>
-
-      <h2>Production Configuration Example</h2>
-      <p>Migrating from SQLite to MySQL in your application requires simply updating your configuration object or environment variables. No code restructuring is needed:</p>
-
-      <pre><code class="language-javascript">const express = require('express');
-const { TracerNestLogger } = require('tracernest-logger');
-
-const app = express();
-
-// Transitioning from local SQLite to MySQL Cluster
-const tracer = new TracerNestLogger({
-  path: '/tracernest',
-  // Switch storage configuration
-  storage: process.env.NODE_ENV === 'production' ? 'mysql' : 'sqlite',
-  database: {
-    // SQLite local fallback configuration
-    sqlitePath: './tracernest-vault.db',
-    // MySQL Enterprise Cluster configuration
-    host: process.env.DB_HOST || 'mysql-primary.internal',
-    port: parseInt(process.env.DB_PORT, 10) || 3306,
-    user: process.env.DB_USER || 'tracernest_writer',
-    password: process.env.DB_PASSWORD,
-    name: 'telemetry_db',
-    connectionLimit: 10,
-    connectTimeout: 5000
-  },
-  auth: {
-    user: process.env.ADMIN_USER,
-    pass: process.env.ADMIN_PASSWORD
-  }
-});
-
-app.use(tracer.middleware());
-app.listen(3000, () => console.log('Server running on port 3000'));</code></pre>
-
-      <h2>Summary &amp; Best Practices</h2>
-      <p>TracerNest's automated SQLite-to-MySQL pipeline allows engineering teams to start lean with zero infrastructure overhead and seamlessly scale out to multi-instance cloud clusters. By combining in-memory ring buffers, cursor-based streaming, idempotent schema reconciliation, and uninterrupted AES-256-GCM ciphertext continuity, your telemetry pipeline scales effortlessly while maintaining strict zero-downtime reliability.</p>
+          <p>Open the dashboard against the target database and inspect a recent event and a historical entry. Check that a captured body can still be decrypted and that the retention policy leaves the expected history available. Verify the rollout, rollback, and interruption behavior in your deployment before relying on continuous ingestion during a database switch. <a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/configuration.md">Node.js configuration reference</a></p>
         </div>
 
         <!-- Quick Install Callout in Article -->
@@ -425,12 +282,13 @@ app.listen(3000, () => console.log('Server running on port 3000'));</code></pre>
               <span>Open Source Telemetry</span>
             </div>
             <h3>Deploy TracerNest in Your Application</h3>
-            <p>Get zero-port, zero-dependency encrypted logging in under 60 seconds on Node.js or Laravel 13.</p>
+            <p>Install the Node.js package or follow the release guide for Laravel, Go, and Python.</p>
           </div>
           <div class="review-spotlight-actions">
             <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               <span>npm install tracernest-logger</span>
             </a>
+            <a href="/tracernest-2-1-9-release-guide.html" class="btn btn-outline">Release guide</a>
           </div>
         </div>
 
@@ -462,12 +320,12 @@ app.listen(3000, () => console.log('Server running on port 3000'));</code></pre>
       <div class="blog-card-meta">
         <span class="blog-card-date">2026-11-20</span>
         <span class="blog-card-dot">&bull;</span>
-        <span class="blog-card-read">6 min read</span>
+        <span class="blog-card-read">3 min read</span>
       </div>
       <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0;">
-        <a href="errsole-alternative-nodejs-zero-port-telemetry.html" class="blog-title-link">Errsole Alternative for Node.js: Why Zero-Port Telemetry is Replacing Heavy APM Daemons</a>
+        <a href="errsole-alternative-nodejs-zero-port-telemetry.html" class="blog-title-link">Errsole Alternative for Node.js with an Embedded Dashboard</a>
       </h3>
-      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">Discover how TracerNest provides an embedded Errsole-style log dashboard directly on your application port with zero extra open ports, zero dependencies, and authenticated AES-256-GCM encryption.</p>
+      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">Evaluate TracerNest as an Errsole alternative and mount log search, live streaming, and role-based access on your existing Node.js port.</p>
       <a href="errsole-alternative-nodejs-zero-port-telemetry.html" class="btn btn-secondary-outline btn-sm" style="align-self: flex-start;">Read Guide &rarr;</a>
     </article>
   
@@ -476,12 +334,12 @@ app.listen(3000, () => console.log('Server running on port 3000'));</code></pre>
       <div class="blog-card-meta">
         <span class="blog-card-date">2026-11-22</span>
         <span class="blog-card-dot">&bull;</span>
-        <span class="blog-card-read">7 min read</span>
+        <span class="blog-card-read">3 min read</span>
       </div>
       <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0;">
-        <a href="encrypt-application-logs-aes-256-gcm-nodejs.html" class="blog-title-link">How to Encrypt Application Logs with AES-256-GCM in Node.js (Zero Dependencies)</a>
+        <a href="encrypt-application-logs-aes-256-gcm-nodejs.html" class="blog-title-link">How to Encrypt Application Logs with AES-256-GCM in Node.js</a>
       </h3>
-      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">Step-by-step guide on implementing hardware-accelerated authenticated log encryption at rest using Node's standard crypto module with zero external dependencies.</p>
+      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">See what TracerNest encrypts at rest, how Node.js authenticates ciphertext, and how to preserve the key used to read historical payloads.</p>
       <a href="encrypt-application-logs-aes-256-gcm-nodejs.html" class="btn btn-secondary-outline btn-sm" style="align-self: flex-start;">Read Guide &rarr;</a>
     </article>
   
@@ -490,18 +348,18 @@ app.listen(3000, () => console.log('Server running on port 3000'));</code></pre>
       <div class="blog-card-meta">
         <span class="blog-card-date">2026-11-24</span>
         <span class="blog-card-dot">&bull;</span>
-        <span class="blog-card-read">5 min read</span>
+        <span class="blog-card-read">3 min read</span>
       </div>
       <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0;">
-        <a href="self-hosted-logging-laravel-13-monolog-bridge.html" class="blog-title-link">Self-Hosted Logging in Laravel 13: Bridging Monolog with Zero Extra Ports</a>
+        <a href="self-hosted-logging-laravel-13-monolog-bridge.html" class="blog-title-link">Self-Hosted Logging in Laravel 13, 12, and 11 with Monolog</a>
       </h3>
-      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">How to seamlessly correlate PHP request lifecycles, route durations, and exception stack traces in Laravel 13 directly with TracerNest's unified log vault.</p>
+      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">Install the native Laravel integration, wire up Monolog 3, and use the embedded dashboard to inspect logs and request telemetry.</p>
       <a href="self-hosted-logging-laravel-13-monolog-bridge.html" class="btn btn-secondary-outline btn-sm" style="align-self: flex-start;">Read Guide &rarr;</a>
     </article>
   
           </div>
           <div style="text-align: center; margin-top: 2rem;">
-            <a href="blogs.html" class="btn btn-secondary-outline">Browse All 10 Engineering Guides &rarr;</a>
+            <a href="blogs.html" class="btn btn-secondary-outline">Browse All Engineering Guides &rarr;</a>
           </div>
         </section>
 
@@ -647,6 +505,6 @@ app.listen(3000, () => console.log('Server running on port 3000'));</code></pre>
   </footer>
 
   <!-- Client-Side JavaScript -->
-  <script src="app.js?v=4.5"></script>
+  <script src="app.js?v=5.1"></script>
 </body>
 </html>

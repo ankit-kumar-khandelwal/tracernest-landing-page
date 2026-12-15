@@ -12,25 +12,26 @@
     gtag('js', new Date());
     gtag('config', 'G-EXGDCY9J38');
   </script>
-  <title>Distributed Tracing in Docker &amp; Kubernetes Microservices</title>
-  <meta name="description" content="Architectural guide to correlation IDs and self-hosted telemetry across Docker containers and Kubernetes clusters with zero SaaS bills.">
+  <title>Distributed Request Tracing with TracerNest and W3C Trace Context | TracerNest</title>
+  <meta name="description" content="Enable W3C Trace Context in Node.js, match request events across services, and choose local or shared storage for the resulting logs.">
   <meta name="author" content="Ankit Khandelwal">
   <link rel="canonical" href="https://tracernest.info/microservices-distributed-tracing-sqlite-mysql.html">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Distributed Tracing in Docker &amp; Kubernetes Microservices">
-  <meta property="og:description" content="Architectural guide to correlation IDs and self-hosted telemetry across Docker containers and Kubernetes clusters with zero SaaS bills.">
+  <meta property="og:title" content="Distributed Request Tracing with TracerNest and W3C Trace Context">
+  <meta property="og:description" content="Enable W3C Trace Context in Node.js, match request events across services, and choose local or shared storage for the resulting logs.">
   <meta property="og:url" content="https://tracernest.info/microservices-distributed-tracing-sqlite-mysql.html">
   <meta property="og:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
   <meta property="article:published_time" content="2026-11-27">
+  <meta property="article:modified_time" content="2026-12-15">
   <meta property="article:author" content="https://github.com/ankit-kumar-khandelwal">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Distributed Tracing in Docker &amp; Kubernetes Microservices">
-  <meta name="twitter:description" content="Architectural guide to correlation IDs and self-hosted telemetry across Docker containers and Kubernetes clusters with zero SaaS bills.">
+  <meta name="twitter:title" content="Distributed Request Tracing with TracerNest and W3C Trace Context">
+  <meta name="twitter:description" content="Enable W3C Trace Context in Node.js, match request events across services, and choose local or shared storage for the resulting logs.">
   <meta name="twitter:image" content="https://tracernest.info/assets/tracernest-logger-social-banner.png">
 
   <!-- Favicon -->
@@ -38,20 +39,20 @@
   <link rel="apple-touch-icon" href="assets/tracernest-logger-icon-transparent.svg">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=5.10">
+  <link rel="stylesheet" href="styles.css?v=5.14">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Distributed Tracing in Docker & Kubernetes Microservices",
-  "description": "Architectural guide to correlation IDs and self-hosted telemetry across Docker containers and Kubernetes clusters with zero SaaS bills.",
+  "headline": "Distributed Request Tracing with TracerNest and W3C Trace Context",
+  "description": "Enable W3C Trace Context in Node.js, match request events across services, and choose local or shared storage for the resulting logs.",
   "url": "https://tracernest.info/microservices-distributed-tracing-sqlite-mysql.html",
   "datePublished": "2026-11-27",
-  "dateModified": "2026-11-27",
+  "dateModified": "2026-12-15",
   "inLanguage": "en",
-  "keywords": "Microservices, Docker, Kubernetes, MySQL, Telemetry",
+  "keywords": "Node.js, Microservices, Docker, Kubernetes, W3C Trace Context",
   "author": {
     "@type": "Person",
     "name": "Ankit Khandelwal",
@@ -80,8 +81,8 @@
     "width": 1200,
     "height": 630
   },
-  "articleSection": "Node.js Observability",
-  "wordCount": 340
+  "articleSection": "Node.js",
+  "wordCount": 230
 }
   </script>
 </head>
@@ -91,7 +92,7 @@
     <div class="container announcement-inner">
       <div class="announcement-left">
         <span class="announcement-pill">Technical Guide</span>
-        <span class="announcement-text">Explore open-source, zero-port telemetry architecture &bull; <a href="blogs.html" class="announcement-contribute-link">Browse all 10 articles &rarr;</a></span>
+        <span class="announcement-text">TracerNest v2.1.9 &bull; <a href="blogs.html" class="announcement-contribute-link">Browse all articles &rarr;</a></span>
       </div>
       <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="fast-star-btn" title="Star TracerNest on GitHub">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
@@ -106,87 +107,58 @@
   <header class="navbar">
     <div class="nav-container">
       <a href="/" class="brand-logo" aria-label="TracerNest Home">
-        <img src="assets/tracernest-logger-icon-transparent.svg" alt="TracerNest Logo" width="28" height="28" class="brand-logo-img">
+        <img src="/assets/tracernest-logger-icon-transparent.svg" alt="" width="28" height="28"
+          class="brand-logo-img">
         <span class="logo-text">Tracer<strong>Nest</strong></span>
-        <span class="version-badge" id="nav-version">v1.9.8</span>
+        <span class="version-badge" id="nav-version">v2.1.9</span>
       </a>
 
-      <!-- Streamlined Desktop & Responsive Nav Links -->
       <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <a class="nav-link-item" href="/">Home</a>
+        <a class="nav-link-item" href="/#features">Features</a>
+        <a class="nav-link-item" href="/#demo">Live Demo</a>
         <details class="nav-group" name="site-navigation">
-          <summary>Product</summary>
+          <summary>Integrations</summary>
           <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/#demo">Live Demo</a></li>
-            <li><a class="nav-link-item" href="/#features">Features</a></li>
-            <li><a class="nav-link-item" href="/#architecture">Architecture</a></li>
-            <li><a class="nav-link-item" href="/#comparison">Comparison</a></li>
-            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
-            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Dashboard</a></li>
-            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html#setup">Laravel Installation</a></li>
+            <li><a class="nav-link-item" href="/#quick-start">Node.js Setup</a></li>
+            <li><a class="nav-link-item" href="/laravel-logging-dashboard.html">Laravel Logging</a></li>
             <li><a class="nav-link-item" href="/go-logging.html">Go Logging</a></li>
-            <li><a class="nav-link-item" href="/go-logging.html#setup">Go Installation</a></li>
             <li><a class="nav-link-item" href="/python-logging.html">Python Logging</a></li>
-            <li><a class="nav-link-item" href="/python-logging.html#setup">Python Installation</a></li>
           </ul>
         </details>
+        <a class="nav-link-item" href="/blogs.html" aria-current="location">Blogs</a>
+        <a class="nav-link-item" href="/security.html">Security</a>
         <details class="nav-group" name="site-navigation">
-          <summary>Resources</summary>
+          <summary>More</summary>
           <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/blogs.html">All Blogs</a></li>
-            <li><a class="nav-link-item" href="/node-js-logger-zero-dependencies-guide.html">Zero-Dependency Node.js Logging</a></li>
-            <li><a class="nav-link-item" href="/express-log-viewer-without-extra-ports.html">Express Log Viewer</a></li>
-            <li><a class="nav-link-item" href="/encrypt-application-logs-aes-256-gcm-nodejs.html">Encrypting Application Logs</a></li>
-            <li><a class="nav-link-item" href="/microservices-distributed-tracing-sqlite-mysql.html" aria-current="page">Distributed Tracing</a></li>
-            <li><a class="nav-link-item" href="/zero-downtime-sqlite-to-mysql-migration.html">SQLite to MySQL Migration</a></li>
-            <li><a class="nav-link-item" href="/pino-vs-winston-vs-tracernest-comparison.html">Pino vs. Winston vs. TracerNest</a></li>
-            <li><a class="nav-link-item" href="/errsole-alternative-nodejs-zero-port-telemetry.html">Errsole Alternative</a></li>
-            <li><a class="nav-link-item" href="/self-hosted-logging-laravel-13-monolog-bridge.html">Laravel Logging Guide</a></li>
-            <li><a class="nav-link-item" href="/eliminating-supply-chain-vulnerabilities-nodejs.html">Node.js Supply Chain Security</a></li>
-            <li><a class="nav-link-item" href="/global-telemetry-architecture-self-hosting-logs.html">Global Telemetry Architecture</a></li>
-          </ul>
-        </details>
-        <details class="nav-group" name="site-navigation">
-          <summary>Project</summary>
-          <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/about.html">About Us</a></li>
-            <li><a class="nav-link-item" href="/security.html">Security</a></li>
+            <li><a class="nav-link-item" href="/benchmarks.html">Benchmarks</a></li>
+            <li><a class="nav-link-item" href="/about.html">About</a></li>
             <li><a class="nav-link-item" href="/stats/">Statistics</a></li>
             <li><a class="nav-link-item" href="/contribute.html">Contribute</a></li>
-            <li><a class="nav-link-item" href="/#credits">Credits</a></li>
-            <li><a class="nav-link-item" href="/contact.html">Contact Us</a></li>
-          </ul>
-        </details>
-        <details class="nav-group" name="site-navigation">
-          <summary>Regions</summary>
-          <ul class="nav-submenu">
-            <li><a class="nav-link-item" href="/brazil.html">Brazil</a></li>
-            <li><a class="nav-link-item" href="/canada.html">Canada</a></li>
-            <li><a class="nav-link-item" href="/germany.html">Germany</a></li>
-            <li><a class="nav-link-item" href="/india.html">India</a></li>
-            <li><a class="nav-link-item" href="/ireland.html">Ireland</a></li>
-            <li><a class="nav-link-item" href="/netherlands.html">Netherlands</a></li>
-            <li><a class="nav-link-item" href="/poland.html">Poland</a></li>
-            <li><a class="nav-link-item" href="/united-kingdom.html">United Kingdom</a></li>
-            <li><a class="nav-link-item" href="/united-states.html">United States</a></li>
+            <li><a class="nav-link-item" href="/contact.html">Contact</a></li>
           </ul>
         </details>
         <div class="mobile-nav-footer">
-          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
+          <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank"
+            rel="noopener noreferrer" class="btn btn-github mobile-btn-full">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
             </svg>
             <span>Star on GitHub</span>
           </a>
-          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary mobile-btn-full">
+          <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer"
+            class="btn btn-primary mobile-btn-full">
             <span>Install tracernest-logger</span>
           </a>
         </div>
       </nav>
 
       <div class="nav-actions">
-        <!-- Dark / Light Mode Toggle Button -->
-        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Switch between dark and light theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode"
+          title="Switch between dark and light theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -197,33 +169,34 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
-        <!-- Star on GitHub Button -->
-        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-github btn-nav-star" title="Star on GitHub">
+        <a href="https://github.com/ankit-kumar-khandelwal/tracernest-logger" target="_blank" rel="noopener noreferrer"
+          class="btn btn-github btn-nav-star" title="Star on GitHub">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
           </svg>
-          <span>Star</span>
+          <span class="nav-star-text">Star</span>
         </a>
 
-        <!-- Install Link -->
-        <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-install-nav" title="View tracernest-logger on NPM">
-          <span>npm install</span>
+        <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary btn-install-nav" aria-label="Install tracernest-logger">
+          <span>Install</span>
         </a>
 
-        <!-- Mobile Hamburger Toggle -->
-        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links" title="Menu">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links" title="Menu">
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
         </button>
       </div>
     </div>
-      <!-- Mobile Backdrop -->
     <div class="mobile-nav-backdrop" id="mobile-backdrop"></div>
   </header>
 
@@ -238,19 +211,19 @@
           <span style="margin: 0 0.5rem; color: var(--border-subtle);">&gt;</span>
           <a href="blogs.html" style="color: var(--teal-400); text-decoration: none;">Blogs</a>
           <span style="margin: 0 0.5rem; color: var(--border-subtle);">&gt;</span>
-          <span style="color: var(--text-dim);">Distributed Tracing in Docker & Kubernetes Microservices with Zero SaaS Bills</span>
+          <span style="color: var(--text-dim);">Distributed Request Tracing with TracerNest and W3C Trace Context</span>
         </nav>
 
         <!-- Article Meta & Title Header -->
         <header class="blog-post-header" style="margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-subtle);">
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
-            <span class="blog-tag">Microservices</span> <span class="blog-tag">Docker</span> <span class="blog-tag">Kubernetes</span> <span class="blog-tag">MySQL</span> <span class="blog-tag">Telemetry</span>
+            <span class="blog-tag">Node.js</span> <span class="blog-tag">Microservices</span> <span class="blog-tag">Docker</span> <span class="blog-tag">Kubernetes</span> <span class="blog-tag">W3C Trace Context</span>
           </div>
           <h1 style="font-size: 2.25rem; font-weight: 800; line-height: 1.3; color: var(--text-main); margin: 0.5rem 0 1rem;">
-            Distributed Tracing in Docker & Kubernetes Microservices with Zero SaaS Bills
+            Distributed Request Tracing with TracerNest and W3C Trace Context
           </h1>
           <p style="font-size: 1.15rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">
-            How to architect high-throughput correlation IDs across multi-container Docker and Kubernetes deployments while replacing high Datadog and Sentry SaaS per-gigabyte ingestion fees.
+            Enable W3C Trace Context in Node.js, match request events across services, and choose local or shared storage for the resulting logs.
           </p>
 
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
@@ -263,7 +236,7 @@
                   <a href="https://github.com/ankit-kumar-khandelwal" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Ankit Khandelwal</a>
                 </div>
                 <div style="font-size: 0.8rem; color: var(--text-muted);">
-                  Published on 2026-11-27 &bull; 7 min read
+                  Published on <time datetime="2026-11-27">2026-11-27</time> &bull; 3 min read &bull; Updated <time datetime="2026-12-15">2026-12-15</time>
                 </div>
               </div>
             </div>
@@ -282,31 +255,29 @@
 
         <!-- Main Blog Body -->
         <div class="blog-article-body" style="font-size: 1.1rem; line-height: 1.8;">
-          
-      <h2>The Hidden Cost of SaaS Observability</h2>
-      <p>As microservice architectures scale, SaaS APM providers (Datadog, New Relic, Dynatrace) charge aggressive per-host and per-gigabyte ingestion fees. A microservices cluster generating 20GB of logs per day can easily rack up $1,000+ monthly in SaaS bills alone.</p>
+          <h2>Track the same request across service boundaries</h2>
 
-      <h2>Correlation ID Propagation</h2>
-      <p>In TracerNest <span data-dynamic-version>v1.9.8</span>, developers correlate requests across microservice boundaries by forwarding <code>x-request-id</code> or incoming <code>traceparent</code> headers between service hops. TracerNest automatically captures and indexes these headers in telemetry metadata for instant search and filtering across your unified vault. Full automated W3C <code>traceparent</code>, <code>tracestate</code>, and baggage context propagation across distributed spans is actively on the v2.0.0 Architecture Roadmap:</p>
+          <p>For a request that passes through a gateway and several services, the W3C <code class="blog-inline-code">traceparent</code> header carries a trace ID that joins related events. Use the same trace ID across hops and propagate context with your outgoing HTTP clients. An application-specific <code class="blog-inline-code">x-request-id</code> can still help locate a request at the edge.</p>
 
-      <div class="blog-code-block">
-        <div class="blog-code-header"><span>JavaScript (Downstream Fetch Header Propagation)</span></div>
-        <pre><code>// In your service handler
-app.get('/orders', async (req, res) => {
-  const traceId = req.headers['x-request-id'] || crypto.randomUUID();
-  
-  // Forward correlation ID to payment microservice
-  const paymentRes = await fetch('http://payment-service:4000/charge', {
-    headers: { 'x-request-id': traceId }
-  });
-  
-  res.json({ status: 'ok', traceId });
-});</code></pre>
-      </div>
+          <p>TracerNest v2.1.9 supports W3C Trace Context in Node.js, Go, and Python. In Node.js, enable it when creating the logger.</p>
 
-      <h2>Scaling from Docker Compose to Enterprise Kubernetes</h2>
-      <p>In local Docker environments, TracerNest runs on local SQLite. In Kubernetes production clusters, simply pass your centralized MySQL connection URI via environment variables. TracerNest auto-migrates and centralizes all pod telemetry into MySQL without modifying application code.</p>
-    
+          <div class="blog-code-block"><div class="blog-code-header">javascript</div><pre tabindex="0"><code>const { TracerNestLogger } = require('tracernest-logger');
+
+const tracer = new TracerNestLogger({
+  path: '/tracernest',
+  traceContext: {
+    enabled: true,
+    baggage: { maxBytes: 8192 }
+  }
+});</code></pre></div>
+
+          <p>Check that each outbound client forwards the trace context and that receiver events show the same trace ID. Keep credentials and customer data out of baggage. <a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/api-observability.md">API observability guide</a></p>
+
+          <h2>Make the events available to the same team</h2>
+
+          <p>Use SQLite WAL for a local Node.js service, or a shared MySQL or PostgreSQL backend for a multi-replica Node.js deployment. Docker and Helm recipes are available in v2.1.9. Keep a stable <code class="blog-inline-code">masterKey</code> for deployments that need to read existing encrypted payloads.</p>
+
+          <p>For Go and Python, each embedded dashboard reads its own bounded ring buffer. Use the remote shipping mode and the optional HTTP collector when you want events from multiple runtimes in one dashboard. Keep the collector and storage within the network boundary intended for the logs. <a class="blog-content-link" href="https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/DEPLOYMENT.md">Deployment guide</a></p>
         </div>
 
         <!-- Quick Install Callout in Article -->
@@ -317,12 +288,13 @@ app.get('/orders', async (req, res) => {
               <span>Open Source Telemetry</span>
             </div>
             <h3>Deploy TracerNest in Your Application</h3>
-            <p>Get zero-port, zero-dependency encrypted logging in under 60 seconds on Node.js or Laravel 13.</p>
+            <p>Install the Node.js package or follow the release guide for Laravel, Go, and Python.</p>
           </div>
           <div class="review-spotlight-actions">
             <a href="https://www.npmjs.com/package/tracernest-logger" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               <span>npm install tracernest-logger</span>
             </a>
+            <a href="/tracernest-2-1-9-release-guide.html" class="btn btn-outline">Release guide</a>
           </div>
         </div>
 
@@ -354,12 +326,12 @@ app.get('/orders', async (req, res) => {
       <div class="blog-card-meta">
         <span class="blog-card-date">2026-11-20</span>
         <span class="blog-card-dot">&bull;</span>
-        <span class="blog-card-read">6 min read</span>
+        <span class="blog-card-read">3 min read</span>
       </div>
       <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0;">
-        <a href="errsole-alternative-nodejs-zero-port-telemetry.html" class="blog-title-link">Errsole Alternative for Node.js: Why Zero-Port Telemetry is Replacing Heavy APM Daemons</a>
+        <a href="errsole-alternative-nodejs-zero-port-telemetry.html" class="blog-title-link">Errsole Alternative for Node.js with an Embedded Dashboard</a>
       </h3>
-      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">Discover how TracerNest provides an embedded Errsole-style log dashboard directly on your application port with zero extra open ports, zero dependencies, and authenticated AES-256-GCM encryption.</p>
+      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">Evaluate TracerNest as an Errsole alternative and mount log search, live streaming, and role-based access on your existing Node.js port.</p>
       <a href="errsole-alternative-nodejs-zero-port-telemetry.html" class="btn btn-secondary-outline btn-sm" style="align-self: flex-start;">Read Guide &rarr;</a>
     </article>
   
@@ -368,12 +340,12 @@ app.get('/orders', async (req, res) => {
       <div class="blog-card-meta">
         <span class="blog-card-date">2026-11-22</span>
         <span class="blog-card-dot">&bull;</span>
-        <span class="blog-card-read">7 min read</span>
+        <span class="blog-card-read">3 min read</span>
       </div>
       <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0;">
-        <a href="encrypt-application-logs-aes-256-gcm-nodejs.html" class="blog-title-link">How to Encrypt Application Logs with AES-256-GCM in Node.js (Zero Dependencies)</a>
+        <a href="encrypt-application-logs-aes-256-gcm-nodejs.html" class="blog-title-link">How to Encrypt Application Logs with AES-256-GCM in Node.js</a>
       </h3>
-      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">Step-by-step guide on implementing hardware-accelerated authenticated log encryption at rest using Node's standard crypto module with zero external dependencies.</p>
+      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">See what TracerNest encrypts at rest, how Node.js authenticates ciphertext, and how to preserve the key used to read historical payloads.</p>
       <a href="encrypt-application-logs-aes-256-gcm-nodejs.html" class="btn btn-secondary-outline btn-sm" style="align-self: flex-start;">Read Guide &rarr;</a>
     </article>
   
@@ -382,18 +354,18 @@ app.get('/orders', async (req, res) => {
       <div class="blog-card-meta">
         <span class="blog-card-date">2026-11-24</span>
         <span class="blog-card-dot">&bull;</span>
-        <span class="blog-card-read">5 min read</span>
+        <span class="blog-card-read">3 min read</span>
       </div>
       <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0;">
-        <a href="self-hosted-logging-laravel-13-monolog-bridge.html" class="blog-title-link">Self-Hosted Logging in Laravel 13: Bridging Monolog with Zero Extra Ports</a>
+        <a href="self-hosted-logging-laravel-13-monolog-bridge.html" class="blog-title-link">Self-Hosted Logging in Laravel 13, 12, and 11 with Monolog</a>
       </h3>
-      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">How to seamlessly correlate PHP request lifecycles, route durations, and exception stack traces in Laravel 13 directly with TracerNest's unified log vault.</p>
+      <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">Install the native Laravel integration, wire up Monolog 3, and use the embedded dashboard to inspect logs and request telemetry.</p>
       <a href="self-hosted-logging-laravel-13-monolog-bridge.html" class="btn btn-secondary-outline btn-sm" style="align-self: flex-start;">Read Guide &rarr;</a>
     </article>
   
           </div>
           <div style="text-align: center; margin-top: 2rem;">
-            <a href="blogs.html" class="btn btn-secondary-outline">Browse All 10 Engineering Guides &rarr;</a>
+            <a href="blogs.html" class="btn btn-secondary-outline">Browse All Engineering Guides &rarr;</a>
           </div>
         </section>
 
@@ -539,6 +511,6 @@ app.get('/orders', async (req, res) => {
   </footer>
 
   <!-- Client-Side JavaScript -->
-  <script src="app.js?v=4.5"></script>
+  <script src="app.js?v=5.1"></script>
 </body>
 </html>
