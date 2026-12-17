@@ -146,12 +146,6 @@
   const btnToggleDecrypt = document.getElementById('btn-toggle-decrypt');
   const encryptionLabel = document.getElementById('encryption-label');
 
-  // Stats & Dynamic Version Elements
-  const npmDaily = document.getElementById('npm-daily');
-  const npmWeekly = document.getElementById('npm-weekly');
-  const npmMonthly = document.getElementById('npm-monthly');
-  const npmVersion = document.getElementById('npm-version');
-  const navVersion = document.getElementById('nav-version');
   const copyInstallBtn = document.getElementById('copy-install-btn');
   const btnCopyEmail = document.getElementById('btn-copy-email');
   const themeToggleBtn = document.getElementById('theme-toggle');
@@ -424,98 +418,140 @@
     }
   }
 
-  // Helper: Apply Version Text Across All Dynamic Version Elements
-  function applyDynamicVersion(rawVersion) {
-    const cleanVer = String(rawVersion || '').replace(/^v/i, '').trim();
-    if (!cleanVer) return;
-    const prefixedVer = 'v' + cleanVer;
+  const npmPackage = 'tracernest-logger';
+  const npmRegistry = 'https://registry.npmjs.org/' + npmPackage;
+  const npmDownloads = 'https://api.npmjs.org/downloads';
+  const npmRefreshInterval = 5 * 60 * 1000;
+  const dayMs = 86400000;
+  const versionSelector = '#nav-version, #npm-version, [data-npm-version], [data-dynamic-version]';
+  const isNpmCount = value => Number.isSafeInteger(value) && value >= 0;
+  const isNpmVersion = value => typeof value === 'string'
+    && /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(value);
+  const shiftNpmDay = (day, offset) => new Date(Date.parse(day) + offset * dayMs).toISOString().slice(0, 10);
+  const isNpmDay = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+    && Number.isFinite(Date.parse(value)) && shiftNpmDay(value, 0) === value;
 
-    document.querySelectorAll('#nav-version, #npm-version, [data-npm-version], [data-dynamic-version]').forEach((el) => {
-      const format = el.getAttribute('data-version-format') || el.getAttribute('data-dynamic-version');
-      el.textContent = format === 'bare' ? cleanVer : prefixedVer;
-    });
+  async function fetchNpmJson(url, signal) {
+    const response = await fetch(url, { cache: 'no-cache', signal });
+    if (!response.ok) throw new Error('npm request failed');
+    return response.json();
   }
 
-  // Dynamically Fetch Latest Active Version from NPM Registry
-  async function fetchDynamicVersion() {
-    const pkgName = 'tracernest-logger';
-
-    try {
-      const res = await fetch(`https://registry.npmjs.org/${pkgName}/latest`, { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data.version) {
-          applyDynamicVersion(data.version);
-          return;
-        }
-      }
-    } catch (err) {
-      // Attempt fallback to main registry metadata
-    }
-
-    try {
-      const res = await fetch(`https://registry.npmjs.org/${pkgName}`, { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
-        const latestVer = data && data['dist-tags'] && data['dist-tags'].latest;
-        if (latestVer) {
-          applyDynamicVersion(latestVer);
-          return;
-        }
-      }
-    } catch (e) {
-      // Preserve the version already published in the HTML.
-    }
-  }
-
-  // Helper: Set text across matching stat nodes on any page
-  function applyStatValue(selector, value) {
-    document.querySelectorAll(selector).forEach((el) => {
-      el.textContent = value;
-    });
-  }
-
-  // Refresh the existing cards from npm without replacing a snapshot on failure.
-  async function fetchNpmStats() {
+  function initNpmStats() {
     const totalCard = document.getElementById('npm-monthly');
-    if (!totalCard) return;
-    const { reportStart, reportEnd, reportCount } = totalCard.dataset;
-    const api = 'https://api.npmjs.org/downloads';
-    const pkgName = 'tracernest-logger';
-    const dayMs = 86400000;
-    try {
-      const response = await fetch(`${api}/range/last-month/${pkgName}`);
-      if (!response.ok) return;
-      const { package: reportedPackage, downloads, end } = await response.json();
-      const today = new Date().toISOString().slice(0, 10);
-      if (reportedPackage !== pkgName || !Array.isArray(downloads) || downloads.length !== 30
-        || !/^\d{4}-\d{2}-\d{2}$/.test(end) || end >= today || (reportEnd && end < reportEnd)) return;
-      const endTime = Date.parse(end);
-      const sum = rows => rows.reduce((total, row) => total + row.downloads, 0);
-      if (!Number.isFinite(endTime) || !downloads.every((row, index) =>
-        Number.isSafeInteger(row?.downloads) && row.downloads >= 0
-        && row.day === new Date(endTime - (29 - index) * dayMs).toISOString().slice(0, 10))) return;
-      applyStatValue('#npm-daily, [data-npm-daily]', downloads[29].downloads.toLocaleString());
-      applyStatValue('#npm-weekly, [data-npm-weekly]', sum(downloads.slice(-7)).toLocaleString());
+    const reportStatus = document.getElementById('npm-report-status');
+    const versionStatus = document.getElementById('npm-version-status');
+    const versionNodes = document.querySelectorAll(versionSelector);
+    if (!totalCard && !versionNodes.length) return;
 
-      let total;
-      if (reportStart && reportStart >= downloads[0].day && reportStart <= end) {
-        total = sum(downloads.filter(row => row.day >= reportStart));
-      } else if (reportStart && endTime - Date.parse(reportStart) < 365 * dayMs) {
-        const lifetime = await fetch(`${api}/point/${reportStart}:${end}/${pkgName}`);
-        if (lifetime.ok) {
-          const point = await lifetime.json();
-          if (point.package === pkgName && point.start === reportStart && point.end === end) total = point.downloads;
+    let lastStart = -Infinity;
+    let pending;
+
+    function refresh() {
+      if (document.hidden || pending) return;
+      lastStart = Date.now();
+      const signal = AbortSignal.timeout(15000);
+      let metadataRequest;
+      const metadata = () => (metadataRequest ??= fetchNpmJson(npmRegistry, signal));
+
+      const version = async () => {
+        let latest;
+        try {
+          const data = await fetchNpmJson(npmRegistry + '/latest', signal);
+          if (data.name === npmPackage && isNpmVersion(data.version)) latest = data.version;
+        } catch {
+          // Try the registry's package metadata if the latest endpoint fails.
         }
-      } else if (reportEnd && Date.parse(reportEnd) >= Date.parse(downloads[0].day) - dayMs) {
-        total = Number(reportCount) + sum(downloads.filter(row => row.day > reportEnd));
-      }
-      if (Number.isSafeInteger(total) && total >= 0) {
-        applyStatValue('#npm-monthly, [data-npm-monthly]', total.toLocaleString());
-      }
-    } catch (e) {
-      // Keep the values from the published snapshot.
+        if (!latest) {
+          const data = await metadata();
+          if (data.name === npmPackage) latest = data['dist-tags']?.latest;
+        }
+        if (!isNpmVersion(latest)) throw new Error('Invalid npm package version');
+        versionNodes.forEach(el => {
+          const format = el.getAttribute('data-version-format') || el.getAttribute('data-dynamic-version');
+          el.textContent = format === 'bare' ? latest : 'v' + latest;
+        });
+        if (versionStatus) versionStatus.textContent = 'Latest Release';
+      };
+
+      pending = Promise.allSettled([
+        versionNodes.length && version().catch(() => {
+          if (versionStatus) versionStatus.textContent = 'Last Known Release';
+        }),
+        totalCard && fetchNpmStats(totalCard, metadata, signal).then(() => {
+          showNpmReport(reportStatus, totalCard.dataset.reportEnd, false);
+        }).catch(() => {
+          showNpmReport(reportStatus, totalCard.dataset.reportEnd, true);
+        })
+      ]).finally(() => { pending = null; });
+      return pending;
     }
+
+    function refreshIfDue() {
+      if (Date.now() - lastStart >= npmRefreshInterval) return refresh();
+    }
+
+    refresh();
+    setInterval(refresh, npmRefreshInterval);
+    document.addEventListener('visibilitychange', refreshIfDue);
+    window.addEventListener('online', refresh);
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) refreshIfDue();
+    });
+  }
+
+  function showNpmReport(status, end, retained) {
+    if (!status) return;
+    if (!end) {
+      status.textContent = 'npm download data unavailable. ';
+      return;
+    }
+    const time = document.createElement('time');
+    time.dateTime = end;
+    time.textContent = end;
+    status.replaceChildren(retained ? 'Last available npm download data through ' : 'npm reports downloads through ',
+      time, ' UTC. ');
+  }
+
+  async function fetchNpmStats(totalCard, metadata, signal) {
+    const { reportStart, reportEnd } = totalCard.dataset;
+    const data = await fetchNpmJson(npmDownloads + '/range/last-month/' + npmPackage, signal);
+    const { start, end, downloads } = data;
+    const today = new Date().toISOString().slice(0, 10);
+    if (data.package !== npmPackage || !isNpmDay(end) || end >= today || (reportEnd && end < reportEnd)
+      || start !== shiftNpmDay(end, -29) || !Array.isArray(downloads) || downloads.length !== 30
+      || !downloads.every((row, index) => isNpmCount(row?.downloads)
+        && row.day === shiftNpmDay(start, index))) throw new Error('Incomplete npm daily data');
+
+    let firstPublished = reportStart;
+    if (!isNpmDay(firstPublished)) {
+      const data = await metadata();
+      if (data.name === npmPackage) firstPublished = data.time?.created?.slice(0, 10);
+    }
+    if (!isNpmDay(firstPublished) || firstPublished > end) throw new Error('Invalid npm publication date');
+
+    const sum = rows => rows.reduce((total, row) => total + row.downloads, 0);
+    let total = sum(downloads.filter(row => row.day >= firstPublished));
+    // Use bounded, exact ranges so the lifetime count also works for older packages.
+    for (let partStart = firstPublished; partStart < start;) {
+      const partEnd = [shiftNpmDay(partStart, 364), shiftNpmDay(start, -1)].sort()[0];
+      const part = await fetchNpmJson(npmDownloads + '/point/' + partStart + ':' + partEnd + '/' + npmPackage, signal);
+      if (part.package !== npmPackage || part.start !== partStart || part.end !== partEnd
+        || !isNpmCount(part.downloads)) throw new Error('Incomplete npm lifetime data');
+      total += part.downloads;
+      partStart = shiftNpmDay(partEnd, 1);
+    }
+    const daily = downloads.at(-1).downloads;
+    const weekly = sum(downloads.slice(-7));
+    if (![daily, weekly, total].every(isNpmCount) || total < weekly) throw new Error('Invalid npm totals');
+
+    for (const [key, value] of Object.entries({ daily, weekly, monthly: total })) {
+      document.querySelectorAll('#npm-' + key + ', [data-npm-' + key + ']').forEach(el => {
+        el.textContent = value.toLocaleString('en-US');
+      });
+    }
+    totalCard.dataset.reportStart = firstPublished;
+    totalCard.dataset.reportEnd = end;
   }
 
   // Fetch GitHub Contributors dynamically with Lead Maintainer pinned and Join card appended
@@ -1834,8 +1870,7 @@
       startStreaming();
     }
     initEvents();
-    fetchDynamicVersion();
-    fetchNpmStats();
+    initNpmStats();
     if (document.getElementById('contributors-grid')) {
       fetchContributors();
     }

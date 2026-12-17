@@ -176,16 +176,16 @@ function renderHome(html, { metrics }) {
       (_match, end) => {
         const period = id === 'npm-monthly' && downloads?.total;
         const baseline = period
-          ? ` data-report-start="${period.start}" data-report-end="${period.end}" data-report-count="${period.count}"` : '';
+          ? ` data-report-start="${period.start}" data-report-end="${period.end}"` : '';
         return `id="${id}"${baseline}>${value ?? 'Unavailable'}${end}`;
       });
   }
   html = replaceOnce(html, /(id="nav-version">)[^<]*(<\/span>)/,
     (_match, start, end) => start + (version ? `v${version}` : 'Unavailable') + end);
   html = replaceOnce(html, /<!-- stats-summary:start -->[\s\S]*?<!-- stats-summary:end -->/,
-    () => '<!-- stats-summary:start -->' + (downloads
+    () => '<!-- stats-summary:start --><span id="npm-report-status">' + (downloads
       ? `Published npm snapshot through <time datetime="${downloads.daily.end}">${downloads.daily.end}</time> UTC (${metrics.npmDownloads.status} at publication). `
-      : 'Published npm snapshot unavailable. ') + '<a href="/stats/">Statistics, reporting periods, and sources</a><!-- stats-summary:end -->');
+      : 'Published npm snapshot unavailable. ') + '</span><a href="/stats/">Statistics, reporting periods, and sources</a><!-- stats-summary:end -->');
   const softwareId = /("@id": "https:\/\/tracernest\.info\/#software",)(?:\r?\n      "softwareVersion": "[^"]+",)?/;
   return replaceOnce(html, softwareId, (_match, id) => version && metrics.npmVersion.status === 'fresh'
     ? id + '\n      "softwareVersion": ' + JSON.stringify(version) + ',' : id);

@@ -106,27 +106,97 @@ test('rejects thresholded website reports', async () => {
     new Date('2026-12-05T04:00:00Z'), api({ suppress: true })), /publishable aggregate/);
 });
 
-test('the homepage live refresh keeps its lifetime total when npm is incomplete', async () => {
+test('the homepage refreshes all npm cards and their reporting date while the tab stays open', async () => {
   const app = readFileSync(path.join(__dirname, '../../app.js'), 'utf8');
-  const browserScript = app.slice(app.indexOf('  // Helper: Set text across matching stat nodes'),
+  const browserScript = app.slice(app.indexOf("  const npmPackage ="),
     app.indexOf('  // Fetch GitHub Contributors dynamically'));
-  const values = { daily: { textContent: '2' }, weekly: { textContent: '10' },
-    monthly: { textContent: '300', dataset: {
-      reportStart: '2026-10-16', reportEnd: '2026-12-02', reportCount: '300'
-    } } };
-  const document = {
-    getElementById: () => values.monthly,
-    querySelectorAll: selector => [values[selector.match(/^#npm-(\w+)/)[1]]]
+  const values = {
+    'npm-daily': { textContent: '2' },
+    'npm-weekly': { textContent: '10' },
+    'npm-monthly': { textContent: '300', dataset: {
+      reportStart: '2025-10-16', reportEnd: '2026-12-02'
+    } },
+    'npm-version': { textContent: 'v2.1.2', getAttribute: () => null },
+    'nav-version': { textContent: 'v2.1.2', getAttribute: () => null },
+    'npm-version-status': {},
+    'npm-report-status': { replaceChildren(_prefix, time) { this.end = time.dateTime; } }
   };
-  const fetcher = async url => url.includes('/range/') ? Response.json(month('2026-12-03'))
-    : Response.json({ package: 'tracernest-logger', start: '2026-11-04', end: '2026-12-03', downloads: 999 });
+  const documentEvents = {};
+  const windowEvents = {};
+  const document = {
+    getElementById: id => values[id],
+    querySelectorAll: selector => selector.startsWith('#nav-version')
+      ? [values['nav-version'], values['npm-version']] : [values[selector.split(',')[0].slice(1)]],
+    createElement: () => ({}),
+    addEventListener: (event, callback) => { documentEvents[event] = callback; }
+  };
+  const window = {
+    addEventListener: (event, callback) => { windowEvents[event] = callback; }
+  };
+  let now = Date.parse('2026-12-05T04:00:00Z');
+  let end = '2026-12-03';
+  let latest = '2.1.3';
+  let incomplete = true;
+  const ranges = [];
+  const fetcher = async url => {
+    if (url.endsWith('/latest')) return Response.json({ name: 'tracernest-logger', version: latest });
+    if (url.includes('/range/')) return Response.json(month(end));
+    const [, start, requestedEnd] = url.match(/\/point\/(.+):(.+)\/tracernest-logger$/);
+    ranges.push({ start, end: requestedEnd });
+    return Response.json({ package: 'tracernest-logger', start,
+      end: incomplete ? shiftDay(requestedEnd, -1) : requestedEnd, downloads: 100 });
+  };
   class FixedDate extends Date {
     constructor(...args) {
-      super(...(args.length ? args : ['2026-12-05T04:00:00Z']));
+      super(...(args.length ? args : [now]));
     }
+
+    static now() { return now; }
   }
-  await runInNewContext(browserScript + '\nfetchNpmStats()', { document, fetch: fetcher, Date: FixedDate });
-  assert.equal(values.daily.textContent, '10');
-  assert.equal(values.weekly.textContent, '70');
-  assert.equal(values.monthly.textContent, '300');
+  let poll;
+  runInNewContext(browserScript + '\ninitNpmStats()', {
+    document, window, fetch: fetcher, Date: FixedDate, AbortSignal,
+    setInterval: (callback, delay) => {
+      assert.equal(delay, 300000);
+      poll = callback;
+    }
+  });
+  await new Promise(resolve => setImmediate(resolve));
+
+  assert.equal(values['npm-daily'].textContent, '2');
+  assert.equal(values['npm-weekly'].textContent, '10');
+  assert.equal(values['npm-monthly'].textContent, '300');
+  assert.equal(values['npm-report-status'].end, '2026-12-02');
+  assert.equal(values['nav-version'].textContent, 'v2.1.3');
+  assert.equal(values['npm-version'].textContent, 'v2.1.3');
+
+  incomplete = false;
+  end = '2026-12-04';
+  latest = '2.1.4';
+  now += 300000;
+  document.hidden = true;
+  await poll();
+  assert.equal(ranges.length, 1);
+  document.hidden = false;
+  await documentEvents.visibilitychange();
+  assert.deepEqual(ranges.slice(1), [
+    { start: '2025-10-16', end: '2026-10-15' },
+    { start: '2026-10-16', end: '2026-11-04' }
+  ]);
+  assert.equal(values['npm-daily'].textContent, '10');
+  assert.equal(values['npm-weekly'].textContent, '70');
+  assert.equal(values['npm-monthly'].textContent, '500');
+  assert.equal(values['npm-report-status'].end, '2026-12-04');
+  assert.equal(values['nav-version'].textContent, 'v2.1.4');
+  assert.equal(values['npm-version'].textContent, 'v2.1.4');
+
+  end = '2026-12-03';
+  await windowEvents.online();
+  assert.equal(ranges.length, 3);
+  assert.equal(values['npm-report-status'].end, '2026-12-04');
+
+  end = '2026-12-05';
+  now += 86400000;
+  await poll();
+  assert.equal(values['npm-report-status'].end, '2026-12-05');
 });

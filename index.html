@@ -465,7 +465,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-label">Total Downloads</div>
-            <div class="stat-value" id="npm-monthly" data-report-start="2026-11-16" data-report-end="2026-12-03" data-report-count="8112">8,112</div>
+            <div class="stat-value" id="npm-monthly" data-report-start="2026-11-16" data-report-end="2026-12-03">8,112</div>
             <div class="stat-indicator teal">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
@@ -482,12 +482,12 @@
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
-              <span>Latest Release</span>
+              <span id="npm-version-status">Latest Published Release</span>
             </div>
           </div>
         </div>
 
-        <p class="stats-snapshot-note"><!-- stats-summary:start -->Published npm snapshot through <time datetime="2026-12-03">2026-12-03</time> UTC (fresh at publication). <a href="/stats/">Statistics, reporting periods, and sources</a><!-- stats-summary:end --></p>
+        <p class="stats-snapshot-note"><!-- stats-summary:start --><span id="npm-report-status">Published npm snapshot through <time datetime="2026-12-03">2026-12-03</time> UTC (fresh at publication). </span><a href="/stats/">Statistics, reporting periods, and sources</a><!-- stats-summary:end --></p>
 
         <!-- Quick Install Terminal -->
         <div class="terminal-install-box">
@@ -2437,7 +2437,7 @@ app.use(middleware.use.bind(middleware));</code></pre>
   </aside>
 
   <!-- Client-Side JavaScript -->
-  <script src="app.js?v=5.1"></script>
+  <script src="app.js?v=5.2"></script>
 </body>
 
 </html>
